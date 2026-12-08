@@ -282,7 +282,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 </style>
 <section class="view wrap" id="v-exos">
   <h2>QCM corrigés</h2>
-  <p class="muted">Choisis une notion ou lance le test blanc (20 questions mélangées). Chaque réponse est expliquée.</p>
+  <p class="muted">« Mes erreurs » reprend tes fautes de la fiche du 8 décembre (phrases 1 à 25). Sinon, choisis une notion ou lance le test blanc (20 questions mélangées). Chaque réponse est expliquée.</p>
   <div class="chips" id="catChips" role="group" aria-label="Notions"></div>
   <div class="qcm" id="qcm" aria-live="polite"></div>
 </section>
@@ -432,7 +432,7 @@ $('tStart').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null
 $('tReset').addEventListener('click',resetT);
 
 /* ---------- QCM : la première option est la bonne ---------- */
-const CAT={P:"Prépositionnel",A:"Accusatif",D:"Direction",V:"Position",H:"Temps",X:"Test blanc"};
+const CAT={E:"Mes erreurs",P:"Prépositionnel",A:"Accusatif",D:"Direction",V:"Position",H:"Temps",X:"Test blanc"};
 const Q=[
 ["P","Моя подруга живёт в ___.",["Москве","Москву","Москва"],"Où ? → в + prépositionnel : Москва → в Москве."],
 ["P","Сегодня ___ холодно.",["на улице","в улице","на улицу"],"на улице = dehors (lieu, prép.)."],
@@ -504,11 +504,48 @@ const Q=[
 ["H","Стихотворение было трудным, и Виктор ___ его час.",["учил","выучил","выучит"],"Durée (час) → imperfectif учил."],
 ["H","Через час он ___ стихотворение.",["выучил","учил","учит"],"Résultat atteint → perfectif выучил."],
 ["H","Тамара и Олег пришли ___ час после нас.",["через","за","назад"],"Plus tard (passé) = через."],
-["H","Когда вы начали изучать русский язык? — Два года ___.",["назад","через","за"],"Il y a deux ans = два года назад."]
+["H","Когда вы начали изучать русский язык? — Два года ___.",["назад","через","за"],"Il y a deux ans = два года назад."],
+["E", "Мои платья и костюмы висят ___.", ["в шкафу", "на шкафу", "в шкафе"], "Dans l'armoire = в шкафу (exception en -у). На шкафу = sur l'armoire."],
+["E", "Цветы стоят ___.", ["в вазе", "на вазе", "в вазу"], "Dans le vase → в ; où ? → prépositionnel."],
+["E", "Цветы ___ в вазе.", ["стоят", "лежат", "висят"], "Des fleurs dans un vase sont debout : стоят."],
+["E", "Сегодня на улице ___. (il fait chaud)", ["тепло", "холодно", "тёплая"], "Il fait chaud = тепло (ou жарко), adverbe."],
+["E", "Мальчик ___ о своей собаке.", ["говорил", "гаварил", "говорить"], "говорить s'écrit avec deux о."],
+["E", "В ___ университете есть медицинский факультет.", ["нашем", "нашей", "наш"], "университет est masculin → в нашем."],
+["E", "В нашем университете есть ___.", ["медицинский факультет", "медицинском факультете", "медицинского факультета"], "Après есть : nominatif."],
+["E", "— Где вы ___? — Я учусь в университете.", ["учитесь", "учите", "учит"], "Faire ses études quelque part = учиться."],
+["E", "Я ___ на историческом факультете.", ["учусь", "учу", "учит"], "учиться : учусь, учишься. учить = apprendre quelque chose."],
+["E", "Вы ___ в большой квартире?", ["живёте", "жите", "живите"], "жить : живу, живёшь, живёт, живём, живёте, живут."],
+["E", "Вы живёте в ___ квартире или в маленькой?", ["большой", "болшей", "большую"], "большой (accent final) → в большой ; маленький → в маленькой."],
+["E", "На какой улице находится ___?", ["эта больница", "эту больницу", "этой больнице"], "C'est le sujet de находится → nominatif."],
+["E", "— ___ говорил преподаватель? — О художнике Серове.", ["О ком", "О чём", "Кого"], "Une personne → о ком."],
+["E", "Мой друг учится на первом ___.", ["курсе", "году", "классе"], "Année d'études à l'université = курс."],
+["E", "Мой друг учится на первом курсе ___ факультета.", ["филологического", "филологическом", "филологический"], "de la faculté = génitif : филологического факультета."],
+["E", "Сегодня Анна была ___ красной юбке.", ["в", "на", "с"], "Porter un vêtement = быть в + prépositionnel."],
+["E", "Анна была в красной юбке и в ___ свитере.", ["голубом", "голубой", "голубую"], "свитер est masculin → в голубом."],
+["E", "Вы уже ___ в нашем городе?", ["были", "был", "ходил"], "Avec вы, le verbe est au pluriel : были."],
+["E", "Нет, я никогда не была в ___ городе.", ["вашем", "вашей", "ваш"], "город est masculin → в вашем."],
+["E", "Вчера у нас был ___ об Анне Ахматовой.", ["урок", "уроке", "урока"], "у нас был урок : урок est le sujet, au nominatif."],
+["E", "Вчера у нас был урок об Анне ___.", ["Ахматовой", "Ахматове", "Ахматову"], "Nom en -ова : se décline comme un adjectif → Ахматовой."],
+["E", "___, на какой странице находится этот текст?", ["Знаешь ли ты", "Знаешь ты ли", "Ты ли знаешь"], "ли se place après le verbe : Знаешь ли ты."],
+["E", "Знаешь ли ты, на какой ___ находится этот текст?", ["странице", "страницу", "страница"], "Où ? → на странице."],
+["E", "— Когда у вас каникулы? — ___ январе и в августе.", ["В", "На", "—"], "Mois : в + prépositionnel."],
+["E", "Я ___ учить русский язык в прошлом году.", ["начала", "началась", "начинаюсь"], "начать + infinitif, sans -ся."],
+["E", "Я уже хорошо говорю ___.", ["по-русски", "русский", "на русский"], "говорить по-русски."],
+["E", "Эдит Пиаф родилась ___ тысяча девятьсот пятнадцатом году.", ["в", "на", "—"], "Année : в … году."],
+["E", "Эдит Пиаф родилась в ___ девятьсот пятнадцатом году.", ["тысяча", "тысячи", "тысячу"], "Seul le dernier mot change : тысяча reste au nominatif."],
+["E", "1915 → в тысяча девятьсот ___ году.", ["пятнадцатом", "пятидесятом", "пятнадцатый"], "15 = пятнадцать → пятнадцатом ; 50 = пятидесятом."],
+["E", "Мой брат ___ в две тысячи первом году.", ["родился", "родилась", "родилось"], "брат est masculin → родился."],
+["E", "У тебя ___ занятия на следующей неделе?", ["будут", "есть", "были"], "La semaine prochaine → futur : будут."],
+["E", "У тебя будут занятия ___?", ["на следующей неделе", "в следующую неделю", "на следующую неделю"], "Semaine : на + prépositionnel."],
+["E", "Ты говоришь о ___ сестре Марине.", ["своей", "твоей", "твой"], "Possesseur = sujet (ты) → свой, au prépositionnel : своей."],
+["E", "Я слушаю, что ты рассказываешь о своей ___.", ["сестре", "сестру", "сестра"], "о + prépositionnel, jamais l'accusatif."],
+["E", "Ты ___ о своей сестре.", ["рассказываешь", "разкавариш", "рассказываеш"], "рассказывать : рассказываю, рассказываешь (avec ь)."],
+["E", "Бельгия находится на севере___ Япония — на востоке.", [", а", " а", ", и"], "Virgule devant а ; tiret à la place du verbe sous-entendu."],
+["E", "Я слушаю___ ты рассказываешь о своей сестре.", [", что", " что", ": что"], "Virgule obligatoire devant что."]
 ];
-S.best=S.best||{};let cat=S.cat||'P',queue=[],pos=0,score=0,errs=[],done=false;
+S.best=S.best||{};let cat=S.cat2||'E',queue=[],pos=0,score=0,errs=[],done=false;
 const renderCats=()=>{$('catChips').innerHTML=Object.keys(CAT).map(k=>`<button aria-pressed="${k===cat}" data-c="${k}">${CAT[k]}${S.best[k]!=null?`<span class="best">${S.best[k]}%</span>`:''}</button>`).join('')};
-const start=c=>{cat=c;S.cat=c;save();const pool=Q.map((q,i)=>i).filter(i=>c==='X'||Q[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
+const start=c=>{cat=c;S.cat2=c;save();const pool=Q.map((q,i)=>i).filter(i=>c==='X'||Q[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
 const renderQ=()=>{const box=$('qcm');if(pos>=queue.length){const pc=Math.round(100*score/queue.length);if(S.best[cat]==null||pc>S.best[cat])S.best[cat]=pc;save();renderCats();box.innerHTML=`<h3>${score} / ${queue.length} — ${pc} %</h3><p>${pc>=85?'Très bien ! Passe à la notion suivante.':pc>=60?'Pas mal. Relis la fiche puis recommence.':'Relis la fiche correspondante, puis refais la série.'}</p>${errs.length?`<p><b>À revoir :</b></p><ul class="errs">${errs.map(i=>`<li>${esc(Q[i][1].replace('___',Q[i][2][0]))} <span class="muted">— ${esc(Q[i][3])}</span></li>`).join('')}</ul>`:''}<button class="btn-red" id="again">Recommencer</button>`;$('again').onclick=()=>start(cat);return}
  const q=Q[queue[pos]];const opts=shuffle(q[2]);done=false;
  box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
