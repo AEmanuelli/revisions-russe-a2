@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions russe A2</title>
+<meta name="claude:search" content="Site de révision personnel pour un cours de russe langue étrangère niveau A2 : préparation de l'oral sur cinq thèmes avec réponses modèles et tirage au sort chronométré, fiches de grammaire (prépositionnel, accusatif, verbes de mouvement et de position, accusatif de temps), QCM corrigés, traductions et dates. Mise en page de cahier d'écolier à carreaux, encre bleue et marge rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, studieux, encourageant — un cahier de russe bien tenu.
+   IDEA: la тетрадь в клетку russe : papier à carreaux, marge rouge, encre bleue.
+   PICTURE: le compte à rebours tamponné en rouge + l'outil d'entraînement lui-même.
+   COLOUR and TYPE: blanc à carreaux bleus, encre #1b2a6b, marge rouge #d8323c ; PT Serif / PT Sans (Paratype, faits pour le cyrillique).
+   LAYOUT: en-tête compact, onglets, une vue à la fois, colonne lisible de 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1630);--grid:light-dark(#dfe8f6,#18234a);--ink:light-dark(#1b2a6b,#e6ebff);--soft:light-dark(#4b5785,#a9b3dc);--red:light-dark(#d8323c,#ff6b72);--card:light-dark(#ffffff,#141d3d);--line:light-dark(#c9d4ea,#2a3766);--ok:light-dark(#1d7a46,#5fd394);--okbg:light-dark(#e5f5ec,#123a28);--ko:light-dark(#b3261e,#ff8a80);--kobg:light-dark(#fde8e7,#3d1717);--hl:light-dark(#fff3a6,#4a4210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:21px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);padding:8px 16px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.wrap{max-width:940px;margin:0 auto;padding:0 max(4vw,14px)}
+.muted{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--ink) 8%,var(--card));font-weight:700}
+td{background:var(--card)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:26px 18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.head h1{font-size:clamp(32px,6vw,50px);margin:0}
+.head h1 span{display:block;font-size:.42em;font-family:"PT Sans",sans-serif;font-weight:400;color:var(--soft);margin-top:8px;line-height:1.35}
+.stamp{width:150px;aspect-ratio:1;border:4px double var(--red);border-radius:50%;color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.stamp b{font:700 52px/1 "PT Serif",serif}
+.stamp small{font-size:14px;line-height:1.2;font-weight:700}
+.today{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--red);padding:12px 16px;border-radius:0 12px 12px 0}
+.today b{color:var(--red)}
+@media(max-width:600px){.head{grid-template-columns:1fr auto}.stamp{width:104px}.stamp b{font-size:36px}.stamp small{font-size:12px}}
+</style>
+<header class="top wrap">
+  <div class="head">
+    <h1>Русский язык, A2<span>Ton cahier de révision : oral sur 5 thèmes et contrôle écrit du mardi 15 décembre, à partir de tes cours 1 à 9.</span></h1>
+    <div class="stamp" aria-live="polite"><b id="jx">J-7</b><small id="jlabel">avant l'écrit</small></div>
+  </div>
+  <div class="today" id="today"></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1.5px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.view{display:none;padding-block:26px 70px}.view.on{display:block}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#plan">Plan</a><a href="#oral">Oral</a><a href="#fiches">Fiches</a><a href="#exos">QCM</a><a href="#trad">Traductions</a><a href="#dates">Dates</a>
+</div></nav>
+
+<main>
+<!-- PLAN -->
+<style>
+.days{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.days li{display:grid;grid-template-columns:7.2em minmax(0,1fr) 44px;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.days .d{font:700 18px/1.15 "PT Serif",serif}
+.days .d small{display:block;font:400 13px "PT Sans",sans-serif;color:var(--soft)}
+.days input{width:26px;height:26px;accent-color:var(--red);justify-self:center}
+.days li.done{opacity:.6}.days li.done .t{text-decoration:line-through}
+.days li.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.days a{color:var(--red);font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.keys div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+</style>
+<section class="view wrap" id="v-plan">
+  <h2>Ta semaine de révision</h2>
+  <p class="muted">Une notion par jour, puis 10 minutes d'oral chaque soir. Coche au fur et à mesure (la case reste cochée sur cet appareil).</p>
+  <ol class="days" id="days"></ol>
+  <div class="keys">
+    <div><h3>À l'écrit</h3>Le piège n°1 : <b>где ?</b> → prépositionnel, <b>куда ?</b> → accusatif. Avant chaque réponse, pose-toi la question.</div>
+    <div><h3>À l'oral</h3>Réponds toujours en phrase complète, puis ajoute <b>потому что…</b> ou un exemple. Trois phrases par question suffisent.</div>
+    <div><h3>Le cours 9</h3>в субботу · через час · неделю назад · весь день · каждый день · на месяц · за неделю. Tout à l'accusatif.</div>
+  </div>
+</section>
+
+<!-- ORAL -->
+<style>
+.draw{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px;margin-bottom:24px}
+.draw-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.timer{font:700 40px/1 "PT Serif",serif;font-variant-numeric:tabular-nums;min-width:3.2em}
+.timer.end{color:var(--red)}
+.drawn{margin:14px 0 0;padding-left:1.3em}
+.drawn li{margin:6px 0;font-size:19px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.chips button{border-radius:999px;padding:8px 14px;border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q .ru{font:700 19px/1.35 "PT Serif",serif;display:flex;gap:10px}
+.q .ru i{font-style:normal;color:var(--red);flex:none}
+.q .fr{color:var(--soft);font-size:15px;margin:2px 0 8px 1.9em}
+.q details{margin:6px 0 0 1.9em}
+.q summary{cursor:pointer;color:var(--red);font-weight:700;min-height:36px;display:flex;align-items:center}
+.model{background:var(--hl);padding:8px 12px;border-radius:8px;margin:6px 0}
+.tip{font-size:15px;color:var(--soft);margin:6px 0}
+.tip b{color:var(--ink)}
+.q textarea{display:block;width:calc(100% - 1.9em);margin:8px 0 0 1.9em;min-height:70px;border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;background:transparent;font-size:16px;resize:vertical}
+.phr{columns:2 240px;gap:20px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px}
+.phr p{margin:0 0 6px;break-inside:avoid}
+@media(max-width:600px){.q .fr,.q details{margin-left:0}.q textarea{width:100%;margin-left:0}}
+</style>
+<section class="view wrap" id="v-oral">
+  <h2>Oral : les 5 thèmes</h2>
+  <div class="draw">
+    <h3>Simulation d'examen</h3>
+    <p class="muted" style="margin-top:0">Un thème et trois questions tirés au hasard. Parle environ 1 min 30 par question, à voix haute.</p>
+    <div class="draw-row">
+      <button class="btn-red" id="drawBtn">Tirer un sujet</button>
+      <span class="timer" id="timer">1:30</span>
+      <button id="tStart">Démarrer</button><button id="tReset">Remettre à zéro</button>
+    </div>
+    <div id="drawOut"></div>
+  </div>
+  <div class="chips" id="topicChips" role="group" aria-label="Thèmes"></div>
+  <p class="muted" id="oralNote">Chaque question a une traduction, un exemple de réponse à adapter à ta vie (les villes, animaux et dates sont des exemples) et le point de grammaire à ne pas rater. Écris ta propre réponse dans le cadre pointillé : elle est gardée dans ce navigateur.</p>
+  <div id="qList"></div>
+  <h3 style="margin-top:26px">Mots pour structurer ta réponse</h3>
+  <div class="phr">
+    <p><b>Обычно / Как правило</b> — d'habitude</p><p><b>Иногда / Часто / Редко</b> — parfois / souvent / rarement</p>
+    <p><b>Никогда не…</b> — ne… jamais</p><p><b>Во-первых…, во-вторых…</b> — premièrement, deuxièmement</p>
+    <p><b>Сначала…, потом…, наконец…</b> — d'abord, ensuite, enfin</p><p><b>…, потому что…</b> — parce que</p>
+    <p><b>Поэтому…</b> — c'est pourquoi</p><p><b>По-моему / На мой взгляд</b> — à mon avis</p>
+    <p><b>Мне нравится / нравятся</b> — j'aime (+ nominatif)</p><p><b>Мне трудно / легко / интересно</b> — c'est difficile / facile / intéressant pour moi</p>
+    <p><b>Повторите, пожалуйста.</b> — Répétez, s'il vous plaît.</p><p><b>Как это сказать по-русски?</b> — Comment dit-on ça en russe ?</p>
+  </div>
+</section>
+
+<!-- FICHES -->
+<style>
+.fiche{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.fiche>summary{padding:14px 16px;cursor:pointer;font:700 20px/1.25 "PT Serif",serif;list-style:none;display:flex;gap:12px;align-items:baseline}
+.fiche>summary::-webkit-details-marker{display:none}
+.fiche>summary small{font:400 14px "PT Sans",sans-serif;color:var(--soft);margin-left:auto;flex:none}
+.fiche[open]>summary{border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.fb{padding:6px 16px 14px}
+.fb p{margin:10px 0}
+.ex{border-left:3px solid var(--red);padding:2px 0 2px 12px;margin:10px 0}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+</style>
+<section class="view wrap" id="v-fiches">
+  <h2>Fiches de grammaire</h2>
+  <p class="muted">Tout le programme des cours 1 à 9, dans l'ordre. Ouvre une fiche, puis fais le QCM de la même notion.</p>
+
+  <details class="fiche"><summary>1. Le prépositionnel de lieu <small>cours 1–3</small></summary><div class="fb">
+    <p>Question <b>где ?</b> (où ?) et <b>о ком ? о чём ?</b> (de qui ? de quoi ?) → <b>в / на / о + prépositionnel</b>.</p>
+    <div class="scroll"><table><tr><th></th><th>Terminaison</th><th>Exemples</th></tr>
+      <tr><td>Masc. / neutre</td><td>-е</td><td>стол → на стол<mark>е</mark>, музей → в музе<mark>е</mark>, окно → на окн<mark>е</mark>, море → на мор<mark>е</mark></td></tr>
+      <tr><td>Fém. -а / -я</td><td>-е</td><td>мама → о мам<mark>е</mark>, неделя → на недел<mark>е</mark></td></tr>
+      <tr><td>Fém. -ь</td><td>-и</td><td>тетрадь → в тетрад<mark>и</mark>, площадь → на площад<mark>и</mark></td></tr>
+      <tr><td>-ия / -ие</td><td>-ии</td><td>Россия → в Росси<mark>и</mark>, аудитория → в аудитори<mark>и</mark>, здание → в здани<mark>и</mark></td></tr>
+      <tr><td>Pluriel</td><td>-ах / -ях</td><td>в город<mark>ах</mark>, на улиц<mark>ах</mark>, в аудитори<mark>ях</mark></td></tr></table></div>
+    <p><b>Exceptions en -у accentué</b> (lieu) : в саду, в лесу, в шкафу, на полу, на мосту, в углу, на берегу, в аэропорту, в году.</p>
+    <div class="scroll"><table><tr><th>Adjectifs</th><th>Masc. / neutre</th><th>Féminin</th><th>Pluriel</th></tr>
+      <tr><td>dur</td><td>в нов<mark>ом</mark></td><td>в нов<mark>ой</mark></td><td>в нов<mark>ых</mark></td></tr>
+      <tr><td>mou / après ж ш ч щ к г х</td><td>в син<mark>ем</mark>, в хорош<mark>ем</mark></td><td>в син<mark>ей</mark>, в хорош<mark>ей</mark></td><td>в син<mark>их</mark>, в русск<mark>их</mark></td></tr>
+      <tr><td>possessifs</td><td>в моём, твоём, своём, нашем, вашем</td><td>в моей, твоей, своей, нашей</td><td>в моих, наших</td></tr></table></div>
+    <p><b>Pronoms :</b> обо мне, о тебе, о нём, о ней, о нас, о вас, о них. <b>его, её, их</b> (possessifs) ne changent jamais : в его комнате.</p>
+    <div class="scroll"><table><tr><th>В</th><th>НА</th></tr>
+      <tr><td>lieux fermés, villes, pays : в университете, в библиотеке, в музее, в театре, в классе, в парке, в деревне, в Москве, во Франции</td><td>événements et activités : на лекции, на занятии, на уроке, на выставке, на концерте, на работе</td></tr>
+      <tr><td>в школе, в магистратуре</td><td>на факультете, на курсе, на этаже</td></tr>
+      <tr><td>в Альпах, в Испании</td><td>espaces ouverts : на улице (dehors), на площади, на стадионе, на рынке, на вокзале, на почте, на остановке, на море, на юге, на Кавказе</td></tr></table></div>
+    <p>Aussi : transport <b>на автобусе, на поезде, на машине, на метро</b> (indéclinable) ; instrument <b>играть на скрипке, на пианино</b>. Нигде не… = nulle part ; дома = à la maison.</p>
+  </div></details>
+
+  <details class="fiche"><summary>2. Le prépositionnel de temps <small>cours 3–4</small></summary><div class="fb">
+    <div class="scroll"><table><tr><th>Quand ?</th><th>Construction</th><th>Exemples</th></tr>
+      <tr><td>mois</td><td>в + prép.</td><td>в январе, феврале, марте, апреле, мае, июне, июле, августе, сентябре, октябре, ноябре, декабре</td></tr>
+      <tr><td>année</td><td>в + ordinal prép. + году</td><td>в две тысячи шест<mark>ом</mark> году ; в тысяча девятьсот девяносто восьм<mark>ом</mark> году</td></tr>
+      <tr><td>siècle</td><td>в + ordinal prép. + веке</td><td>в двадцать перв<mark>ом</mark> веке ; в девятом веке до нашей эры</td></tr>
+      <tr><td>ce, dernier, prochain</td><td>в … году / месяце</td><td>в этом, в прошлом, в будущем, в следующем году</td></tr>
+      <tr><td>semaine</td><td><b>на</b> + prép.</td><td>на этой, на прошлой, на следующей неделе</td></tr></table></div>
+    <p class="ex">Seul le <b>dernier mot</b> du nombre prend la forme ordinale : тысяча девятьсот семьдесят <mark>пятом</mark> году. L'onglet <a href="#dates">Dates</a> t'entraîne sur ça.</p>
+    <p>Attention : les <b>jours</b> et les <b>heures</b> se mettent à l'accusatif : в субботу, в два часа (fiche 8).</p>
+  </div></details>
+
+  <details class="fiche"><summary>3. Le possessif réfléchi свой <small>cours 4–5</small></summary><div class="fb">
+    <p><b>свой / своя / своё / свои</b> remplace le possessif quand le possesseur est le <b>sujet</b> de la phrase. À la 3ᵉ personne, c'est obligatoire pour éviter l'ambiguïté.</p>
+    <p class="ex">Он рассказывает о <mark>своём</mark> брате. — Il parle de son (propre) frère.<br>Он рассказывает о <mark>его</mark> брате. — Il parle du frère d'un autre homme.</p>
+    <p>Jamais dans le sujet lui-même : <b>Его</b> брат живёт в Париже (pas свой).</p>
+    <p class="ex">Это их дом. Они живут в своём доме. · Это её машина. Она едет на своей машине. · Это их дочь. Они говорят о своей дочери.</p>
+    <p>Se décline comme мой : своего, своему, своим, о своём ; свою (acc. fém.).</p>
+  </div></details>
+
+  <details class="fiche"><summary>4. Noms de famille et adjectifs substantivés <small>cours 4</small></summary><div class="fb">
+    <p><b>Adjectifs devenus noms</b>, déclinés comme des adjectifs : булочная → в булочной ; столовая → в столовой ; парикмахерская → в парикмахерской ; кондитерская → в кондитерской ; больной → о больном ; рабочий → о рабочем ; мороженое → о мороженом ; шампанское → о шампанском.</p>
+    <p><b>Noms étrangers :</b> un homme au nom terminé par une consonne se décline (о Шарле де Голле), une femme non (о Женевьеве де Голль, о Симоне де Бовуар).</p>
+    <p><b>Noms russes :</b> en -ов / -ин comme des noms (о Чехове, о Пушкине) ; en -ский / -ой comme des adjectifs (о Достоевском, о Толстом, о Маяковском).</p>
+  </div></details>
+
+  <details class="fiche"><summary>5. L'accusatif <small>cours 5–6</small></summary><div class="fb">
+    <p>Question <b>кого ? что ?</b> — le complément d'objet direct.</p>
+    <div class="scroll"><table><tr><th></th><th>Inanimé</th><th>Animé</th></tr>
+      <tr><td>Masc. sg.</td><td>= nominatif : стол, журнал</td><td>-а / -я : студент<mark>а</mark>, Андре<mark>я</mark>, учител<mark>я</mark> · отец → отца, ребёнок → ребёнка</td></tr>
+      <tr><td>Fém. sg.</td><td colspan="2">-а → <mark>-у</mark>, -я → <mark>-ю</mark> : маму, Катю, книгу · -ь ne change pas : мать, дочь, тетрадь</td></tr>
+      <tr><td>Neutre sg.</td><td colspan="2">= nominatif : окно, письмо</td></tr>
+      <tr><td>Pluriel</td><td>= nominatif : столы, книги</td><td>= génitif pl. : студентов, Андреев, преподавателей, мам, сестёр, друзей, сыновей, братьев, людей, детей, матерей, дочерей, соседей, родителей</td></tr></table></div>
+    <div class="scroll"><table><tr><th>Adjectifs</th><th>Masc. inanimé</th><th>Masc. animé</th><th>Féminin</th><th>Pluriel animé</th></tr>
+      <tr><td>dur</td><td>красивый</td><td>красив<mark>ого</mark></td><td>красив<mark>ую</mark></td><td>красив<mark>ых</mark></td></tr>
+      <tr><td>mou</td><td>синий</td><td>син<mark>его</mark></td><td>син<mark>юю</mark></td><td>син<mark>их</mark></td></tr>
+      <tr><td>possessif</td><td>мой</td><td>моего</td><td>мою, свою, нашу</td><td>моих</td></tr></table></div>
+    <p><b>Pronoms :</b> меня, тебя, его, её, нас, вас, их.</p>
+    <p><b>Verbes + accusatif :</b> видеть, знать, любить, ждать, встречать, слушать, читать, изучать, учить, покупать, искать, вспоминать. Et <b>Мою сестру зовут Анна</b> (on l'appelle Anna).</p>
+    <p class="ex"><b>смотреть</b> + acc. = regarder un contenu : смотреть фильм, матч, телевизор.<br><b>смотреть на</b> + acc. = diriger son regard vers : смотреть на экран, на преподавателя.</p>
+    <p><b>Négation :</b> никто, ничего, никогда, нигде sont toujours suivis de <b>не</b> : Я никого не видел. Я ничего не знаю. Она никогда не ужинает. Мы нигде не были.</p>
+  </div></details>
+
+  <details class="fiche"><summary>6. Куда ? L'accusatif de direction <small>cours 6</small></summary><div class="fb">
+    <div class="scroll"><table><tr><th>Где ? (verbes d'état) → prép.</th><th>Куда ? (mouvement) → acc.</th></tr>
+      <tr><td>Я был в музее, на выставке.</td><td>Я ходил в музей, на выставку.</td></tr>
+      <tr><td>Мы отдыхали в Нормандии.</td><td>Мы ездили в Нормандию.</td></tr>
+      <tr><td>в большой аудитории, в ботаническом саду</td><td>в большую аудиторию, в ботанический сад</td></tr></table></div>
+    <p>Le choix <b>в / на</b> reste le même qu'au prépositionnel.</p>
+    <div class="scroll"><table><tr><th></th><th>À pied</th><th>En transport</th></tr>
+      <tr><td>maintenant, dans une direction</td><td>идти : иду, идёшь, идёт, идём, идёте, идут (шёл, шла)</td><td>ехать : еду, едешь, едет, едем, едете, едут</td></tr>
+      <tr><td>habitude ; aller-retour au passé</td><td>ходить : хожу, ходишь, ходит, ходим, ходите, ходят</td><td>ездить : езжу, ездишь, ездит, ездим, ездите, ездят</td></tr>
+      <tr><td>futur</td><td>пойти : пойду, пойдёшь… пойдут</td><td>поехать : поеду, поедешь… поедут</td></tr></table></div>
+    <p class="ex">Вчера я был в кино = Вчера я <mark>ходил</mark> в кино. · Вчера я <mark>ездил</mark> в Живерни. · Летом я <mark>поеду</mark> в деревню.</p>
+    <p><b>брать / взять :</b> беру, берёшь, берут / возьму, возьмёшь, возьмут.</p>
+  </div></details>
+
+  <details class="fiche"><summary>7. Poser, mettre, s'asseoir, se coucher <small>cours 7</small></summary><div class="fb">
+    <div class="scroll"><table><tr><th>État — где ? + prép.</th><th>Action — куда ? + acc. (imperf. / perf.)</th></tr>
+      <tr><td><b>лежать</b> (à plat) : лежит</td><td><b>класть / положить</b> : кладу, кладёшь / положу, положишь</td></tr>
+      <tr><td><b>стоять</b> (debout) : стоит</td><td><b>ставить / поставить</b> : ставлю, ставишь / поставлю, поставишь</td></tr>
+      <tr><td><b>висеть</b> (accroché) : висит</td><td><b>вешать / повесить</b> : вешаю / повешу, повесишь</td></tr>
+      <tr><td><b>сидеть</b> : сижу, сидишь</td><td><b>садиться / сесть</b> : сажусь, садишься / сяду, сядешь ; сел, села</td></tr>
+      <tr><td><b>лежать</b> : лежу, лежишь</td><td><b>ложиться / лечь</b> : ложусь, ложишься / лягу, ляжешь, лягут ; лёг, легла</td></tr></table></div>
+    <p class="ex">Вилки лежат на столе → Я положил вилки на стол.<br>Ваза стоит на камине → Мы поставили вазу на камин.<br>Часы висят на стене → Мама повесила часы на стену.<br>Отец сидит на диване → Отец садится на диван.</p>
+    <p>Les livres et les horloges <b>стоят</b> (debout), les vêtements <b>висят</b> dans l'armoire. Expressions : сесть на автобус (prendre le bus), сесть за стол (se mettre à table), Садитесь, пожалуйста ! лечь спать (aller se coucher).</p>
+  </div></details>
+
+  <details class="fiche"><summary>8. L'accusatif de temps <small>cours 9</small></summary><div class="fb">
+    <div class="scroll"><table><tr><th>Question</th><th>Construction</th><th>Exemple</th></tr>
+      <tr><td>Когда ?</td><td><b>в</b> + jour</td><td>в понедельник, во вторник, в среду, в четверг, в пятницу, в субботу, в воскресенье</td></tr>
+      <tr><td>Когда ? (dans…)</td><td><b>через</b> + acc.</td><td>Я пойду обедать через час. Passé : Она пришла через два часа (deux heures plus tard).</td></tr>
+      <tr><td>Когда ? (il y a…)</td><td>acc. + <b>назад</b></td><td>Мы ходили в театр неделю назад.</td></tr>
+      <tr><td>Как долго ? Сколько времени ?</td><td><b>весь / целый</b> + acc.</td><td>весь день, весь вечер, всю ночь, всю неделю, всё лето, все каникулы</td></tr>
+      <tr><td>Как часто ?</td><td><b>каждый</b> + acc.</td><td>каждый день, каждую неделю, каждое утро, каждые выходные</td></tr>
+      <tr><td>На сколько времени ?</td><td><b>на</b> + acc. (durée prévue)</td><td>Вы можете взять эту книгу на месяц.</td></tr>
+      <tr><td>За сколько времени ?</td><td><b>за</b> + acc. (temps pour finir)</td><td>Я прочитал её за неделю.</td></tr></table></div>
+    <p class="ex"><b>Aspect :</b> Я <mark>читал</mark> книгу неделю (imperfectif, durée, pas forcément fini).<br>Я <mark>прочитал</mark> книгу за неделю (perfectif, résultat atteint).</p>
+    <p>Couples du cours : читать / прочитать, учить / выучить, строить / построить, готовить / приготовить, писать / написать.</p>
+  </div></details>
+</section>
+
+<!-- QCM -->
+<style>
+.qcm{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px;margin-top:8px}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.sent{font:700 clamp(21px,3.4vw,26px)/1.4 "PT Serif",serif;margin:6px 0 16px}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--red);text-align:center;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts button{font-size:18px;border-color:var(--line);text-align:center}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko);text-decoration:line-through}
+.fb2{margin-top:14px;padding:10px 14px;border-radius:10px;display:none}
+.fb2.show{display:block}.fb2.good{background:var(--okbg)}.fb2.bad{background:var(--kobg)}
+.next{margin-top:14px;display:none}.next.show{display:inline-flex}
+.best{font-size:13px;color:var(--soft);margin-left:4px}
+.errs{padding-left:1.2em}.errs li{margin:6px 0}
+</style>
+<section class="view wrap" id="v-exos">
+  <h2>QCM corrigés</h2>
+  <p class="muted">Choisis une notion ou lance le test blanc (20 questions mélangées). Chaque réponse est expliquée.</p>
+  <div class="chips" id="catChips" role="group" aria-label="Notions"></div>
+  <div class="qcm" id="qcm" aria-live="polite"></div>
+</section>
+
+<!-- TRAD -->
+<style>
+.tr{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.tr .f{font-size:17.5px}
+.tr .r{display:none;font:700 18.5px/1.4 "PT Serif",serif;background:var(--hl);border-radius:8px;padding:8px 12px;margin-top:8px}
+.tr.open .r{display:block}
+.tr .act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tr .act button{min-height:40px;padding:6px 12px;font-size:15px;border-color:var(--line)}
+.tr .tg{display:block;font:400 14px "PT Sans",sans-serif;color:var(--soft);margin-top:4px}
+.tr.known{border-color:var(--ok)}.tr.known .kn{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+</style>
+<section class="view wrap" id="v-trad">
+  <h2>Traductions du cours</h2>
+  <p class="muted">La fiche de révision du 8 décembre (45 phrases, sans doute très proche du contrôle) et les autres phrases à traduire de tes cours, avec la correction et le point de grammaire. Traduis à voix haute ou sur papier, puis vérifie. Marque celles que tu sais.</p>
+  <div class="chips" id="trChips" role="group" aria-label="Séries"></div>
+  <p class="muted" id="trCount"></p>
+  <div id="trList"></div>
+</section>
+
+<!-- DATES -->
+<style>
+.dbox{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px;text-align:center}
+.dbig{font:700 clamp(40px,9vw,72px)/1 "PT Serif",serif;margin:8px 0}
+.dname{font:700 24px "PT Serif",serif}
+.dans{display:none;font:700 20px/1.45 "PT Serif",serif;background:var(--hl);border-radius:10px;padding:12px;margin:14px auto 0;max-width:640px}
+.dans.show{display:block}
+.drow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+</style>
+<section class="view wrap" id="v-dates">
+  <h2>Dates et années</h2>
+  <p class="muted">Dis la phrase à voix haute, puis vérifie. Les personnages viennent de ton cours du 6 octobre ; utile aussi pour « Когда основали ваш город ? » et « В каком году вы родились ? ».</p>
+  <div class="chips" id="dChips" role="group" aria-label="Mode"></div>
+  <div class="dbox">
+    <div id="dPrompt"></div>
+    <div class="dans" id="dAns"></div>
+    <div class="drow"><button class="btn-red" id="dShow">Voir la réponse</button><button id="dNext">Suivant</button></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+/* ---------- stockage local ---------- */
+const KEY='rki-a2-v1';let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* ---------- compte à rebours et plan ---------- */
+const PLAN=[
+ ["2026-12-09","Mercredi 9","Prépositionnel de lieu et de temps, свой","fiches 1 à 3 + QCM « Prépositionnel » + phrases 1 à 25 du 8 décembre"],
+ ["2026-12-10","Jeudi 10","Accusatif : formes, animés, négation","fiches 4 et 5 + QCM « Accusatif »"],
+ ["2026-12-11","Vendredi 11","Куда / где, идти – ходить – пойти, ехать – ездить – поехать","fiche 6 + QCM « Direction » + phrases 26 à 33 du 8 décembre"],
+ ["2026-12-12","Samedi 12","Лежать / класть, стоять / ставить, висеть / вешать, сесть, лечь","fiche 7 + QCM « Position » + phrases 34 à 37 du 8 décembre"],
+ ["2026-12-13","Dimanche 13","Accusatif de temps (cours 9) et aspect","fiche 8 + QCM « Temps » + phrases 38 à 45 du 8 décembre"],
+ ["2026-12-14","Lundi 14","Test blanc et oral","les 45 phrases du 8 décembre jusqu'à toutes les savoir, QCM « Test blanc », 3 tirages d'oral"],
+ ["2026-12-15","Mardi 15","Contrôle écrit","relis les fiches 6 et 8 le matin, et les cases « où ? / vers où ? »"]
+];
+const now=new Date();const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayStr=ymd(t0);
+const diff=Math.round((new Date(2026,11,15)-t0)/864e5);
+$('jx').textContent=diff>0?'J-'+diff:diff===0?'J':'✓';
+$('jlabel').textContent=diff>0?"avant l'écrit":diff===0?"c'est aujourd'hui":'écrit passé';
+const cur=PLAN.find(p=>p[0]===todayStr);
+$('today').innerHTML=cur?`<b>Aujourd'hui :</b> ${esc(cur[2])} — ${esc(cur[3])}.`:(todayStr<PLAN[0][0]?`<b>Ce soir :</b> fais une première fois les 45 phrases de la séance du 8 décembre (onglet <a href="#trad">Traductions</a>) et marque celles que tu sais. Le programme commence demain.`:`<b>Rappel :</b> l'oral a lieu entre le 1ᵉʳ et le 15 décembre ; continue les tirages.`);
+S.plan=S.plan||{};
+const renderPlan=()=>{$('days').innerHTML=PLAN.map((p,i)=>`<li class="${S.plan[i]?'done':''} ${p[0]===todayStr?'now':''}"><div class="d">${esc(p[1])}<small>${p[0]===todayStr?"aujourd'hui":'décembre'}</small></div><div class="t"><b>${esc(p[2])}</b><br><span class="muted">${esc(p[3])}</span></div><input type="checkbox" data-i="${i}" aria-label="Fait : ${esc(p[1])}" ${S.plan[i]?'checked':''}></li>`).join('')};
+renderPlan();
+$('days').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;S.plan[i]=e.target.checked;save();renderPlan()});
+
+/* ---------- ORAL ---------- */
+const T=[
+{n:"Мой день",fr:"Ma journée",q:[
+["Во сколько вы встаёте и во сколько ложитесь спать? Сколько часов в день вы обычно спите?","À quelle heure vous levez-vous et vous couchez-vous ? Combien d'heures dormez-vous ?","Обычно я встаю в семь часов, а ложусь спать в полночь. Я сплю семь часов в день, но в выходные я сплю больше.","<b>в + heure (acc.)</b> : в семь часов, в восемь часов. ложиться : ложусь, ложишься."],
+["Сколько занятий у вас обычно бывает?","Combien de cours avez-vous d'habitude ?","Обычно у меня бывает три или четыре занятия в день. Каждый вторник у меня русский язык.","<b>каждый вторник</b> (acc. de temps) = tous les mardis."],
+["Где вы обычно обедаете?","Où déjeunez-vous d'habitude ?","Обычно я обедаю в столовой в университете с друзьями. Иногда я обедаю дома.","<b>в столовой</b> : adjectif substantivé au prépositionnel."],
+["У вас есть время хорошо завтракать и ужинать?","Avez-vous le temps de bien prendre le petit-déjeuner et de dîner ?","Утром у меня мало времени, поэтому я быстро завтракаю: пью кофе и ем бутерброд. Вечером я ужинаю дома, и у меня есть время приготовить ужин.","<b>у меня есть время</b> / у меня мало времени (gén. après мало)."],
+["Когда, где и с кем вы готовите домашнее задание? Обычно у вас большое домашнее задание?","Quand, où et avec qui faites-vous vos devoirs ? Sont-ils longs ?","Я готовлю домашнее задание вечером в библиотеке или дома. Обычно я занимаюсь одна (один), но иногда с подругой. Да, обычно у нас большое домашнее задание.","<b>где ?</b> → в библиотеке (prép.). готовить домашнее задание = faire ses devoirs."],
+["Что вы делаете по вечерам?","Que faites-vous le soir ?","По вечерам я читаю, смотрю фильмы или встречаюсь с друзьями. Иногда я хожу в кино или в театр.","<b>ходить в</b> + acc. (direction) : в кино, в театр, на концерт."],
+["Что вы делаете на выходных?","Que faites-vous le week-end ?","На выходных я отдыхаю: гуляю в парке, хожу в музей или на выставку. Иногда я езжу к родителям.","<b>на выставку</b> (acc., direction) mais <b>на выставке</b> (prép., lieu)."],
+["Что вы делаете на каникулах?","Que faites-vous pendant les vacances ?","На каникулах я путешествую. Летом я ездила (ездил) на море, а зимой я поеду в горы.","Passé aller-retour <b>ездил(а)</b>, futur <b>поеду</b>. Все каникулы = pendant toutes les vacances."],
+["Обычно вы довольны вашим днём или вы хотите что-то изменить?","Êtes-vous satisfait(e) de votre journée ou voulez-vous changer quelque chose ?","В общем, я довольна (доволен) своим днём, но я хочу больше спать и чаще заниматься спортом.","доволен (m.) / довольна (f.) + instrumental : своим днём."],
+["Какое время дня ваше любимое и почему?","Quel est votre moment préféré de la journée et pourquoi ?","Моё любимое время дня — вечер, потому что я свободна (свободен) и могу отдыхать, читать или гулять.","Toujours justifier avec <b>потому что</b>."]]},
+{n:"Моя учёба",fr:"Mes études",q:[
+["Где вы учитесь? На каком факультете?","Où étudiez-vous ? Dans quelle faculté ?","Я учусь в Высшей нормальной школе в Париже, на биологическом факультете (на факультете биологии).","<b>в</b> школе / в университете mais <b>на</b> факультете."],
+["На каком курсе вы учитесь?","En quelle année êtes-vous ?","Я учусь на втором курсе. (на первом, на третьем, на четвёртом курсе, в магистратуре)","<b>на</b> + ordinal au prép. : на втором курсе."],
+["Что вы изучаете?","Qu'étudiez-vous ?","Я изучаю биологию, а ещё я изучаю русский язык.","<b>изучать + acc.</b> : биологию, физику, историю, литературу, лингвистику, математику."],
+["Какие иностранные языки вы учили или учите? Почему вы их выбрали?","Quelles langues étrangères avez-vous apprises ? Pourquoi ?","В школе я учила (учил) английский и испанский языки. Сейчас я учу русский язык, потому что он красивый и мне интересна русская культура.","<b>их</b> (acc. de они). учить / изучать + acc."],
+["Какие дисциплины вам нравятся больше всего и почему?","Quelles matières préférez-vous et pourquoi ?","Больше всего мне нравится биология, потому что это интересно и полезно.","<b>мне нравится</b> + nominatif (sujet) ; pluriel : мне нравятся языки."],
+["Какие дисциплины вам нравятся меньше всего и почему?","Quelles matières aimez-vous le moins et pourquoi ?","Меньше всего мне нравится статистика, потому что это трудно и немного скучно.","меньше всего / больше всего."],
+["Вы хотите продолжить учиться в магистратуре или в докторантуре? Почему?","Voulez-vous continuer en master ou en doctorat ? Pourquoi ?","Да, сначала я хочу учиться в магистратуре, а потом в докторантуре, потому что я хочу заниматься наукой.","<b>в</b> магистратуре, <b>в</b> докторантуре (prép.)."],
+["Где вы хотите работать после университета?","Où voulez-vous travailler après l'université ?","После университета я хочу работать в лаборатории или в музее, может быть, за границей.","<b>где ?</b> → prép. : в лаборатории, в музее, в школе, в больнице."],
+["Вам трудно или легко учиться?","Est-ce difficile ou facile pour vous d'étudier ?","Иногда мне трудно, потому что у нас много занятий и большое домашнее задание, но мне всегда интересно.","<b>мне</b> трудно / легко / интересно (datif)."],
+["На ваш взгляд, что вы умеете делать лучше, чем другие?","À votre avis, que savez-vous faire mieux que les autres ?","По-моему, я хорошо умею организовывать своё время. И ещё я хорошо готовлю!","уметь + infinitif ; <b>своё</b> время (possesseur = sujet)."]]},
+{n:"Мой родной город",fr:"Ma ville natale",q:[
+["В каком городе вы родились? В каком городе вы живёте сейчас?","Dans quelle ville êtes-vous né(e) ? Où habitez-vous ?","Я родилась (родился) в Лионе. Сейчас я живу в Париже.","<b>в + prép.</b> : в Лионе, в Париже, в Марселе, в Женеве ; Бордо ne se décline pas."],
+["Вы любите свой родной город? Почему?","Aimez-vous votre ville natale ? Pourquoi ?","Да, я люблю свой родной город, потому что там живёт моя семья и там очень красиво.","любить + acc. : <b>свой</b> родной город."],
+["Где находится ваш родной город?","Où se trouve votre ville natale ?","Мой родной город находится на юго-востоке Франции, на реке Рона.","<b>на</b> севере, на юге, на западе, на востоке, <b>в</b> центре Франции."],
+["Когда основали ваш город?","Quand votre ville a-t-elle été fondée ?","Лион основали в сорок третьем году до нашей эры.","<b>в</b> + ordinal prép. + <b>году</b> ; до нашей эры = av. J.-C. Entraîne-toi dans l'onglet Dates."],
+["Как называется главная улица вашего родного города?","Comment s'appelle la rue principale de votre ville ?","Главная улица Лиона называется улица Республики.","называется + nominatif."],
+["Сколько человек живёт в вашем городе?","Combien d'habitants y a-t-il ?","В Лионе живёт примерно пятьсот тысяч человек.","тысяча / две тысячи / пять тысяч ; миллион / два миллиона / пять миллионов."],
+["Что вы больше всего любите в своём городе?","Qu'aimez-vous le plus dans votre ville ?","Больше всего я люблю старый город, набережные и большой парк «Золотая голова».","любить + acc. : старый город (inanimé = nominatif)."],
+["Что вы больше всего не любите в своём городе?","Qu'aimez-vous le moins dans votre ville ?","Больше всего я не люблю пробки и шум в центре.","в своём городе (prép. de свой)."],
+["Какие известные исторические события произошли в вашем городе?","Quels événements historiques ont eu lieu dans votre ville ?","В Лионе в тысяча восемьсот девяносто пятом году братья Люмьер сняли первый фильм.","Année au prép. : в тысяча восемьсот девяносто пят<b>ом</b> году."],
+["Что вы едите в своём городе?","Que mange-t-on dans votre ville ?","В Лионе едят кнели, лионский салат и сладкие пралине.","есть : ем, ешь, ест, едим, едите, едят."]]},
+{n:"Мой домашний питомец",fr:"Mon animal de compagnie",q:[
+["У вас есть домашний питомец? Кто это? Как его зовут?","Avez-vous un animal ? Qu'est-ce que c'est ? Comment s'appelle-t-il ?","Да, у меня есть кошка. Её зовут Муся. (Нет, у меня нет домашнего питомца, но я хочу собаку.)","у меня <b>есть</b> + nom. ; у меня <b>нет</b> + génitif ; <b>его / её</b> зовут (acc.)."],
+["У вас был домашний питомец в детстве и как его звали?","Aviez-vous un animal enfant ? Comment s'appelait-il ?","В детстве у меня была собака. Её звали Рекс.","был / была / было selon le genre : была собака, был кот."],
+["Какого цвета ваш домашний питомец?","De quelle couleur est-il ?","Моя кошка серая, а глаза у неё зелёные.","чёрный, белый, серый, рыжий (roux), коричневый."],
+["Что он любит есть?","Qu'aime-t-il manger ?","Она любит есть рыбу и курицу. И ещё она очень любит сыр!","acc. : рыбу, курицу, мясо, сыр."],
+["Он любит гулять?","Aime-t-il se promener ?","Нет, кошка не гуляет на улице, она всё время дома. Собака гуляет в парке каждый день.","<b>на улице</b> = dehors ; каждый день (acc. de temps)."],
+["Что он любит делать больше всего?","Qu'aime-t-il faire le plus ?","Больше всего она любит спать на диване и играть с мячиком.","<b>на диване</b> (où ? prép.)."],
+["Он любит говорить с вами?","Aime-t-il vous parler ?","Да! Когда я прихожу домой, она мяукает: так она говорит со мной.","мяукать (miauler), лаять (aboyer)."],
+["Он часто балуется? Вы с ним играете?","Fait-il souvent des bêtises ? Jouez-vous avec lui ?","Да, она часто балуется: играет с моими ручками и бумагами. Я играю с ней каждый вечер.","баловаться : балуюсь, балуешься, балуется. каждый вечер (acc.)."],
+["Как вы думаете, ваш домашний питомец вас любит? Почему?","Pensez-vous qu'il vous aime ? Pourquoi ?","По-моему, она меня любит, потому что всегда сидит рядом со мной, когда я занимаюсь или когда мне грустно.","Comme dans le texte du cours sur le chat Сергей."],
+["Расскажите смешную историю о своём домашнем питомце.","Racontez une histoire drôle sur votre animal.","Однажды моя кошка села в мою сумку и спала там весь день. Я искала (искал) её целый час!","<b>сесть в</b> + acc. ; <b>весь день, целый час</b> (acc. de temps)."]]},
+{n:"Как я учу русский язык",fr:"Comment j'apprends le russe",q:[
+["К какой языковой группе относится русский язык? Какие другие языки относятся к этой языковой группе?","À quel groupe linguistique appartient le russe ? Quelles autres langues ?","Русский язык относится к восточнославянской группе славянских языков. Украинский и белорусский языки тоже относятся к этой группе.","Les langues slaves de l'Ouest (польский, чешский) et du Sud (болгарский, сербский) sont d'autres groupes."],
+["Сколько слов в русском языке?","Combien de mots y a-t-il en russe ?","В русском языке примерно полмиллиона слов, но обычно человек знает и использует гораздо меньше.","Chiffre souvent cité (Vedomosti, juin 2026) : environ 500 000 mots."],
+["Сколько букв в русском алфавите? Кто создал русский алфавит?","Combien de lettres compte l'alphabet ? Qui l'a créé ?","В русском алфавите тридцать три буквы: десять гласных, двадцать одна согласная и два знака — твёрдый и мягкий. Первую славянскую азбуку создали Кирилл и Мефодий в девятом веке, а кириллицу потом создали их ученики. Алфавит называется так в честь Кирилла.","в девятом веке (prép. de temps)."],
+["Сколько человек говорит на русском языке?","Combien de personnes parlent russe ?","На русском языке говорит больше двухсот миллионов человек. Это один из самых больших языков мира.","говорить <b>на</b> русском языке (prép.)."],
+["В каких странах говорят на русском языке?","Dans quels pays parle-t-on russe ?","На русском языке говорят в России, в Беларуси, в Казахстане, в Кыргызстане и во многих других странах.","в + prép. : в России, в Беларуси, в Казахстане ; во Франции."],
+["На ваш взгляд, русский язык трудный или лёгкий? Какая тема самая трудная в русском языке? А самая лёгкая?","Le russe est-il difficile ? Quel est le thème le plus difficile ? Le plus facile ?","По-моему, русский язык трудный, но очень интересный. Самая трудная тема — падежи и глаголы движения. Самая лёгкая тема — алфавит.","самый / самая + adjectif = le plus…"],
+["Когда и где вы начали учить русский язык?","Quand et où avez-vous commencé le russe ?","Я начала (начал) учить русский язык в прошлом году в университете.","в прошлом году (prép.) ou <b>год назад</b> (acc. + назад)."],
+["Как вы учите русский язык?","Comment apprenez-vous le russe ?","Я хожу на занятия каждый вторник, делаю домашнее задание, учу новые слова и смотрю фильмы на русском языке.","<b>ходить на</b> занятия (acc.) ; каждый вторник."],
+["Почему вы учите русский язык?","Pourquoi apprenez-vous le russe ?","Я учу русский язык, потому что я люблю русскую литературу и хочу читать Толстого и Чехова в оригинале.","любить + acc. : русскую литературу ; читать Толстого (animé)."],
+["Какие авторы, которых вы знаете, писали или пишут на русском языке?","Quels auteurs écrivant en russe connaissez-vous ?","Я знаю Пушкина, Гоголя, Толстого, Достоевского, Чехова, Булгакова и Ахматову. Я читала (читал) «Преступление и наказание» Достоевского.","знать + acc. animé : Пушкина, Толстого, Ахматову."]]}
+];
+S.ans=S.ans||{};S.topic=S.topic??0;
+const renderChips=()=>{$('topicChips').innerHTML=T.map((t,i)=>`<button aria-pressed="${i==S.topic}" data-t="${i}">«${esc(t.n)}»</button>`).join('')};
+const renderTopic=()=>{const t=T[S.topic];$('qList').innerHTML=`<h3>«${esc(t.n)}» <span class="muted">— ${esc(t.fr)}</span></h3>`+t.q.map((q,j)=>`<div class="q" id="q${S.topic}-${j}"><div class="ru"><i>${j+1}.</i><span>${esc(q[0])}</span></div><div class="fr">${esc(q[1])}</div><details><summary>Exemple de réponse</summary><div class="model">${esc(q[2])}</div><div class="tip">Grammaire : ${q[3]}</div></details><textarea data-k="${S.topic}-${j}" aria-label="Ma réponse à la question ${j+1}" placeholder="Ma réponse…">${esc(S.ans[S.topic+'-'+j]||'')}</textarea></div>`).join('')};
+renderChips();renderTopic();
+$('topicChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.topic=+b.dataset.t;save();renderChips();renderTopic()});
+let st;$('qList').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.ans[k]=e.target.value;clearTimeout(st);st=setTimeout(save,300)});
+$('drawBtn').addEventListener('click',()=>{const ti=Math.floor(Math.random()*T.length);const qs=shuffle([...Array(10).keys()]).slice(0,3).sort((a,b)=>a-b);$('drawOut').innerHTML=`<p style="margin:14px 0 0"><b>Thème : «${esc(T[ti].n)}»</b></p><ol class="drawn">`+qs.map(j=>`<li>${esc(T[ti].q[j][0])} <a href="#oral" data-go="${ti}-${j}" class="muted">voir</a></li>`).join('')+'</ol>';resetT()});
+$('drawOut').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const[ti,j]=a.dataset.go.split('-');S.topic=+ti;save();renderChips();renderTopic();const el=$('q'+ti+'-'+j);el.querySelector('details').open=true;el.scrollIntoView({behavior:'smooth',block:'start'})});
+let left=90,tick=null;const showT=()=>{$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('timer').classList.toggle('end',left<=0)};
+const resetT=()=>{clearInterval(tick);tick=null;left=90;$('tStart').textContent='Démarrer';showT()};
+$('tStart').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('tStart').textContent='Reprendre';return}if(left<=0)left=90;$('tStart').textContent='Pause';tick=setInterval(()=>{left--;showT();if(left<=0){clearInterval(tick);tick=null;$('tStart').textContent='Démarrer'}},1000)});
+$('tReset').addEventListener('click',resetT);
+
+/* ---------- QCM : la première option est la bonne ---------- */
+const CAT={P:"Prépositionnel",A:"Accusatif",D:"Direction",V:"Position",H:"Temps",X:"Test blanc"};
+const Q=[
+["P","Моя подруга живёт в ___.",["Москве","Москву","Москва"],"Où ? → в + prépositionnel : Москва → в Москве."],
+["P","Сегодня ___ холодно.",["на улице","в улице","на улицу"],"на улице = dehors (lieu, prép.)."],
+["P","Студенты учатся на разных ___.",["факультетах","факультетов","факультеты"],"Prép. pluriel -ах : на факультетах."],
+["P","Я родилась в две тысячи ___ году.",["шестом","шестой","шесть"],"Année : dernier mot à l'ordinal prépositionnel."],
+["P","Мы живём в двадцать ___ веке.",["первом","первый","первого"],"в двадцать первом веке."],
+["P","— Когда ты был в Берлине? — В ___.",["июне","июнь","июня"],"Mois : в + prép. → в июне."],
+["P","Мои друзья были в России в ___ году.",["прошлом","прошлый","прошлого"],"в прошлом году (prép.)."],
+["P","Экзамен будет на ___ неделе.",["следующей","следующую","следующая"],"Semaine : на + prép. → на следующей неделе."],
+["P","Дети играют в ___.",["саду","саде","сад"],"Exception en -у : в саду."],
+["P","Кошка спит на ___.",["полу","поле","пол"],"Exception : на полу (поле = un champ !)."],
+["P","Он рассказывает о ___ брате.",["своём","свой","своего"],"Possesseur = sujet → свой, au prép. : о своём."],
+["P","Это её машина. Она едет на ___ машине.",["своей","её","свою"],"Sujet = она = possesseur → на своей машине."],
+["P","Мы купили хлеб в ___.",["булочной","булочную","булочная"],"Adjectif substantivé : в булочной."],
+["P","Он хорошо играет на ___.",["скрипке","скрипку","скрипка"],"Instrument : играть на + prép."],
+["P","Сегодня у нас урок о ___.",["Чехове","Чехова","Чехов"],"о + prép. : о Чехове."],
+["P","Мы говорили о ___.",["Симоне де Бовуар","Симоне де Бовуаре","Симону де Бовуар"],"Nom étranger féminin en consonne : indéclinable."],
+["P","Где вы прочитали это? — В ___.",["интернете","интернет","интернета"],"Où ? → в интернете."],
+["A","Я жду ___.",["брата","брат","брате"],"Masc. animé : acc. = gén. → брата."],
+["A","Я вижу ___ на улице.",["маму","мама","маме"],"Fém. -а → -у."],
+["A","Мы любим ___ музыку.",["русскую","русская","русской"],"Adj. fém. acc. : -ую."],
+["A","Вчера она встретила ___ друга.",["старого","старый","старом"],"Masc. animé : adjectif en -ого."],
+["A","Ты знаешь Анну? — Да, я знаю ___.",["её","она","ней"],"Pronom acc. : её."],
+["A","___ старшую сестру зовут Анна.",["Мою","Моя","Моей"],"зовут + accusatif : мою сестру."],
+["A","Я ___ не видел.",["никого","никто","ни кого"],"Кого ? → никого не…"],
+["A","Она ___ не знает.",["ничего","ничто","нечего"],"ничего не… = ne… rien."],
+["A","Зрители смотрят ___ актёров.",["на","в","—"],"Regard dirigé vers : смотреть на + acc."],
+["A","Бабушка смотрит ___ телевизор.",["— (rien)","на","в"],"Contenu : смотреть телевизор, sans préposition."],
+["A","Мы ждём наших ___.",["родителей","родители","родителях"],"Pluriel animé : acc. = gén. → родителей."],
+["A","Я люблю свою ___.",["мать","матерь","матери"],"мать ne change pas à l'accusatif."],
+["A","Я видел ___ студентов.",["новых","новые","новыми"],"Pluriel animé : -ых."],
+["A","Я встретил ___ в метро.",["отца","отец","отцу"],"отец → отца (е mobile)."],
+["D","Вчера я ___ в кино.",["ходил","шёл","пойду"],"Aller-retour au passé = ходил (= был в кино)."],
+["D","Завтра мы ___ в театр.",["пойдём","ходили","шли"],"Futur à pied : пойти."],
+["D","Смотри, студенты сейчас ___ в библиотеку.",["идут","ходят","пойдут"],"Maintenant, une direction : идти."],
+["D","Летом я ___ в Италию.",["поеду","пойду","хожу"],"Futur en transport : поехать."],
+["D","Каждый день сестра ___ на работу на автобусе.",["ездит","едет","поедет"],"Habitude en transport : ездить."],
+["D","Где вы были вчера? — Я был ___.",["в музее","в музей","музея"],"Где ? → prép."],
+["D","Куда ты ходил утром? — Я ходил ___.",["на почту","на почте","почта"],"Куда ? → на + acc."],
+["D","В мае мы ездили ___.",["в Нормандию","в Нормандии","Нормандия"],"Куда ? → в + acc."],
+["D","Студенты идут ___.",["в большую аудиторию","в большой аудитории","большая аудитория"],"Direction : acc. -ую."],
+["D","Мы гуляли ___.",["в ботаническом саду","в ботанический сад","ботанический сад"],"гулять = état/lieu → prép."],
+["D","Завтра я ___ эту книгу в библиотеке.",["возьму","беру","брал"],"Futur de взять : возьму."],
+["V","Книги ___ на полке.",["стоят","лежат","висят"],"Les livres sur une étagère sont debout : стоят."],
+["V","Я ___ книги на полку.",["поставил","положил","повесил"],"Debout → поставить."],
+["V","Часы ___ на стене.",["висят","стоят","лежат"],"Accrochées au mur : висят."],
+["V","Мама ___ часы на стену.",["повесила","поставила","положила"],"Accrocher → повесить."],
+["V","Вилки и ножи ___ на столе.",["лежат","стоят","висят"],"À plat : лежат."],
+["V","Я положил вилки на ___.",["стол","столе","стола"],"Куда ? → acc. (стол inanimé)."],
+["V","Куда Игорь положил газеты? — В ___.",["ящик","ящике","ящика"],"Куда ? → в ящик."],
+["V","Она поставила цветы в ___.",["вазу","вазе","ваза"],"Куда ? → в вазу."],
+["V","Отец ___ на диван.",["садится","сидит","сидел"],"Mouvement vers : садиться на + acc."],
+["V","Отец ___ на диване.",["сидит","садится","сел"],"État : сидеть на + prép."],
+["V","Каждый вечер в 11 часов сестра ___ спать.",["ложится","лежит","легла"],"Habitude, mouvement : ложиться спать."],
+["V","Сегодня собака, как обычно, ___ на ковёр.",["легла","лежала","лежит"],"на ковёр (acc.) → verbe de mouvement : лечь → легла."],
+["V","Давай ___ за тот столик!",["сядем","сидим","сидели"],"Proposition : давай сядем (сесть)."],
+["H","Мы пойдём в театр в ___.",["субботу","субботе","суббота"],"Jour : в + acc."],
+["H","Я пойду обедать ___ час.",["через","за","на"],"Dans une heure = через час."],
+["H","Мы ходили в театр неделю ___.",["назад","через","за"],"Il y a une semaine = неделю назад."],
+["H","Он занимался ___ день.",["весь","всю","всё"],"день (masc.) → весь день."],
+["H","Я читал ___ ночь.",["всю","весь","все"],"ночь (fém.) → всю ночь."],
+["H","Мы отдыхали на юге ___ лето.",["всё","весь","всю"],"лето (neutre) → всё лето."],
+["H","Он делает гимнастику ___ утро.",["каждое","каждый","каждую"],"утро (neutre) → каждое утро."],
+["H","Мы смотрим фильмы ___ неделю.",["каждую","каждый","каждое"],"неделя (fém.) → каждую неделю."],
+["H","Вы можете взять эту книгу ___ месяц.",["на","за","через"],"Durée prévue = на месяц."],
+["H","Я прочитал эту книгу ___ неделю.",["за","на","через"],"Temps pour finir = за неделю (+ perfectif)."],
+["H","Анна ___ книгу четыре дня.",["читала","прочитала","прочитает"],"Durée sans préposition → imperfectif."],
+["H","Рабочие построили это здание ___ год.",["за","на","—"],"Perfectif + résultat → за год."],
+["H","Стихотворение было трудным, и Виктор ___ его час.",["учил","выучил","выучит"],"Durée (час) → imperfectif учил."],
+["H","Через час он ___ стихотворение.",["выучил","учил","учит"],"Résultat atteint → perfectif выучил."],
+["H","Тамара и Олег пришли ___ час после нас.",["через","за","назад"],"Plus tard (passé) = через."],
+["H","Когда вы начали изучать русский язык? — Два года ___.",["назад","через","за"],"Il y a deux ans = два года назад."]
+];
+S.best=S.best||{};let cat=S.cat||'P',queue=[],pos=0,score=0,errs=[],done=false;
+const renderCats=()=>{$('catChips').innerHTML=Object.keys(CAT).map(k=>`<button aria-pressed="${k===cat}" data-c="${k}">${CAT[k]}${S.best[k]!=null?`<span class="best">${S.best[k]}%</span>`:''}</button>`).join('')};
+const start=c=>{cat=c;S.cat=c;save();const pool=Q.map((q,i)=>i).filter(i=>c==='X'||Q[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
+const renderQ=()=>{const box=$('qcm');if(pos>=queue.length){const pc=Math.round(100*score/queue.length);if(S.best[cat]==null||pc>S.best[cat])S.best[cat]=pc;save();renderCats();box.innerHTML=`<h3>${score} / ${queue.length} — ${pc} %</h3><p>${pc>=85?'Très bien ! Passe à la notion suivante.':pc>=60?'Pas mal. Relis la fiche puis recommence.':'Relis la fiche correspondante, puis refais la série.'}</p>${errs.length?`<p><b>À revoir :</b></p><ul class="errs">${errs.map(i=>`<li>${esc(Q[i][1].replace('___',Q[i][2][0]))} <span class="muted">— ${esc(Q[i][3])}</span></li>`).join('')}</ul>`:''}<button class="btn-red" id="again">Recommencer</button>`;$('again').onclick=()=>start(cat);return}
+ const q=Q[queue[pos]];const opts=shuffle(q[2]);done=false;
+ box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
+$('qcm').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!done){done=true;const q=Q[queue[pos]],good=b.dataset.o===q[2][0];if(good)score++;else errs.push(queue[pos]);$('qcm').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===q[2][0])x.classList.add('ok');else if(x===b)x.classList.add('ko')});$('gap').textContent=q[2][0].startsWith('—')?'∅':q[2][0];const f=$('fb2');f.className='fb2 show '+(good?'good':'bad');f.innerHTML=`<b>${good?'Juste.':'Non : '+esc(q[2][0])+'.'}</b> ${esc(q[3])}`;$('nextQ').classList.add('show');$('nextQ').focus();return}
+ if(e.target.id==='nextQ'){pos++;renderQ()}});
+$('catChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.c)});
+start(cat);
+
+/* ---------- TRADUCTIONS ---------- */
+const TR=[
+["9","Nous aurons des examens dans un mois.","У нас будут экзамены через месяц."],
+["9","Elle a été à Berlin il y a deux semaines.","Она была в Берлине две недели назад."],
+["9","J'ai travaillé à la bibliothèque toute la journée.","Я работал(а) в библиотеке весь (целый) день."],
+["9","Mardi, Julie ira à cette exposition.","Во вторник Жюли пойдёт на эту выставку."],
+["9","Les amis ont parlé pendant toute la soirée.","Друзья разговаривали весь (целый) вечер."],
+["9","Chaque jour j'assiste aux cours de mathématique.","Каждый день я хожу на занятия по математике."],
+["9","Il y a une semaine que j'ai acheté ce livre.","Я купил(а) эту книгу неделю назад."],
+["9","Vendredi, nous irons à Strasbourg.","В пятницу мы поедем в Страсбург."],
+["9","Je l'ai attendue toute la journée.","Я ждал(а) её весь (целый) день."],
+["9","Des amis nous ont invités chez eux. Nous sommes arrivés à 14 heures. Tamara et Oleg sont arrivés une heure plus tard.","Друзья пригласили нас в гости. Мы пришли в два часа. Тамара и Олег пришли через час."],
+["9","Dans une semaine nous irons à La Rochelle. Nous ne reviendrons à Paris que dans un mois. Nous resterons à La Rochelle tout le mois de janvier.","Через неделю мы поедем в Ла-Рошель. Мы вернёмся в Париж только через месяц. Мы будем жить в Ла-Рошели весь январь."],
+["9","Nous étudions la linguistique. Nous avons un cours tous les mardis.","Мы изучаем лингвистику. У нас занятие каждый вторник."],
+["9","Mon amie m'a pris un livre pour une semaine. Elle lira ce livre en une semaine.","Моя подруга взяла у меня книгу на неделю. Она прочитает эту книгу за неделю."],
+["9","En combien de temps as-tu appris l'anglais ? — En une année.","За сколько времени ты выучил(а) английский язык? — За год."],
+["9","Je rencontre cette fille chaque jour.","Я встречаю эту девушку каждый день."],
+["4","Mon frère est né en 1975.","Мой брат родился в тысяча девятьсот семьдесят пятом году."],
+["4","Cette année j'ai commencé à étudier à l'université.","В этом году я начал(а) учиться в университете."],
+["4","Vas-tu étudier le russe l'année prochaine ?","Ты будешь учить русский язык в следующем году?"],
+["4","Mes amis étaient en Russie l'année dernière.","Мои друзья были в России в прошлом году. (= ездили в Россию)"],
+["4","Nous aurons les vacances d'été en juillet et en août.","У нас будут летние каникулы в июле и в августе."],
+["4","Vous parlez de votre amie ? Vos parents demandent des nouvelles de votre amie.","Вы говорите о своей подруге? Ваши родители спрашивают о вашей подруге."],
+["3","Ivan fait ses études à l'École d'ingénieurs de Genève.","Иван учится в Женевской инженерной школе."],
+["3","Béatrice a fait ses études à la Faculté d'économie de l'Université de Bruxelles.","Беатрис училась на экономическом факультете Брюссельского университета."],
+["3","Ce professeur enseigne à l'École polytechnique de Lausanne.","Этот преподаватель преподаёт в Лозаннской политехнической школе."],
+["3","Avez-vous fait vos études à l'Université de Moscou ou à celle de Saint-Pétersbourg ?","Вы учились в Московском или в Санкт-Петербургском университете?"],
+["3","Ce professeur travaille-t-il à l'Université de Lyon ?","Этот преподаватель работает в Лионском университете?"],
+["3","Ce chirurgien enseigne-t-il à la Faculté de médecine ?","Этот хирург преподаёт на медицинском факультете?"],
+["2","Le manuel est posé sur le canapé, et le dictionnaire est sur l'étagère.","Учебник лежит на диване, а словарь стоит на полке."],
+["2","L'horloge est accrochée au mur. Le tableau est posé sur la table.","Часы висят на стене. Картина лежит на столе."],
+["2","Hier, les amies étaient au musée, à l'exposition.","Вчера подруги были в музее на выставке."],
+["2","Ta grand-mère et ton grand-père habitent-ils en ville ou à la campagne ?","Твои бабушка и дедушка живут в городе или в деревне?"],
+["2","Hier, à l'arrêt, j'ai vu une amie.","Вчера на остановке я видел(а) подругу."],
+["2","As-tu des amis à l'université, dans ton année ?","У тебя есть друзья в университете, на твоём курсе?"],
+["2","Cet été, nous étions dans les Alpes et en Espagne.","Этим летом мы были в Альпах и в Испании."],
+["2","Où travaille cette personne ? — Elle ne travaille nulle part, elle fait ses études à l'université.","Где работает этот человек? — Он нигде не работает, он учится в университете."],
+["8","Mes parents sont actuellement à Paris.","Мои родители сейчас в Париже.","где ? → в + prép."],
+["8","Samedi, je suis allé au théâtre voir un ballet.","В субботу я ходил(а) в театр смотреть балет.","в + jour (acc.) ; ходил = aller-retour"],
+["8","La Belgique se trouve au nord, et le Japon à l'est.","Бельгия находится на севере, а Япония — на востоке.","на севере, на востоке"],
+["8","Mes robes et mes costumes sont (suspendus) dans l'armoire.","Мои платья и костюмы висят в шкафу.","висеть ; в шкафу (-у)"],
+["8","Les fleurs sont dans un vase.","Цветы стоят в вазе.","стоять (debout)"],
+["8","Le garçon parlait de (son) chien.","Мальчик говорил о своей собаке.","свой, prép. fém."],
+["8","Aujourd'hui, il fait chaud dehors.","Сегодня на улице тепло (жарко).","на улице = dehors"],
+["8","Dans notre Université, il y a une Faculté de médecine.","В нашем университете есть медицинский факультет.","в нашем (prép.) ; есть"],
+["8","Où faites-vous vos études ? — Je fais mes études à la Faculté d'histoire de l'École Normale Supérieure.","Где вы учитесь? — Я учусь на историческом факультете Высшей нормальной школы.","на факультете ; complément au génitif"],
+["8","Habitez-vous dans un grand appartement ou dans un petit ?","Вы живёте в большой квартире или в маленькой?","adj. fém. prép. -ой"],
+["8","Dans quelle rue se trouve cet hôpital ?","На какой улице находится эта больница?","на улице ; на какой"],
+["8","Où travaille-t-il ? Il ne travaille nulle part.","Где он работает? Он нигде не работает.","нигде не"],
+["8","De qui le professeur a-t-il parlé ? Il a parlé de l'artiste Serov.","О ком говорил преподаватель? Он говорил о художнике Серове.","о ком ? о художнике Серове"],
+["8","Mon ami est étudiant en première année à la faculté des lettres de l'université de Genève.","Мой друг учится на первом курсе филологического факультета Женевского университета.","на первом курсе ; Женевский"],
+["8","Aujourd'hui, Anna portait une jupe rouge et un pull bleu.","Сегодня Анна была в красной юбке и в синем свитере.","быть в + prép. = porter"],
+["8","Vous êtes déjà venu dans notre ville ? — Non, je ne suis jamais venu dans votre ville.","Вы уже были в нашем городе? — Нет, я никогда не был в вашем городе.","никогда не ; в нашем / вашем"],
+["8","Hier, nous avons eu un cours sur Anna Akhmatova.","Вчера у нас был урок (была лекция) об Анне Ахматовой.","об + voyelle ; Ахматова → Ахматовой"],
+["8","Sais-tu à quelle page se trouve ce texte ?","Ты знаешь, на какой странице находится этот текст?","на странице"],
+["8","Quand étiez-vous à Rome ? — J'étais à Rome en mars.","Когда вы были в Риме? — Я был(а) в Риме в марте.","в Риме ; в марте"],
+["8","Quand avez-vous vos vacances ? — En janvier et en août.","Когда у вас каникулы? — В январе и в августе.","mois : в + prép."],
+["8","J'ai commencé à apprendre le russe l'année dernière et je parle déjà bien russe.","Я начал(а) учить русский язык в прошлом году и уже хорошо говорю по-русски.","в прошлом году"],
+["8","Édith Piaf est née en 1915 (en toutes lettres).","Эдит Пиаф родилась в тысяча девятьсот пятнадцатом году.","ordinal prép. sur le dernier mot"],
+["8","Mon frère est né en 2001 (en toutes lettres).","Мой брат родился в две тысячи первом году.","две тысячи первом"],
+["8","Tu as cours la semaine prochaine ?","У тебя будут занятия на следующей неделе?","на + prép. pour la semaine"],
+["8","C'est ta sœur Marina. Tu parles de ta sœur Marina. J'écoute ce que tu me racontes sur ta sœur Marina.","Это твоя сестра Марина. Ты рассказываешь о своей сестре Марине. Я слушаю о твоей сестре Марине.","свой si possesseur = sujet, sinon твой"],
+["8","J'ai oublié à la maison (mes) cahiers et (mon) stylo.","Я забыл(а) дома свои тетради и свою ручку.","acc. ; дома = à la maison"],
+["8","Comment s'appelle ton nouvel ami ?","Как зовут твоего нового друга?","зовут + acc. animé"],
+["8","Comment vas-tu te rendre à Deauville ? En train, en bus ou en voiture ?","Как ты поедешь в Довиль? На поезде, на автобусе или на машине?","поехать ; на + transport"],
+["8","Il fait chaud aujourd'hui. Les enfants rêvent de glaces.","Сегодня жарко. Дети мечтают о мороженом.","мечтать о + prép. ; adj. substantivé"],
+["8","Qui connaissez-vous dans cette ville ? Nous ne connaissons personne dans cette ville.","Кого вы знаете в этом городе? Мы никого не знаем в этом городе.","кого ? никого не"],
+["8","Hier, nous sommes allés à la piscine et demain, nous irons au théâtre.","Вчера мы ходили в бассейн, а завтра мы пойдём в театр.","ходили / пойдём + acc."],
+["8","Maintenant, nous allons en cours et après les cours, nous irons à la cantine.","Сейчас мы идём на занятия, а после занятий мы пойдём в столовую.","идём / пойдём ; в столовую"],
+["8","Où irez-vous cet été ? — Cet été, j'irai au Japon.","Куда вы поедете этим летом? — Этим летом я поеду в Японию.","куда ? в Японию"],
+["8","Les fourchettes et les couteaux sont sur la table parce que je les y ai posés.","Вилки и ножи лежат на столе, потому что я положил(а) их на стол.","лежат на столе / положил на стол"],
+["8","Anna range sa chambre. Elle a remis chaque chose à sa place.","Анна убирает свою комнату. Она положила каждую вещь на своё место.","каждую вещь (acc.) ; на своё место"],
+["8","Où ai-je mis (mes) lunettes ? — Je crois que tu les as mises dans (ton) sac.","Куда я положил(а) свои очки? — Я думаю, что ты положил(а) их в свою сумку.","куда ? в свою сумку"],
+["8","Notre chien était couché sur le tapis.","Наша собака лежала на ковре.","лежать на + prép."],
+["8","Quand irez-vous à l'exposition ? Nous irons à l'exposition samedi.","Когда вы пойдёте на выставку? Мы пойдём на выставку в субботу.","на выставку ; в субботу"],
+["8","Quand allez-vous déjeuner ? — Je vais déjeuner dans une heure.","Когда вы пойдёте обедать? — Я пойду обедать через час.","через час"],
+["8","Quand sera Noël ? Dans un mois.","Когда будет Рождество? Через месяц.","через месяц"],
+["8","Avez-vous déjà déjeuné ? — Oui, j'ai déjeuné il y a une demi-heure.","Вы уже пообедали? — Да, я пообедал(а) полчаса назад.","полчаса назад"],
+["8","Combien de temps êtes-vous restée à l'université hier ? — Je suis restée à l'université toute la journée.","Сколько времени вы были в университете вчера? — Я была в университете весь день.","весь день"],
+["8","Combien de temps as-tu mis pour lire cet article ? — Je l'ai lu en deux heures.","За сколько времени ты прочитал(а) эту статью? — Я прочитал(а) её за два часа.","за + perfectif"],
+["8","Il y a une semaine (que) j'ai acheté ce dictionnaire.","Я купил(а) этот словарь неделю назад.","неделю назад"],
+["8","J'aime courir. Je cours chaque matin.","Я люблю бегать. Я бегаю каждое утро.","каждое утро ; бегать"]
+];
+const SER={"8":"Séance du 8 déc. · 45 phrases","9":"Cours 9 · temps","4":"Cours 4 · dates","3":"Cours 3 · universités","2":"Cours 2 · lieu","all":"Toutes"};
+S.known=S.known||{};let ser=S.ser2||'8';
+const renderTr=()=>{$('trChips').innerHTML=['8','9','4','3','2','all'].map(k=>`<button aria-pressed="${k===ser}" data-s="${k}">${SER[k]}</button>`).join('');const list=TR.map((t,i)=>[t,i]).filter(([t])=>ser==='all'||t[0]===ser);const k=list.filter(([,i])=>S.known[i]).length;$('trCount').textContent=`${k} / ${list.length} marquées comme sues.`;$('trList').innerHTML=list.map(([t,i],n)=>`<div class="tr ${S.known[i]?'known':''}" data-i="${i}"><div class="f">${ser!=='all'?`<b>${n+1}.</b> `:''}${esc(t[1])}</div><div class="r"><span lang="ru">${esc(t[2])}</span>${t[3]?`<small class="tg">${esc(t[3])}</small>`:''}</div><div class="act"><button class="sh">Correction</button><button class="kn">${S.known[i]?'Je sais ✓':'Je sais'}</button></div></div>`).join('')};
+$('trChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ser=b.dataset.s;S.ser2=ser;save();renderTr()});
+$('trList').addEventListener('click',e=>{const c=e.target.closest('.tr');if(!c)return;if(e.target.classList.contains('sh')){c.classList.toggle('open')}else if(e.target.classList.contains('kn')){const i=c.dataset.i;S.known[i]=!S.known[i];save();renderTr()}});
+renderTr();
+
+/* ---------- DATES ---------- */
+const ORD=["","первом","втором","третьем","четвёртом","пятом","шестом","седьмом","восьмом","девятом","десятом","одиннадцатом","двенадцатом","тринадцатом","четырнадцатом","пятнадцатом","шестнадцатом","семнадцатом","восемнадцатом","девятнадцатом"];
+const TORD=["","","двадцатом","тридцатом","сороковом","пятидесятом","шестидесятом","семидесятом","восьмидесятом","девяностом"];
+const TC=["","","двадцать","тридцать","сорок","пятьдесят","шестьдесят","семьдесят","восемьдесят","девяносто"];
+const HC=["","сто","двести","триста","четыреста","пятьсот","шестьсот","семьсот","восемьсот","девятьсот"];
+const HO=["","сотом","двухсотом","трёхсотом","четырёхсотом","пятисотом","шестисотом","семисотом","восьмисотом","девятисотом"];
+const yr=y=>{const th=Math.floor(y/1000),r=y%1000,h=Math.floor(r/100),tu=r%100,t=Math.floor(tu/10),u=y%10;if(r===0)return th===1?'тысячном':'двухтысячном';const w=[th===1?'тысяча':'две тысячи'];if(tu===0){w.push(HO[h]);return w.join(' ')}if(h)w.push(HC[h]);if(tu<20)w.push(ORD[tu]);else if(u===0)w.push(TORD[t]);else w.push(TC[t],ORD[u]);return w.join(' ')};
+const cent=c=>c<20?ORD[c]:c===20?'двадцатом':'двадцать '+ORD[c-20];
+const P=[["Жанна д'Арк",1412,1431,1],["Блез Паскаль",1623,1662,0],["Наполеон Бонапарт",1769,1821,0],["Виктор Гюго",1802,1885,0],["Мария Кюри",1867,1934,1],["Алис Ги",1873,1968,1],["Шарль де Голль",1890,1970,0],["Симона де Бовуар",1908,1986,1],["Эдит Пиаф",1915,1963,1],["Симона Вейль",1927,2017,1],["Аньес Варда",1928,2019,1],["Франсуа Трюффо",1932,1984,0],["Роми Шнайдер",1938,1982,1]];
+let dmode=S.dmode||'p',dcur=null;
+const renderD=()=>{$('dChips').innerHTML=[['p','Personnages'],['y','Année au hasard'],['m','Ma date de naissance']].map(([k,l])=>`<button aria-pressed="${k===dmode}" data-m="${k}">${l}</button>`).join('');newD()};
+const newD=()=>{$('dAns').classList.remove('show');let pr,an;
+ if(dmode==='p'){const p=P[Math.floor(Math.random()*P.length)];dcur=p;const f=p[3];pr=`<div class="dname">${esc(p[0])}</div><div class="dbig">${p[1]} – ${p[2]}</div><div class="muted">Когда ${f?'она родилась':'он родился'} и когда ${f?'умерла':'умер'} ?</div>`;an=`${f?'Она родилась':'Он родился'} в ${yr(p[1])} году и ${f?'умерла':'умер'} в ${yr(p[2])} году.`}
+ else if(dmode==='y'){const y=1100+Math.floor(Math.random()*930);pr=`<div class="muted">В каком году? В каком веке?</div><div class="dbig">${y}</div>`;an=`в ${yr(y)} году · в ${cent(Math.ceil(y/100))} веке`}
+ else{const v=S.birth||'';pr=`<div class="muted">Écris ton année de naissance pour t'entraîner à « Я родился / родилась в … году ».</div><div class="drow"><input id="by" inputmode="numeric" maxlength="4" value="${esc(v)}" aria-label="Année de naissance" style="font-size:28px;width:5.5em;text-align:center;border:2px solid var(--ink);border-radius:10px;padding:6px;background:var(--card)"></div>`;an=''}
+ $('dPrompt').innerHTML=pr;$('dAns').textContent=an;
+ if(dmode==='m'){const upd=()=>{const y=+$('by').value;S.birth=$('by').value;save();$('dAns').textContent=y>=1000&&y<2100?`Я родился / родилась в ${yr(y)} году.`:'Une année entre 1000 et 2099.'};$('by').addEventListener('input',upd);upd()}};
+$('dChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dmode=b.dataset.m;S.dmode=dmode;save();renderD()});
+$('dShow').addEventListener('click',()=>$('dAns').classList.add('show'));
+$('dNext').addEventListener('click',newD);
+renderD();
+
+/* ---------- navigation par ancre ---------- */
+const VIEWS=['plan','oral','fiches','exos','trad','dates'];
+const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+}
+</script>
+</body>
+</html>
