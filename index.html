@@ -402,11 +402,13 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .mbox label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 .mbox label small{font-weight:400;color:var(--soft)}
 .mbox input,.mbox textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:17px;background:var(--bg)}
-.mbox textarea{min-height:64px;resize:vertical}
+.mbox textarea{min-height:56px;resize:vertical}
+.mbox label{margin-top:10px}
 .wchips{display:flex;flex-wrap:wrap;gap:6px}
 .wchips button{min-height:38px;padding:4px 10px;font-size:16px;border-color:var(--line);border-radius:999px}
 .wchips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mact{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:-18px;margin:14px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1.5px solid var(--line);z-index:1}
+.mact button{flex:1 1 140px}
 .merr{color:var(--ko);font-size:14px;min-height:1em;margin-top:6px}
 .preview{margin-top:12px;background:var(--hl);border-radius:10px;padding:8px 12px;font-size:15px}
 .mylist{margin-top:18px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
