@@ -7,7 +7,7 @@ Le site tient en trois fichiers : `index.html` (la page), `data.js` (questions, 
 Onglets :
 - **Plan** : programme jour par jour jusqu'à l'écrit, avec compte à rebours ;
 - **Oral** : les 50 questions des 5 thèmes, traduction, exemple de réponse, point de grammaire, cadre pour écrire sa réponse, tirage au sort chronométré ;
-- **Fiches** : grammaire des cours 1 à 9 (prépositionnel, свой, accusatif, direction, verbes de position, accusatif de temps) ;
+- **Fiches** : grammaire des cours 1 à 9 (prépositionnel, свой, accusatif, direction, verbes de position, accusatif de temps), chacune avec un générateur d'exercices aléatoires (réponse écrite ou à choix, exceptions signalées dans la correction) ;
 - **QCM** : environ 70 questions corrigées par notion, un test blanc de 20 questions, et « Mes erreurs », qu'on enrichit depuis tout le site (mot touché, carte retournée, mauvaise réponse) ;
 - **Traductions** : phrases des cours et de la séance de révision du 8 décembre, avec correction ;
 - **Dates** : entraînement à « в … году » ;
@@ -24,6 +24,7 @@ Après une modification de `index.html` ou `data.js` :
 pip install natasha pymorphy2 playwright && playwright install chromium
 python3 build/glosses_src.py      # traductions → build/glosses.json
 python3 build/build_dico.py .     # analyse → dico.json, liste des mots sans traduction dans build/missing.txt
+python3 build/build_gen.py .      # tables de déclinaison des générateurs → gen.js
 ```
 
 L'analyse morphologique en contexte vient de [Natasha](https://github.com/natasha/natasha), vérifiée par pymorphy2 ; les traductions sont écrites à la main dans `build/glosses_src.py`.
