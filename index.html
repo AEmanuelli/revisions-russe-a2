@@ -289,6 +289,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
   <p class="muted">« Mes erreurs » reprend tes fautes de la fiche du 8 décembre (phrases 1 à 25). Sinon, choisis une notion ou lance le test blanc (20 questions mélangées). Chaque réponse est expliquée.</p>
   <div class="chips" id="catChips" role="group" aria-label="Notions"></div>
   <div class="qcm" id="qcm" aria-live="polite"></div>
+  <div id="myErrBox"></div>
 </section>
 
 <!-- TRAD -->
@@ -392,7 +393,44 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .pop .pa{margin-top:10px;min-height:40px;padding:4px 12px;font-size:14px;border-color:var(--line)}
 ::highlight(rkiw){background-color:#ffd84a;color:#1b2a6b}
 </style>
-<div class="pop" id="pop" role="dialog" aria-label="Dictionnaire" hidden><button class="x" id="popX" aria-label="Fermer">×</button><div class="pw" id="popW"></div><div class="pl" id="popL"></div><div class="pg" id="popG"></div><div class="pc" id="popC"></div><div class="ph" id="popH"></div><button class="pa" id="popAdd">+ Ajouter à mes cartes</button></div>
+<div class="pop" id="pop" role="dialog" aria-label="Dictionnaire" hidden><button class="x" id="popX" aria-label="Fermer">×</button><div class="pw" id="popW"></div><div class="pl" id="popL"></div><div class="pg" id="popG"></div><div class="pc" id="popC"></div><div class="ph" id="popH"></div><button class="pa" id="popAdd">+ Ajouter à mes cartes</button> <button class="pa" id="popErr">+ Mes erreurs</button></div>
+<style>
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,18,50,.45);display:grid;place-items:center;padding:12px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border:2px solid var(--ink);border-radius:16px;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:18px}
+.mbox h3{margin:0 0 4px}
+.mbox label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+.mbox label small{font-weight:400;color:var(--soft)}
+.mbox input,.mbox textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:17px;background:var(--bg)}
+.mbox textarea{min-height:64px;resize:vertical}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchips button{min-height:38px;padding:4px 10px;font-size:16px;border-color:var(--line);border-radius:999px}
+.wchips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.merr{color:var(--ko);font-size:14px;min-height:1em;margin-top:6px}
+.preview{margin-top:12px;background:var(--hl);border-radius:10px;padding:8px 12px;font-size:15px}
+.mylist{margin-top:18px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.mylist summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.mylist li{margin:8px 0}
+.mylist li button{min-height:32px;padding:2px 10px;font-size:13px;border-color:var(--line);margin-left:6px}
+.toast{position:fixed;z-index:40;left:50%;top:14px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700}
+.toast[hidden]{display:none}
+</style>
+<div class="modal" id="errForm" hidden role="dialog" aria-label="Ajouter à mes erreurs"><div class="mbox">
+  <h3>Ajouter à mes erreurs</h3>
+  <p class="muted" style="margin:0">Ça devient une question du QCM « Mes erreurs » et une carte du paquet du même nom : ta faute, la bonne réponse et un autre piège.</p>
+  <div id="efWords"><label>Touche le mot sur lequel tu hésites</label><div class="wchips" id="efChips"></div></div>
+  <label for="efS">Phrase avec un trou <small>(___ marque la place du mot)</small></label><textarea id="efS"></textarea>
+  <label for="efC">Bonne réponse</label><input id="efC" autocomplete="off">
+  <label for="efE">Ce que j'ai écrit ou pensé</label><input id="efE" autocomplete="off" placeholder="ta faute">
+  <label for="efO">Autre piège <small>(proposé automatiquement, modifiable, facultatif)</small></label><input id="efO" autocomplete="off">
+  <label for="efX">Explication <small>(facultative)</small></label><input id="efX" autocomplete="off">
+  <div class="preview" id="efPrev"></div>
+  <div class="merr" id="efMsg"></div>
+  <div class="mact"><button class="btn-red" id="efSave">Enregistrer</button><button id="efCancel">Annuler</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
 
 
 <script src="data.js"></script>
@@ -440,13 +478,15 @@ $('tReset').addEventListener('click',resetT);
 /* ---------- QCM : la première option est la bonne ---------- */
 const CAT={E:"Mes erreurs",P:"Prépositionnel",A:"Accusatif",D:"Direction",V:"Position",H:"Temps",X:"Test blanc"};
 
-S.best=S.best||{};let cat=S.cat2||'E',queue=[],pos=0,score=0,errs=[],done=false;
+S.best=S.best||{};S.myErr=S.myErr||[];let cat=S.cat2||'E',queue=[],pos=0,score=0,errs=[],done=false,QQ=Q,lastWrong='';
+const buildQQ=()=>Q.concat(S.myErr.map(m=>['E',m.s,m.o,m.e,m.id]));
 const renderCats=()=>{$('catChips').innerHTML=Object.keys(CAT).map(k=>`<button aria-pressed="${k===cat}" data-c="${k}">${CAT[k]}${S.best[k]!=null?`<span class="best">${S.best[k]}%</span>`:''}</button>`).join('')};
-const start=c=>{cat=c;S.cat2=c;save();const pool=Q.map((q,i)=>i).filter(i=>c==='X'||Q[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
-const renderQ=()=>{const box=$('qcm');if(pos>=queue.length){const pc=Math.round(100*score/queue.length);if(S.best[cat]==null||pc>S.best[cat])S.best[cat]=pc;save();renderCats();box.innerHTML=`<h3>${score} / ${queue.length} — ${pc} %</h3><p>${pc>=85?'Très bien ! Passe à la notion suivante.':pc>=60?'Pas mal. Relis la fiche puis recommence.':'Relis la fiche correspondante, puis refais la série.'}</p>${errs.length?`<p><b>À revoir :</b></p><ul class="errs">${errs.map(i=>`<li>${esc(Q[i][1].replace('___',Q[i][2][0]))} <span class="muted">— ${esc(Q[i][3])}</span></li>`).join('')}</ul>`:''}<button class="btn-red" id="again">Recommencer</button>`;$('again').onclick=()=>start(cat);return}
- const q=Q[queue[pos]];const opts=shuffle(q[2]);done=false;
- box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
-$('qcm').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!done){done=true;const q=Q[queue[pos]],good=b.dataset.o===q[2][0];if(good)score++;else errs.push(queue[pos]);$('qcm').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===q[2][0])x.classList.add('ok');else if(x===b)x.classList.add('ko')});$('gap').textContent=q[2][0].startsWith('—')?'∅':q[2][0];const f=$('fb2');f.className='fb2 show '+(good?'good':'bad');f.innerHTML=`<b>${good?'Juste.':'Non : '+esc(q[2][0])+'.'}</b> ${esc(q[3])}`;$('nextQ').classList.add('show');$('nextQ').focus();return}
+const start=c=>{cat=c;S.cat2=c;save();QQ=buildQQ();const pool=QQ.map((q,i)=>i).filter(i=>c==='X'||QQ[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
+const renderQ=()=>{const box=$('qcm');if(pos>=queue.length){const pc=Math.round(100*score/queue.length);if(S.best[cat]==null||pc>S.best[cat])S.best[cat]=pc;save();renderCats();box.innerHTML=`<h3>${score} / ${queue.length} — ${pc} %</h3><p>${pc>=85?'Très bien ! Passe à la notion suivante.':pc>=60?'Pas mal. Relis la fiche puis recommence.':'Relis la fiche correspondante, puis refais la série.'}</p>${errs.length?`<p><b>À revoir :</b></p><ul class="errs">${errs.map(i=>`<li>${esc(QQ[i][1].replace('___',QQ[i][2][0]))} <span class="muted">— ${esc(QQ[i][3])}</span></li>`).join('')}</ul>`:''}<button class="btn-red" id="again">Recommencer</button>`;$('again').onclick=()=>start(cat);return}
+ const q=QQ[queue[pos]];const opts=shuffle(q[2]);done=false;
+ box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}${q[4]?' · ajoutée par toi':''}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
+$('qcm').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!done){done=true;const q=QQ[queue[pos]],good=b.dataset.o===q[2][0];lastWrong=good?'':b.dataset.o;if(good)score++;else errs.push(queue[pos]);$('qcm').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===q[2][0])x.classList.add('ok');else if(x===b)x.classList.add('ko')});$('gap').textContent=q[2][0].startsWith('—')?'∅':q[2][0];const f=$('fb2');f.className='fb2 show '+(good?'good':'bad');f.innerHTML=`<b>${good?'Juste.':'Non : '+esc(q[2][0])+'.'}</b> ${esc(q[3])}`+(!good&&q[0]!=='E'?`<div style="margin-top:8px"><button class="adderr" style="min-height:38px;padding:4px 12px;font-size:14px;border-color:var(--line)">+ Ajouter à mes erreurs</button></div>`:'');$('nextQ').classList.add('show');$('nextQ').focus();return}
+ if(e.target.closest('.adderr')){const q=QQ[queue[pos]];const o=[q[2][0],lastWrong,...q[2].filter(x=>x!==q[2][0]&&x!==lastWrong)].slice(0,3);addMyErr({s:q[1],o,e:q[3]});e.target.closest('.adderr').outerHTML='<span class="copied">Ajoutée à « Mes erreurs » ✓</span>';return}
  if(e.target.id==='nextQ'){pos++;renderQ()}});
 $('catChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.c)});
 start(cat);
@@ -513,7 +553,7 @@ const showPop=(word,ais,sure)=>{if(!D){$('popW').textContent=word;$('popL').text
  const cs=(a[1]||'').split('.').find(x=>CHINT[x]);$('popH').textContent=sure&&cs&&L[1]!=='VERB'?'Ce cas sert pour : '+CHINT[cs]+'.':'';
  const k=lemKey(a[0]);$('popAdd').hidden=false;$('popAdd').textContent=(S.mine||[]).includes(k)?'Dans mes cartes ✓':'+ Ajouter à mes cartes';
  $('pop').hidden=false};
-const hidePop=()=>{$('pop').hidden=true;try{CSS.highlights&&CSS.highlights.delete('rkiw')}catch(e){}};
+const hidePop=()=>{if(!$('pop'))return;$('pop').hidden=true;try{CSS.highlights&&CSS.highlights.delete('rkiw')}catch(e){}};
 $('popX').addEventListener('click',hidePop);
 addEventListener('keydown',e=>{if(e.key==='Escape')hidePop()});
 const lemKey=li=>D.L[li][0]+'|'+D.L[li][1];
@@ -521,13 +561,13 @@ $('popAdd').addEventListener('click',()=>{if(popLemma==null)return;const k=lemKe
 const caretAt=(x,y)=>{if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p&&{node:p.offsetNode,off:p.offset}}if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r&&{node:r.startContainer,off:r.startOffset}}return null};
 const nodeAt=(blk,g)=>{const tw=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT);let n,acc=0;while(n=tw.nextNode()){const l=n.nodeValue.length;if(g<=acc+l)return[n,g-acc];acc+=l}return null};
 document.addEventListener('click',e=>{
- if(e.target.closest('button,a,summary,textarea,input,label,nav,#pop,.opts'))return;
+ if(e.target.closest('button,a,summary,textarea,input,label,nav,#pop,.opts,.modal'))return;
  const sel=getSelection();if(sel&&!sel.isCollapsed)return;
  const c=caretAt(e.clientX,e.clientY);if(!c||!c.node||c.node.nodeType!==3){hidePop();return}
  const blk=blockOf(c.node);const tw=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT);let n,g=0;while((n=tw.nextNode())&&n!==c.node)g+=n.nodeValue.length;if(n!==c.node)return;g+=c.off;
  const text=blk.textContent,ms=wordsOf(text);const idx=ms.findIndex(m=>g>=m.index&&g<=m.index+m[0].length);
  if(idx<0){hidePop();return}
- const m=ms[idx];
+ const m=ms[idx];popCtx={text,at:m.index,word:m[0]};
  try{if(window.Highlight&&CSS.highlights){const s1=nodeAt(blk,m.index),s2=nodeAt(blk,m.index+m[0].length);const r=document.createRange();r.setStart(s1[0],s1[1]);r.setEnd(s2[0],s2[1]);CSS.highlights.set('rkiw',new Highlight(r))}}catch(err){}
  if(!D){showPop(m[0]);return}
  const key=ms.map(x=>x[0]).join(' ');const ctx=D.C[key];
@@ -553,12 +593,13 @@ const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d
 S.srs=S.srs||{};S.vdir=S.vdir||'fr';
 const NEW_PER_DAY=20;
 const lemIndex=()=>{const m={};if(D)D.L.forEach((L,i)=>m[L[0]+'|'+L[1]]=i);return m};
-const vocabCard=(id,li)=>{const L=D.L[li];const ru=`<div class="face"><span class="cf" lang="ru">${esc(L[0])}</span><small>${esc(posLine(L))}</small></div>`,fr=`<div class="face">${esc(L[3])}</div>`;return S.vdir==='fr'?{id,f:fr,b:ru,tf:L[3],tb:L[0]}:{id,f:ru,b:fr,tf:L[0],tb:L[3]}};
+const vocabCard=(id,li)=>{const L=D.L[li];const ru=`<div class="face"><span class="cf" lang="ru">${esc(L[0])}</span><small>${esc(posLine(L))}</small></div>`,fr=`<div class="face">${esc(L[3])}</div>`;return S.vdir==='fr'?{id,f:fr,b:ru,tf:L[3],tb:L[0],ru:L[0]}:{id,f:ru,b:fr,tf:L[0],tb:L[3],ru:L[0]}};
 const DECKS=[
- {k:'p8',n:'Phrases du 8 décembre',d:'Français → russe, les 45 phrases de la fiche de révision.',cards:()=>TR.map((t,i)=>[t,i]).filter(([t])=>t[0]==='8').map(([t,i])=>({id:'p8-'+i,f:`<div class="face">${esc(t[1])}</div>`,b:`<div class="face"><span class="cf" lang="ru">${esc(t[2])}</span><small class="tg">${esc(t[3]||'')}</small></div>`,tf:t[1],tb:t[2]}))},
- {k:'gc',n:'Grammaire',d:'Règles, conjugaisons et expressions de temps du programme.',cards:()=>GC.map((g,i)=>({id:'gc-'+i,f:`<div class="face"><span class="cf">${esc(g[0])}</span></div>`,b:`<div class="face"><span class="cf">${esc(g[1])}</span></div>`,tf:g[0],tb:g[1]}))},
- {k:'or',n:"Questions d'oral",d:'Comprendre la question, puis la réponse modèle.',cards:()=>T.flatMap((t,ti)=>t.q.map((q,j)=>({id:'or-'+ti+'-'+j,f:`<div class="face"><span class="cf" lang="ru">${esc(q[0])}</span><small>«${esc(t.n)}»</small></div>`,b:`<div class="face" style="font-size:19px">${esc(q[1])}</div><div class="model">${esc(q[2])}</div>`,tf:q[0],tb:q[1]+' — '+q[2]})))},
+ {k:'p8',n:'Phrases du 8 décembre',d:'Français → russe, les 45 phrases de la fiche de révision.',cards:()=>TR.map((t,i)=>[t,i]).filter(([t])=>t[0]==='8').map(([t,i])=>({id:'p8-'+i,f:`<div class="face">${esc(t[1])}</div>`,b:`<div class="face"><span class="cf" lang="ru">${esc(t[2])}</span><small class="tg">${esc(t[3]||'')}</small></div>`,tf:t[1],tb:t[2],ru:t[2]}))},
+ {k:'gc',n:'Grammaire',d:'Règles, conjugaisons et expressions de temps du programme.',cards:()=>GC.map((g,i)=>({id:'gc-'+i,f:`<div class="face"><span class="cf">${esc(g[0])}</span></div>`,b:`<div class="face"><span class="cf">${esc(g[1])}</span></div>`,tf:g[0],tb:g[1],ru:g[1]}))},
+ {k:'or',n:"Questions d'oral",d:'Comprendre la question, puis la réponse modèle.',cards:()=>T.flatMap((t,ti)=>t.q.map((q,j)=>({id:'or-'+ti+'-'+j,f:`<div class="face"><span class="cf" lang="ru">${esc(q[0])}</span><small>«${esc(t.n)}»</small></div>`,b:`<div class="face" style="font-size:19px">${esc(q[1])}</div><div class="model">${esc(q[2])}</div>`,tf:q[0],tb:q[1]+' — '+q[2],ru:q[2]})))},
  {k:'vo',n:'Vocabulaire des 5 thèmes',d:'Les noms, verbes et adjectifs des questions et réponses d\'oral.',need:1,cards:()=>D.V.map(li=>vocabCard('vo-'+D.L[li][0]+'|'+D.L[li][1],li))},
+ {k:'er',n:'Mes erreurs',d:'Tes fautes : celles de la fiche du 8 décembre et toutes celles que tu ajoutes.',cards:()=>buildQQ().map((q,i)=>[q,i]).filter(([q])=>q[0]==='E').map(([q,i])=>{const full=q[1].replace('___',q[2][0]);return{id:'er-'+(q[4]||'b'+i),f:`<div class="face"><span class="cf">${esc(q[1].replace('___','…'))}</span><small>Pas « ${esc(q[2][1]||'')} »</small></div>`,b:`<div class="face"><span class="cf">${esc(full)}</span><small class="tg">${esc(q[3])}</small></div>`,tf:q[1].replace('___','…'),tb:full+' — '+q[3],ru:full}})},
  {k:'me',n:'Mes mots',d:'Les mots que tu ajoutes depuis le dictionnaire (« + Cartes »).',need:1,cards:()=>{const ix=lemIndex();return(S.mine||[]).filter(k=>ix[k]!=null).map(k=>vocabCard('me-'+k,ix[k]))}}
 ];
 const deckStats=dk=>{if(dk.need&&!D)return null;const cs=dk.cards(),t=dayNo();const nd=(S.newDay&&S.newDay.d===t&&S.newDay.c[dk.k])||0;let due=0,nw=0;cs.forEach(c=>{const st=S.srs[c.id];if(!st)nw++;else if(st.d<=t)due++});return{cs,due,nw,newLeft:Math.max(0,Math.min(nw,NEW_PER_DAY-nd))}};
@@ -568,11 +609,11 @@ const startDeck=(k,extra)=>{const dk=DECKS.find(d=>d.k===k);const st=deckStats(d
 const ivl=(c,r)=>{const st=S.srs[c.id]||{i:0,e:2.5,n:0};if(r===1)return 0;if(r===2)return Math.max(1,Math.round((st.i||1)*1.2));if(r===3)return st.n===0?1:st.n===1?3:Math.round(st.i*st.e);return st.n===0?3:Math.round(Math.max(st.i,1)*st.e*1.3)};
 const ivLabel=d=>d===0?'maintenant':d===1?'demain':d+' j';
 const renderCard=()=>{const b=$('studyBox');const dk=DECKS.find(d=>d.k===sess.k);if(sess.i>=sess.q.length){b.innerHTML=`<div class="study"><h3>${esc(dk.n)} : terminé pour aujourd'hui</h3><p>${sess.done} réponse${sess.done>1?'s':''} dans cette séance. Les cartes reviendront au bon moment.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-red" id="sMore">Encore 10 nouvelles</button><button id="sBack">Retour aux paquets</button></div></div>`;return}
- const c=sess.q[sess.i];b.innerHTML=`<div class="study"><div class="qhead"><span>${esc(dk.n)}</span><span>${sess.i+1} / ${sess.q.length}</span></div><div class="bar"><i style="width:${100*sess.i/sess.q.length}%"></i></div>${c.f}${sess.shown?`<div class="back">${c.b}</div><div class="rate">${[[1,'À revoir'],[2,'Difficile'],[3,'Bien'],[4,'Facile']].map(([r,l])=>`<button class="r${r}" data-r="${r}">${l}<small>${ivLabel(ivl(c,r))}</small></button>`).join('')}</div>`:`<div class="rate" style="grid-template-columns:1fr"><button class="btn-red" id="sShow">Afficher la réponse</button></div>`}<p class="muted" style="margin:10px 0 0;text-align:center"><button id="sBack" style="min-height:36px;padding:2px 10px;font-size:14px;border-color:var(--line)">Quitter la séance</button></p></div>`};
+ const c=sess.q[sess.i];b.innerHTML=`<div class="study"><div class="qhead"><span>${esc(dk.n)}</span><span>${sess.i+1} / ${sess.q.length}</span></div><div class="bar"><i style="width:${100*sess.i/sess.q.length}%"></i></div>${c.f}${sess.shown?`<div class="back">${c.b}</div><div class="rate">${[[1,'À revoir'],[2,'Difficile'],[3,'Bien'],[4,'Facile']].map(([r,l])=>`<button class="r${r}" data-r="${r}">${l}<small>${ivLabel(ivl(c,r))}</small></button>`).join('')}</div>`:`<div class="rate" style="grid-template-columns:1fr"><button class="btn-red" id="sShow">Afficher la réponse</button></div>`}<p class="muted" style="margin:10px 0 0;text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${sess.shown?'<button id="sErr" style="min-height:36px;padding:2px 10px;font-size:14px;border-color:var(--line)">+ Mes erreurs</button>':''}<button id="sBack" style="min-height:36px;padding:2px 10px;font-size:14px;border-color:var(--line)">Quitter la séance</button></p></div>`};
 const rateCard=r=>{const c=sess.q[sess.i];const st=S.srs[c.id]||{i:0,e:2.5,n:0,d:0};const t=dayNo();if(!S.srs[c.id]){if(!S.newDay||S.newDay.d!==t)S.newDay={d:t,c:{}};S.newDay.c[sess.k]=(S.newDay.c[sess.k]||0)+1}
  const d=ivl(c,r);if(r===1){st.e=Math.max(1.3,st.e-.2);st.n=0;st.i=0;st.d=t;sess.q.push(c)}else{if(r===2)st.e=Math.max(1.3,st.e-.15);if(r===4)st.e+=.15;st.i=d;st.n++;st.d=t+d}
  S.srs[c.id]=st;save();sess.done++;sess.i++;sess.shown=false;renderCard()};
-$('studyBox').addEventListener('click',e=>{if(e.target.id==='sShow'){sess.shown=true;renderCard();return}const r=e.target.closest('[data-r]');if(r){rateCard(+r.dataset.r);return}if(e.target.id==='sBack'){sess=null;$('studyBox').hidden=true;$('deckList').hidden=false;renderDecks();return}if(e.target.id==='sMore'){startDeck(sess.k,true)}});
+$('studyBox').addEventListener('click',e=>{if(e.target.id==='sShow'){sess.shown=true;renderCard();return}const r=e.target.closest('[data-r]');if(r){rateCard(+r.dataset.r);return}if(e.target.id==='sBack'){sess=null;$('studyBox').hidden=true;$('deckList').hidden=false;renderDecks();return}if(e.target.id==='sMore'){startDeck(sess.k,true)}if(e.target.id==='sErr'){const c=sess.q[sess.i];openErr({sentence:c.ru})}});
 addEventListener('keydown',e=>{if(!sess||$('studyBox').hidden||location.hash!=='#cartes'||e.target.closest('input,textarea'))return;if(e.key===' '&&!sess.shown){e.preventDefault();sess.shown=true;renderCard()}else if(sess.shown&&/^[1-4]$/.test(e.key))rateCard(+e.key)});
 $('deckList').addEventListener('click',async e=>{const d=e.target.closest('[data-dir]');if(d){S.vdir=d.dataset.dir;save();renderDecks();return}const g=e.target.closest('[data-go]');if(g){startDeck(g.dataset.go);return}const t=e.target.closest('[data-tsv]');if(t){const dk=DECKS.find(x=>x.k===t.dataset.tsv);const txt=dk.cards().map(c=>(c.tf+'\t'+c.tb).replace(/\n/g,' ')).join('\n');try{await navigator.clipboard.writeText(txt);$('cp-'+dk.k).textContent=dk.cards().length+' cartes copiées.'}catch(err){$('cp-'+dk.k).textContent='Copie refusée par le navigateur.'}}});
 renderDecks();
@@ -581,6 +622,37 @@ fetch('dico.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;
  LEMMA_FORMS=D.L.map(()=>[]);for(const[f,ais]of Object.entries(D.F)){FORMS[f]=ais;const seen=new Set();for(const i of ais){const li=D.A[i][0];if(!seen.has(li)){seen.add(li);LEMMA_FORMS[li].push(D.FS[f]||f)}}}
  $('dicoInfo').textContent=`${D.L.filter(L=>L[3]&&!['PROPN','SUF','LET','X'].includes(L[1])).length} mots, tous ceux qui apparaissent sur le site. Analyse grammaticale automatique : en cas de doute, fie-toi à la fiche.`;
  renderDico();renderDecks()}).catch(()=>{$('dicoInfo').textContent="Le dictionnaire n'a pas pu se charger (le fichier dico.json doit être à côté de la page)."});
+
+/* ---------- Mes erreurs ajoutées ---------- */
+let popCtx=null,efSent='',efIdx=-1;
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},2400)};
+const SWAP=[['ому','ему'],['ого','его'],['ую','ая'],['ой','ей'],['ей','ой'],['ом','ем'],['ем','ом'],['ах','ях'],['ы','и'],['и','ы'],['у','е'],['е','у'],['а','у'],['ю','я'],['я','ю'],['ь','и'],['ся',''],['л','ла'],['у','ом'],['у','а'],['е','и'],['е','ом'],['и','ах'],['ой','ую'],['ом','ой'],['ую','ой']];
+const otherForms=w=>{if(!D)return[];const n=norm(w);const ls=new Set((FORMS[n]||[]).map(i=>D.A[i][0]));const out=[];ls.forEach(li=>LEMMA_FORMS[li].forEach(f=>{if(norm(f)!==n&&!out.some(x=>norm(x)===norm(f)))out.push(f)}));return out};
+const suggest=(w,err)=>{const lw=w.toLowerCase(),ne=norm(err||'');const cands=otherForms(w).filter(f=>norm(f)!==ne);if(cands.length)return cands[Math.floor(Math.random()*cands.length)];for(const[a,b]of SWAP){if(lw.endsWith(a)){const x=lw.slice(0,lw.length-a.length)+b;if(x&&x!==lw&&norm(x)!==ne)return x}}return''};
+const explainAt=(sent,idx)=>{if(!D)return'';const ms=wordsOf(sent);const m=ms[idx];if(!m)return'';const key=ms.map(x=>x[0]).join(' ');const ctx=D.C[key];let ais,sure=false;if(ctx&&ctx.length===ms.length){ais=[ctx[idx]];sure=true}else ais=FORMS[norm(m[0])];if(!ais||!ais.length)return'';const a=D.A[ais[0]],L=D.L[a[0]];const c=sure?ctxLine(L,a[1]):'';return`${L[0]} — ${L[3]}`+(c?' · ici : '+c:'')};
+const narrow=(text,at,len)=>{let a=0;const re=/[.!?…]\s+/g;let m;while((m=re.exec(text))&&m.index<at)a=m.index+m[0].length;let b=text.length;const re2=/[.!?…](\s|$)/g;re2.lastIndex=at+len;const n=re2.exec(text);if(n)b=n.index+1;const sub=text.slice(a,b);const lead=sub.length-sub.trimStart().length;return{text:sub.trim(),at:at-a-lead}};
+const efPreview=()=>{const s=$('efS').value.trim(),o=[$('efC').value,$('efE').value,$('efO').value].map(x=>x.trim()).filter(Boolean);$('efPrev').innerHTML=s?`<b>Question :</b> ${esc(s.replace('___','…'))}<br><b>Choix :</b> ${o.map(esc).join(' · ')||'…'}`:'La question apparaîtra ici.'};
+const efPick=idx=>{const ms=wordsOf(efSent),m=ms[idx];if(!m)return;efIdx=idx;$('efS').value=efSent.slice(0,m.index)+'___'+efSent.slice(m.index+m[0].length);$('efC').value=m[0];$('efO').value=suggest(m[0],$('efE').value);$('efX').value=explainAt(efSent,idx);$('efChips').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));efPreview();$('efE').focus()};
+const openErr=({sentence='',at=-1}={})=>{hidePop();efSent=sentence;efIdx=-1;['efS','efC','efE','efO','efX'].forEach(k=>$(k).value='');$('efMsg').textContent='';const ms=wordsOf(sentence);$('efWords').hidden=!ms.length;$('efChips').innerHTML=ms.map((m,i)=>`<button data-i="${i}" aria-pressed="false">${esc(m[0])}</button>`).join('');$('efS').value=sentence;$('errForm').hidden=false;
+ let idx=-1;if(at>=0)idx=ms.findIndex(m=>at>=m.index&&at<=m.index+m[0].length);if(ms.length===1)idx=0;if(idx>=0)efPick(idx);else{efPreview();(ms.length?$('efChips').querySelector('button'):$('efS')).focus()}};
+const closeErr=()=>{$('errForm').hidden=true};
+const addMyErr=item=>{if(S.myErr.some(m=>m.s===item.s&&m.o[0]===item.o[0])){toast('Déjà dans « Mes erreurs »');return false}S.myErr.push({...item,id:'u'+Date.now().toString(36),d:todayStr});save();renderMyErr();renderDecks();renderCats();toast(`Ajoutée à « Mes erreurs » (${S.myErr.length} à toi)`);return true};
+$('efChips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)efPick(+b.dataset.i)});
+['efS','efC','efE','efO'].forEach(k=>$(k).addEventListener('input',efPreview));
+$('efE').addEventListener('change',()=>{const c=$('efC').value.trim(),o=$('efO').value.trim();if(c&&(!o||norm(o)===norm($('efE').value.trim()))){$('efO').value=suggest(c,$('efE').value.trim());efPreview()}});
+$('efCancel').addEventListener('click',closeErr);
+$('errForm').addEventListener('click',e=>{if(e.target.id==='errForm')closeErr()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('errForm').hidden)closeErr()});
+$('efSave').addEventListener('click',()=>{let s=$('efS').value.trim().replace(/\s+/g,' ');const C=$('efC').value.trim(),E=$('efE').value.trim(),O=$('efO').value.trim(),X=$('efX').value.trim();
+ if(!C||!E){$('efMsg').textContent='Indique la bonne réponse et ce que tu avais écrit.';return}
+ if(norm(C)===norm(E)){$('efMsg').textContent='Ta faute doit être différente de la bonne réponse.';return}
+ if(!s.includes('___')){if(s.includes(C))s=s.replace(C,'___');else{$('efMsg').textContent='Mets ___ à la place du mot dans la phrase.';return}}
+ const o=[C,E];if(O&&norm(O)!==norm(C)&&norm(O)!==norm(E))o.push(O);
+ if(addMyErr({s,o,e:X||'Ajoutée par toi.'}))closeErr()});
+$('popErr').addEventListener('click',()=>{if(!popCtx)return;const n=narrow(popCtx.text,popCtx.at,popCtx.word.length);openErr({sentence:n.text,at:n.at})});
+const renderMyErr=()=>{const n=S.myErr.length;$('myErrBox').innerHTML=`<div class="mylist"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>Tes erreurs ajoutées : ${n}</b><button class="btn-red" id="addErrBtn">+ Ajouter une erreur</button></div><p class="muted" style="margin:6px 0 0">Ajoute-les d'ici, depuis un mot touché (« + Mes erreurs »), depuis une carte retournée, ou après une mauvaise réponse au QCM. Elles rejoignent le QCM et le paquet de cartes « Mes erreurs ».</p>${n?`<details><summary>Voir la liste</summary><ul>${S.myErr.slice().reverse().map(m=>`<li><b lang="ru">${esc(m.s.replace('___',m.o[0]))}</b> <span class="muted">— pas « ${esc(m.o[1])} »${m.o[2]?`, ni « ${esc(m.o[2])} »`:''}</span><button data-del="${esc(m.id)}">Supprimer</button></li>`).join('')}</ul></details>`:''}</div>`};
+$('myErrBox').addEventListener('click',e=>{if(e.target.id==='addErrBtn'){openErr({});return}const d=e.target.closest('[data-del]');if(!d)return;if(d.dataset.ok!=='1'){d.dataset.ok='1';d.textContent='Confirmer ?';return}S.myErr=S.myErr.filter(m=>m.id!==d.dataset.del);save();renderMyErr();renderDecks();renderCats()});
+renderMyErr();
 
 /* ---------- navigation par ancre ---------- */
 const VIEWS=['plan','oral','fiches','exos','trad','dates','cartes','dico'];

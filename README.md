@@ -8,7 +8,7 @@ Onglets :
 - **Plan** : programme jour par jour jusqu'à l'écrit, avec compte à rebours ;
 - **Oral** : les 50 questions des 5 thèmes, traduction, exemple de réponse, point de grammaire, cadre pour écrire sa réponse, tirage au sort chronométré ;
 - **Fiches** : grammaire des cours 1 à 9 (prépositionnel, свой, accusatif, direction, verbes de position, accusatif de temps) ;
-- **QCM** : environ 70 questions corrigées par notion, et un test blanc de 20 questions ;
+- **QCM** : environ 70 questions corrigées par notion, un test blanc de 20 questions, et « Mes erreurs », qu'on enrichit depuis tout le site (mot touché, carte retournée, mauvaise réponse) ;
 - **Traductions** : phrases des cours et de la séance de révision du 8 décembre, avec correction ;
 - **Dates** : entraînement à « в … году » ;
 - **Cartes** : répétition espacée façon Anki (phrases du 8 décembre, grammaire, questions d'oral, vocabulaire, mots ajoutés), avec export texte pour Anki ;
