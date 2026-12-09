@@ -395,9 +395,9 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 </style>
 <div class="pop" id="pop" role="dialog" aria-label="Dictionnaire" hidden><button class="x" id="popX" aria-label="Fermer">×</button><div class="pw" id="popW"></div><div class="pl" id="popL"></div><div class="pg" id="popG"></div><div class="pc" id="popC"></div><div class="ph" id="popH"></div><button class="pa" id="popAdd">+ Ajouter à mes cartes</button> <button class="pa" id="popErr">+ Mes erreurs</button></div>
 <style>
-.modal{position:fixed;inset:0;z-index:30;background:rgba(10,18,50,.45);display:grid;place-items:center;padding:12px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,18,50,.45);display:grid;place-items:start center;padding:max(10px,env(safe-area-inset-top)) 10px 10px;height:100vh;height:100svh}
 .modal[hidden]{display:none}
-.mbox{background:var(--card);border:2px solid var(--ink);border-radius:16px;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:18px}
+.mbox{background:var(--card);border:2px solid var(--ink);border-radius:16px;width:min(560px,100%);max-height:calc(100vh - 24px);max-height:calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:18px}
 .mbox h3{margin:0 0 4px}
 .mbox label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 .mbox label small{font-weight:400;color:var(--soft)}
