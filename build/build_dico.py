@@ -91,6 +91,7 @@ KEEP = {'Case': None, 'Number': None, 'Gender': None, 'Tense': None, 'Person': N
 
 def feats_code(pos, f):
     v = []
+    if f.get('Aspect') == 'Perf' and f.get('Tense') == 'Pres': f = dict(f); f['Tense'] = 'Fut'
     for k in ['Case', 'Gender', 'Number', 'Tense', 'Person']:
         if k in f: v.append(f[k])
     if f.get('VerbForm') in ('Inf', 'Part', 'Conv'): v.append(f['VerbForm'])
@@ -252,6 +253,16 @@ for bt in sorted(blocks):
         F.setdefault(nf, [])
         if ai not in F[nf]: F[nf].append(ai)
         if m.group().lower() != nf: FS[nf] = m.group().lower()
+    # accord : adjectif ou déterminant devant un nom -> même cas que le nom
+    for x in range(len(words) - 1):
+        ax, ay = A[ids[x]], A[ids[x + 1]]
+        if L[ax[0]][1] in ('ADJ', 'DET') and L[ay[0]][1] in ('NOUN', 'PROPN') and bt[words[x].end():words[x + 1].start()].strip() == '':
+            cx = next((v for v in ax[1].split('.') if v in ('Nom', 'Gen', 'Dat', 'Acc', 'Ins', 'Loc')), None)
+            cy = next((v for v in ay[1].split('.') if v in ('Nom', 'Gen', 'Dat', 'Acc', 'Ins', 'Loc')), None)
+            if cx and cy and cx != cy:
+                inv = {v: k for k, v in PMCASE.items() if k not in ('gen2', 'loc2')}
+                if any(PMCASE.get(p.tag.case) == cy for p in morph.parse(words[x].group())):
+                    ids[x] = ana(ax[0], ax[1].replace(cx, cy))
     # dans un nombre ordinal composé, seuls les derniers mots se déclinent
     for x in range(len(words) - 1):
         a0 = A[ids[x]]; lm = L[a0[0]]
