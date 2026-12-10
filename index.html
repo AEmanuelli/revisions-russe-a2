@@ -68,7 +68,7 @@ td{background:var(--card)}
 .view{display:none;padding-block:26px 70px}.view.on{display:block}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
-  <a href="#plan">Plan</a><a href="#oral">Oral</a><a href="#fiches">Fiches</a><a href="#exos">QCM</a><a href="#trad">Traductions</a><a href="#dates">Dates</a><a href="#cartes">Cartes</a><a href="#dico">Dico</a>
+  <a href="#plan">Plan</a><a href="#oral">Oral</a><a href="#fiches">Fiches</a><a href="#exos">QCM</a><a href="#melange">Mélange</a><a href="#trad">Traductions</a><a href="#dates">Dates</a><a href="#cartes">Cartes</a><a href="#dico">Dico</a>
 </div></nav>
 
 <main>
@@ -160,6 +160,11 @@ td{background:var(--card)}
 mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 </style>
 <style>
+.rtrain{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.rtrain .gen{flex:1 1 100%;margin:4px 0 0}
+.rbtn{min-height:36px;padding:3px 12px;font-size:14px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);background:var(--card);font-weight:700}
+.rbtn[aria-expanded=true]{background:var(--red);color:#fff}
+.gsrc{font-size:13px;color:var(--soft);margin-bottom:2px}
 .gen{margin:16px 0 4px;border:2px solid var(--ink);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--hl) 30%,var(--card))}
 .ghead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
 .ghead b{font:700 18px "PT Serif",serif}
@@ -184,7 +189,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 </style>
 <section class="view wrap" id="v-fiches">
   <h2>Fiches de grammaire</h2>
-  <p class="muted">Tout le programme des cours 1 à 9, dans l'ordre. Chaque fiche se termine par un générateur d'exercices sans fin ; les exceptions sont signalées dans la correction, après ta réponse.</p>
+  <p class="muted">Tout le programme des cours 1 à 9, dans l'ordre. Sous chaque règle, un bouton « S'entraîner » ouvre un générateur de questions sur cette règle précise ; en fin de fiche, un générateur mélange toute la fiche. Les exceptions sont signalées dans la correction, après ta réponse.</p>
 
   <details class="fiche"><summary>1. Le prépositionnel de lieu <small>cours 1–3</small></summary><div class="fb">
     <p>Question <b>где ?</b> (où ?) et <b>о ком ? о чём ?</b> (de qui ? de quoi ?) → <b>в / на / о + prépositionnel</b>.</p>
@@ -194,20 +199,26 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>Fém. -ь</td><td>-и</td><td>тетрадь → в тетрад<mark>и</mark>, площадь → на площад<mark>и</mark></td></tr>
       <tr><td>-ия / -ие</td><td>-ии</td><td>Россия → в Росси<mark>и</mark>, аудитория → в аудитори<mark>и</mark>, здание → в здани<mark>и</mark></td></tr>
       <tr><td>Pluriel</td><td>-ах / -ях</td><td>в город<mark>ах</mark>, на улиц<mark>ах</mark>, в аудитори<mark>ях</mark></td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r1a" aria-expanded="false">S'entraîner : terminaisons au singulier</button><button class="rbtn" data-r="r1b" aria-expanded="false">S'entraîner : pluriel</button><div class="gen" data-k="r1a" hidden></div><div class="gen" data-k="r1b" hidden></div></div>
     <p><b>Exceptions en -у accentué</b> (lieu) : в саду, в лесу, в шкафу, на полу, на мосту, в углу, на берегу, в аэропорту, в году.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r1c" aria-expanded="false">S'entraîner : exceptions en -у</button><div class="gen" data-k="r1c" hidden></div></div>
     <div class="scroll"><table><tr><th>Adjectifs</th><th>Masc. / neutre</th><th>Féminin</th><th>Pluriel</th></tr>
       <tr><td>dur</td><td>в нов<mark>ом</mark></td><td>в нов<mark>ой</mark></td><td>в нов<mark>ых</mark></td></tr>
       <tr><td>mou, ou après ж ш ч щ ц <b>non accentué</b></td><td>в син<mark>ем</mark>, в хорош<mark>ем</mark></td><td>в син<mark>ей</mark>, в хорош<mark>ей</mark></td><td>в син<mark>их</mark>, в хорош<mark>их</mark></td></tr>
       <tr><td>après ж ш ч щ ц <b>accentué</b> (большой)</td><td>в больш<mark>ом</mark></td><td>в больш<mark>ой</mark></td><td>в больш<mark>их</mark></td></tr>
       <tr><td>après к г х</td><td>в русск<mark>ом</mark></td><td>в русск<mark>ой</mark>, в маленьк<mark>ой</mark></td><td>в русск<mark>их</mark></td></tr>
       <tr><td>possessifs</td><td>в моём, твоём, своём, нашем, вашем</td><td>в моей, твоей, своей, нашей</td><td>в моих, наших</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r1d" aria-expanded="false">S'entraîner : adjectifs</button><div class="gen" data-k="r1d" hidden></div></div>
     <p><b>Pronoms :</b> обо мне, о тебе, о нём, о ней, о нас, о вас, о них. <b>его, её, их</b> (possessifs) ne changent jamais : в его комнате.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r1e" aria-expanded="false">S'entraîner : pronoms et personnes</button><div class="gen" data-k="r1e" hidden></div></div>
     <div class="scroll"><table><tr><th>В</th><th>НА</th></tr>
       <tr><td>lieux fermés, villes, pays : в университете, в библиотеке, в музее, в театре, в классе, в парке, в деревне, в Москве, во Франции</td><td>événements et activités : на лекции, на занятии, на уроке, на выставке, на концерте, на работе</td></tr>
       <tr><td>в школе, в магистратуре</td><td>на факультете, на курсе, на этаже</td></tr>
       <tr><td>в Альпах, в Испании</td><td>espaces ouverts : на улице (dehors), на площади, на стадионе, на рынке, на вокзале, на почте, на остановке, на море, на юге, на Кавказе</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r1f" aria-expanded="false">S'entraîner : в ou на</button><div class="gen" data-k="r1f" hidden></div></div>
     <p>Aussi : transport <b>на автобусе, на поезде, на машине, на метро</b> (indéclinable) ; instrument <b>играть на скрипке, на пианино</b>. Нигде не… = nulle part ; дома = à la maison.</p>
-  <div class="gen" data-f="f1"></div>
+    <div class="rtrain"><button class="rbtn" data-r="r1g" aria-expanded="false">S'entraîner : transport, instruments</button><div class="gen" data-k="r1g" hidden></div></div>
+  <div class="gen" data-k="f1"></div>
   </div></details>
 
   <details class="fiche"><summary>2. Le prépositionnel de temps <small>cours 3–4</small></summary><div class="fb">
@@ -217,25 +228,31 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>siècle</td><td>в + ordinal prép. + веке</td><td>в двадцать перв<mark>ом</mark> веке ; в девятом веке до нашей эры</td></tr>
       <tr><td>ce, dernier, prochain</td><td>в … году / месяце</td><td>в этом, в прошлом, в будущем, в следующем году</td></tr>
       <tr><td>semaine</td><td><b>на</b> + prép.</td><td>на этой, на прошлой, на следующей неделе</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r2a" aria-expanded="false">S'entraîner : mois</button><button class="rbtn" data-r="r2b" aria-expanded="false">S'entraîner : années</button><button class="rbtn" data-r="r2c" aria-expanded="false">S'entraîner : siècles</button><button class="rbtn" data-r="r2d" aria-expanded="false">S'entraîner : ce, dernier, prochain</button><button class="rbtn" data-r="r2e" aria-expanded="false">S'entraîner : la semaine</button><div class="gen" data-k="r2a" hidden></div><div class="gen" data-k="r2b" hidden></div><div class="gen" data-k="r2c" hidden></div><div class="gen" data-k="r2d" hidden></div><div class="gen" data-k="r2e" hidden></div></div>
     <p class="ex">Seul le <b>dernier mot</b> du nombre prend la forme ordinale : тысяча девятьсот семьдесят <mark>пятом</mark> году. L'onglet <a href="#dates">Dates</a> t'entraîne sur ça.</p>
     <p>Attention : les <b>jours</b> et les <b>heures</b> se mettent à l'accusatif : в субботу, в два часа (fiche 8).</p>
-  <div class="gen" data-f="f2"></div>
+  <div class="gen" data-k="f2"></div>
   </div></details>
 
   <details class="fiche"><summary>3. Le possessif réfléchi свой <small>cours 4–5</small></summary><div class="fb">
     <p><b>свой / своя / своё / свои</b> remplace le possessif quand le possesseur est le <b>sujet</b> de la phrase. À la 3ᵉ personne, c'est obligatoire pour éviter l'ambiguïté.</p>
     <p class="ex">Он рассказывает о <mark>своём</mark> брате. — Il parle de son (propre) frère.<br>Он рассказывает о <mark>его</mark> брате. — Il parle du frère d'un autre homme.</p>
     <p>Jamais dans le sujet lui-même : <b>Его</b> брат живёт в Париже (pas свой).</p>
+    <div class="rtrain"><button class="rbtn" data-r="r3b" aria-expanded="false">S'entraîner : jamais dans le sujet</button><div class="gen" data-k="r3b" hidden></div></div>
     <p class="ex">Это их дом. Они живут в своём доме. · Это её машина. Она едет на своей машине. · Это их дочь. Они говорят о своей дочери.</p>
     <p>Se décline comme мой : своего, своему, своим, о своём ; свою (acc. fém.).</p>
-  <div class="gen" data-f="f3"></div>
+    <div class="rtrain"><button class="rbtn" data-r="r3a" aria-expanded="false">S'entraîner : свой ou его / её / их</button><div class="gen" data-k="r3a" hidden></div></div>
+  <div class="gen" data-k="f3"></div>
   </div></details>
 
   <details class="fiche"><summary>4. Noms de famille et adjectifs substantivés <small>cours 4</small></summary><div class="fb">
     <p><b>Adjectifs devenus noms</b>, déclinés comme des adjectifs : булочная → в булочной ; столовая → в столовой ; парикмахерская → в парикмахерской ; кондитерская → в кондитерской ; больной → о больном ; рабочий → о рабочем ; мороженое → о мороженом ; шампанское → о шампанском.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r4a" aria-expanded="false">S'entraîner : adjectifs devenus noms</button><div class="gen" data-k="r4a" hidden></div></div>
     <p><b>Noms étrangers :</b> un homme au nom terminé par une consonne se décline (о Шарле де Голле), une femme non (о Женевьеве де Голль, о Симоне де Бовуар).</p>
+    <div class="rtrain"><button class="rbtn" data-r="r4b" aria-expanded="false">S'entraîner : noms étrangers</button><div class="gen" data-k="r4b" hidden></div></div>
     <p><b>Noms russes :</b> en -ов / -ин comme des noms (о Чехове, о Пушкине) ; en -ский / -ой comme des adjectifs (о Достоевском, о Толстом, о Маяковском).</p>
-  <div class="gen" data-f="f4"></div>
+    <div class="rtrain"><button class="rbtn" data-r="r4c" aria-expanded="false">S'entraîner : noms russes</button><div class="gen" data-k="r4c" hidden></div></div>
+  <div class="gen" data-k="f4"></div>
   </div></details>
 
   <details class="fiche"><summary>5. L'accusatif <small>cours 5–6</small></summary><div class="fb">
@@ -245,15 +262,20 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>Fém. sg.</td><td colspan="2">-а → <mark>-у</mark>, -я → <mark>-ю</mark> : маму, Катю, книгу · -ь ne change pas : мать, дочь, тетрадь</td></tr>
       <tr><td>Neutre sg.</td><td colspan="2">= nominatif : окно, письмо</td></tr>
       <tr><td>Pluriel</td><td>= nominatif : столы, книги</td><td>= génitif pl. : студентов, Андреев, преподавателей, мам, сестёр, друзей, сыновей, братьев, людей, детей, матерей, дочерей, соседей, родителей</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r5a" aria-expanded="false">S'entraîner : noms</button><div class="gen" data-k="r5a" hidden></div></div>
     <div class="scroll"><table><tr><th>Adjectifs</th><th>Masc. inanimé</th><th>Masc. animé</th><th>Féminin</th><th>Pluriel animé</th></tr>
       <tr><td>dur</td><td>красивый</td><td>красив<mark>ого</mark></td><td>красив<mark>ую</mark></td><td>красив<mark>ых</mark></td></tr>
       <tr><td>mou</td><td>синий</td><td>син<mark>его</mark></td><td>син<mark>юю</mark></td><td>син<mark>их</mark></td></tr>
       <tr><td>possessif</td><td>мой</td><td>моего</td><td>мою, свою, нашу</td><td>моих</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r5b" aria-expanded="false">S'entraîner : adjectifs</button><div class="gen" data-k="r5b" hidden></div></div>
     <p><b>Pronoms :</b> меня, тебя, его, её, нас, вас, их.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r5c" aria-expanded="false">S'entraîner : pronoms</button><button class="rbtn" data-r="r5f" aria-expanded="false">S'entraîner : мою сестру зовут…</button><div class="gen" data-k="r5c" hidden></div><div class="gen" data-k="r5f" hidden></div></div>
     <p><b>Verbes + accusatif :</b> видеть, знать, любить, ждать, встречать, слушать, читать, изучать, учить, покупать, искать, вспоминать. Et <b>Мою сестру зовут Анна</b> (on l'appelle Anna).</p>
     <p class="ex"><b>смотреть</b> + acc. = regarder un contenu : смотреть фильм, матч, телевизор.<br><b>смотреть на</b> + acc. = diriger son regard vers : смотреть на экран, на преподавателя.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r5d" aria-expanded="false">S'entraîner : смотреть / смотреть на</button><div class="gen" data-k="r5d" hidden></div></div>
     <p><b>Négation :</b> никто, ничего, никогда, нигде sont toujours suivis de <b>не</b> : Я никого не видел. Я ничего не знаю. Она никогда не ужинает. Мы нигде не были.</p>
-  <div class="gen" data-f="f5"></div>
+    <div class="rtrain"><button class="rbtn" data-r="r5e" aria-expanded="false">S'entraîner : никого, ничего</button><div class="gen" data-k="r5e" hidden></div></div>
+  <div class="gen" data-k="f5"></div>
   </div></details>
 
   <details class="fiche"><summary>6. Куда ? L'accusatif de direction <small>cours 6</small></summary><div class="fb">
@@ -261,14 +283,17 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>Я был в музее, на выставке.</td><td>Я ходил в музей, на выставку.</td></tr>
       <tr><td>Мы отдыхали в Нормандии.</td><td>Мы ездили в Нормандию.</td></tr>
       <tr><td>в большой аудитории, в ботаническом саду</td><td>в большую аудиторию, в ботанический сад</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r6a" aria-expanded="false">S'entraîner : где ou куда</button><div class="gen" data-k="r6a" hidden></div></div>
     <p>Le choix <b>в / на</b> reste le même qu'au prépositionnel.</p>
     <div class="scroll"><table><tr><th></th><th>À pied</th><th>En transport</th></tr>
       <tr><td>maintenant, dans une direction</td><td>идти : иду, идёшь, идёт, идём, идёте, идут (шёл, шла)</td><td>ехать : еду, едешь, едет, едем, едете, едут</td></tr>
       <tr><td>habitude ; aller-retour au passé</td><td>ходить : хожу, ходишь, ходит, ходим, ходите, ходят</td><td>ездить : езжу, ездишь, ездит, ездим, ездите, ездят</td></tr>
       <tr><td>futur</td><td>пойти : пойду, пойдёшь… пойдут</td><td>поехать : поеду, поедешь… поедут</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r6b" aria-expanded="false">S'entraîner : verbes de mouvement</button><div class="gen" data-k="r6b" hidden></div></div>
     <p class="ex">Вчера я был в кино = Вчера я <mark>ходил</mark> в кино. · Вчера я <mark>ездил</mark> в Живерни. · Летом я <mark>поеду</mark> в деревню.</p>
     <p><b>брать / взять :</b> беру, берёшь, берут / возьму, возьмёшь, возьмут.</p>
-  <div class="gen" data-f="f6"></div>
+    <div class="rtrain"><button class="rbtn" data-r="r6c" aria-expanded="false">S'entraîner : брать / взять</button><div class="gen" data-k="r6c" hidden></div></div>
+  <div class="gen" data-k="f6"></div>
   </div></details>
 
   <details class="fiche"><summary>7. Poser, mettre, s'asseoir, se coucher <small>cours 7</small></summary><div class="fb">
@@ -278,9 +303,10 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td><b>висеть</b> (accroché) : висит</td><td><b>вешать / повесить</b> : вешаю / повешу, повесишь</td></tr>
       <tr><td><b>сидеть</b> : сижу, сидишь</td><td><b>садиться / сесть</b> : сажусь, садишься / сяду, сядешь ; сел, села</td></tr>
       <tr><td><b>лежать</b> : лежу, лежишь</td><td><b>ложиться / лечь</b> : ложусь, ложишься / лягу, ляжешь, лягут ; лёг, легла</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r7a" aria-expanded="false">S'entraîner : лежать, стоять, висеть</button><button class="rbtn" data-r="r7b" aria-expanded="false">S'entraîner : положить, поставить, повесить</button><button class="rbtn" data-r="r7c" aria-expanded="false">S'entraîner : s'asseoir, se coucher</button><div class="gen" data-k="r7a" hidden></div><div class="gen" data-k="r7b" hidden></div><div class="gen" data-k="r7c" hidden></div></div>
     <p class="ex">Вилки лежат на столе → Я положил вилки на стол.<br>Ваза стоит на камине → Мы поставили вазу на камин.<br>Часы висят на стене → Мама повесила часы на стену.<br>Отец сидит на диване → Отец садится на диван.</p>
     <p>Les livres et les horloges <b>стоят</b> (debout), les vêtements <b>висят</b> dans l'armoire. Expressions : сесть на автобус (prendre le bus), сесть за стол (se mettre à table), Садитесь, пожалуйста ! лечь спать (aller se coucher).</p>
-  <div class="gen" data-f="f7"></div>
+  <div class="gen" data-k="f7"></div>
   </div></details>
 
   <details class="fiche"><summary>8. L'accusatif de temps <small>cours 9</small></summary><div class="fb">
@@ -292,9 +318,11 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>Как часто ?</td><td><b>каждый</b> + acc.</td><td>каждый день, каждую неделю, каждое утро, каждые выходные</td></tr>
       <tr><td>На сколько времени ?</td><td><b>на</b> + acc. (durée prévue)</td><td>Вы можете взять эту книгу на месяц.</td></tr>
       <tr><td>За сколько времени ?</td><td><b>за</b> + acc. (temps pour finir)</td><td>Я прочитал её за неделю.</td></tr></table></div>
+    <div class="rtrain"><button class="rbtn" data-r="r8a" aria-expanded="false">S'entraîner : jours</button><button class="rbtn" data-r="r8b" aria-expanded="false">S'entraîner : через, назад</button><button class="rbtn" data-r="r8c" aria-expanded="false">S'entraîner : весь, каждый</button><button class="rbtn" data-r="r8d" aria-expanded="false">S'entraîner : на ou за</button><div class="gen" data-k="r8a" hidden></div><div class="gen" data-k="r8b" hidden></div><div class="gen" data-k="r8c" hidden></div><div class="gen" data-k="r8d" hidden></div></div>
     <p class="ex"><b>Aspect :</b> Я <mark>читал</mark> книгу неделю (imperfectif, durée, pas forcément fini).<br>Я <mark>прочитал</mark> книгу за неделю (perfectif, résultat atteint).</p>
+    <div class="rtrain"><button class="rbtn" data-r="r8e" aria-expanded="false">S'entraîner : aspect</button><div class="gen" data-k="r8e" hidden></div></div>
     <p>Couples du cours : читать / прочитать, учить / выучить, строить / построить, готовить / приготовить, писать / написать.</p>
-  <div class="gen" data-f="f8"></div>
+  <div class="gen" data-k="f8"></div>
   </div></details>
 </section>
 
@@ -321,6 +349,16 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
   <div class="chips" id="catChips" role="group" aria-label="Notions"></div>
   <div class="qcm" id="qcm" aria-live="polite"></div>
   <div id="myErrBox"></div>
+</section>
+
+
+<!-- MELANGE -->
+<section class="view wrap" id="v-melange">
+  <h2>Mélange</h2>
+  <p class="muted">Des questions tirées au hasard dans toutes les règles des fiches, le QCM du cours et tes erreurs. Choisis les sources ; ta préférence (écrire ou choisir) est la même que dans les fiches.</p>
+  <div class="chips" id="mixChips" role="group" aria-label="Sources"></div>
+  <div class="gen" data-k="mix"></div>
+  <p class="muted" style="margin-top:12px">Une question réussie 2 fois de suite ne revient plus, et les règles que tu réussis souvent sortent moins. <button id="resetMast" style="min-height:34px;padding:2px 10px;font-size:13px;border-color:var(--line)">Tout remettre en jeu</button> <span id="mastInfo"></span></p>
 </section>
 
 <!-- TRAD -->
@@ -515,11 +553,12 @@ const CAT={E:"Mes erreurs",P:"Prépositionnel",A:"Accusatif",D:"Direction",V:"Po
 S.best=S.best||{};S.myErr=S.myErr||[];let cat=S.cat2||'E',queue=[],pos=0,score=0,errs=[],done=false,QQ=Q,lastWrong='';
 const buildQQ=()=>Q.concat(S.myErr.map(m=>['E',m.s,m.o,m.e,m.id]));
 const renderCats=()=>{$('catChips').innerHTML=Object.keys(CAT).map(k=>`<button aria-pressed="${k===cat}" data-c="${k}">${CAT[k]}${S.best[k]!=null?`<span class="best">${S.best[k]}%</span>`:''}</button>`).join('')};
-const start=c=>{cat=c;S.cat2=c;save();QQ=buildQQ();const pool=QQ.map((q,i)=>i).filter(i=>c==='X'||QQ[i][0]===c);queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
+S.qm=S.qm||{};let qSkipped=0;
+const start=c=>{cat=c;S.cat2=c;save();QQ=buildQQ();const all=QQ.map((q,i)=>i).filter(i=>c==='X'||QQ[i][0]===c);let pool=all.filter(i=>(S.qm[QQ[i][1]+'|'+QQ[i][2][0]]||0)<2);if(pool.length<5)pool=all;qSkipped=all.length-pool.length;queue=c==='X'?shuffle(pool).slice(0,20):shuffle(pool);pos=0;score=0;errs=[];renderCats();renderQ()};
 const renderQ=()=>{const box=$('qcm');if(pos>=queue.length){const pc=Math.round(100*score/queue.length);if(S.best[cat]==null||pc>S.best[cat])S.best[cat]=pc;save();renderCats();box.innerHTML=`<h3>${score} / ${queue.length} — ${pc} %</h3><p>${pc>=85?'Très bien ! Passe à la notion suivante.':pc>=60?'Pas mal. Relis la fiche puis recommence.':'Relis la fiche correspondante, puis refais la série.'}</p>${errs.length?`<p><b>À revoir :</b></p><ul class="errs">${errs.map(i=>`<li>${esc(QQ[i][1].replace('___',QQ[i][2][0]))} <span class="muted">— ${esc(QQ[i][3])}</span></li>`).join('')}</ul>`:''}<button class="btn-red" id="again">Recommencer</button>`;$('again').onclick=()=>start(cat);return}
  const q=QQ[queue[pos]];const opts=shuffle(q[2]);done=false;
- box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}${q[4]?' · ajoutée par toi':''}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
-$('qcm').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!done){done=true;const q=QQ[queue[pos]],good=b.dataset.o===q[2][0];lastWrong=good?'':b.dataset.o;if(good)score++;else errs.push(queue[pos]);$('qcm').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===q[2][0])x.classList.add('ok');else if(x===b)x.classList.add('ko')});$('gap').textContent=q[2][0].startsWith('—')?'∅':q[2][0];const f=$('fb2');f.className='fb2 show '+(good?'good':'bad');f.innerHTML=`<b>${good?'Juste.':'Non : '+esc(q[2][0])+'.'}</b> ${esc(q[3])}`+(!good&&q[0]!=='E'?`<div style="margin-top:8px"><button class="adderr" style="min-height:38px;padding:4px 12px;font-size:14px;border-color:var(--line)">+ Ajouter à mes erreurs</button></div>`:'');$('nextQ').classList.add('show');$('nextQ').focus();return}
+ box.innerHTML=`<div class="qhead"><span>${CAT[q[0]]}${q[4]?' · ajoutée par toi':''}${qSkipped&&pos===0?' · '+qSkipped+' déjà maîtrisées mises de côté':''}</span><span>Question ${pos+1} / ${queue.length} · score ${score}</span></div><div class="bar"><i style="width:${100*pos/queue.length}%"></i></div><div class="sent">${esc(q[1]).replace('___','<span class="gap" id="gap">…</span>')}</div><div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb2" id="fb2"></div><button class="next btn-red" id="nextQ">Suivante →</button>`;};
+$('qcm').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!done){done=true;const q=QQ[queue[pos]],good=b.dataset.o===q[2][0];lastWrong=good?'':b.dataset.o;const qmk=q[1]+'|'+q[2][0];S.qm[qmk]=good?(S.qm[qmk]||0)+1:0;save();if(good)score++;else errs.push(queue[pos]);$('qcm').querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===q[2][0])x.classList.add('ok');else if(x===b)x.classList.add('ko')});$('gap').textContent=q[2][0].startsWith('—')?'∅':q[2][0];const f=$('fb2');f.className='fb2 show '+(good?'good':'bad');f.innerHTML=`<b>${good?'Juste.':'Non : '+esc(q[2][0])+'.'}</b> ${esc(q[3])}`+(!good&&q[0]!=='E'?`<div style="margin-top:8px"><button class="adderr" style="min-height:38px;padding:4px 12px;font-size:14px;border-color:var(--line)">+ Ajouter à mes erreurs</button></div>`:'');$('nextQ').classList.add('show');$('nextQ').focus();return}
  if(e.target.closest('.adderr')){const q=QQ[queue[pos]];const o=[q[2][0],lastWrong,...q[2].filter(x=>x!==q[2][0]&&x!==lastWrong)].slice(0,3);addMyErr({s:q[1],o,e:q[3]});e.target.closest('.adderr').outerHTML='<span class="copied">Ajoutée à « Mes erreurs » ✓</span>';return}
  if(e.target.id==='nextQ'){pos++;renderQ()}});
 $('catChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.c)});
@@ -694,19 +733,21 @@ const GD=window.RKI_GEN||null;
 const R=a=>a[Math.floor(Math.random()*a.length)];
 const uniq=a=>{const s=new Set(),o=[];for(const x of a){const k=norm(String(x).trim());if(x&&!s.has(k)){s.add(k);o.push(String(x).trim())}}return o};
 const sp=s=>s.replace(/\s+/g,' ').trim();
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
 const vowel=w=>/^[аеёиоуыэюяАЕЁИОУЫЭЮЯ]/.test(w);
 const aN=(a,g,num)=>num==='pl'?a.pl[0]:a[g][0];
 const aF=(a,g,num,ci,anim)=>num==='pl'?(ci===3?(anim?a.pla:a.pl[3]):a.pl[ci]):g==='m'?(ci===3?(anim?a.ma:a.m[3]):a.m[ci]):a[g][ci];
 const nF=(n,num,ci,place)=>place&&ci===5&&num==='sg'&&n.l2?n.l2:(num==='pl'?n.pl:n.sg)[ci];
 const adjRule=(g,num,ci)=>{const t={5:{m:'-ом / -ем',n:'-ом / -ем',f:'-ой / -ей',pl:'-ых / -их'},3:{m:'= nominatif (inanimé) ou -ого / -его (animé)',n:'= nominatif',f:'-ую / -юю',pl:'= nominatif (inanimé) ou -ых / -их (animé)'}};const k=num==='pl'?'pl':g;return t[ci]&&t[ci][k]?`Adjectif : ${t[ci][k]}.`:''};
 const swapAdj=w=>w.replace(/ом$/,'ем')!==w?w.replace(/ом$/,'ем'):w.replace(/ем$/,'ом')!==w?w.replace(/ем$/,'ом'):w.replace(/ой$/,'ей')!==w?w.replace(/ой$/,'ей'):w.replace(/ей$/,'ой')!==w?w.replace(/ей$/,'ой'):w.replace(/ую$/,'ой');
+const nounRule=(p,num)=>num==='pl'?'Pluriel : -ах / -ях.':p.r?'Nom : '+p.r+'.':p.g==='f'&&/ь$/.test(p.w)?'Féminin en -ь : -и.':'Terminaison -е.';
 const MONTHS=[['janvier','январь','январе'],['février','февраль','феврале'],['mars','март','марте'],['avril','апрель','апреле'],['mai','май','мае'],['juin','июнь','июне'],['juillet','июль','июле'],['août','август','августе'],['septembre','сентябрь','сентябре'],['octobre','октябрь','октябре'],['novembre','ноябрь','ноябре'],['décembre','декабрь','декабре']];
 const UC=['','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
 const card=y=>{const th=Math.floor(y/1000),r=y%1000,h=Math.floor(r/100),tu=r%100,t=Math.floor(tu/10),u=y%10;const w=[th===1?'тысяча':'две тысячи'];if(h)w.push(HC[h]);if(tu&&tu<20)w.push(UC[tu]);else if(tu){w.push(TC[t]);if(u)w.push(UC[u])}return w.join(' ')};
 const ROM=n=>{const v=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const[a,b]of v)while(n>=a){s+=b;n-=a}return s};
-const SUBJ=[['я','je (masculin)',0,'m'],['я','je (féminin)',0,'f'],['ты','tu',1,'m'],['он','il',2,'m'],['она','elle',2,'f'],['мы','nous',3,'pl'],['вы','vous',4,'pl'],['они','ils',5,'pl']];
-const PRS=(t)=>t.split(' ');
-const VB={идти:{p:PRS('иду идёшь идёт идём идёте идут'),past:PRS('шёл шла шли')},ходить:{p:PRS('хожу ходишь ходит ходим ходите ходят'),past:PRS('ходил ходила ходили')},пойти:{p:PRS('пойду пойдёшь пойдёт пойдём пойдёте пойдут')},ехать:{p:PRS('еду едешь едет едем едете едут'),past:PRS('ехал ехала ехали')},ездить:{p:PRS('езжу ездишь ездит ездим ездите ездят'),past:PRS('ездил ездила ездили')},поехать:{p:PRS('поеду поедешь поедет поедем поедете поедут')}};
+const SUBJ=[['я','je (masculin)',0,'m'],['я','je (féminin)',1,'f'],['ты','tu',1,'m'],['он','il',2,'m'],['она','elle',2,'f'],['мы','nous',3,'pl'],['вы','vous',4,'pl'],['они','ils',5,'pl']];
+const PRS=t=>t.split(' ');
+const VB={идти:{p:PRS('иду идёшь идёт идём идёте идут'),past:PRS('шёл шла шли')},ходить:{p:PRS('хожу ходишь ходит ходим ходите ходят'),past:PRS('ходил ходила ходили')},пойти:{p:PRS('пойду пойдёшь пойдёт пойдём пойдёте пойдут')},ехать:{p:PRS('еду едешь едет едем едете едут'),past:PRS('ехал ехала ехали')},ездить:{p:PRS('езжу ездишь ездит ездим ездите ездят'),past:PRS('ездил ездила ездили')},поехать:{p:PRS('поеду поедешь поедет поедем поедете поедут')},брать:{p:PRS('беру берёшь берёт берём берёте берут'),past:PRS('брал брала брали')},взять:{p:PRS('возьму возьмёшь возьмёт возьмём возьмёте возьмут'),past:PRS('взял взяла взяли')}};
 const pastIx=g=>g==='m'?0:g==='f'?1:2;
 const POSS={свой:{l:['своём','своей','своих'],a:['свой','своего','свою','свои','своих']},мой:{l:['моём','моей','моих'],a:['мой','моего','мою','мои','моих']},твой:{l:['твоём','твоей','твоих'],a:['твой','твоего','твою','твои','твоих']},наш:{l:['нашем','нашей','наших'],a:['наш','нашего','нашу','наши','наших']},ваш:{l:['вашем','вашей','ваших'],a:['ваш','вашего','вашу','ваши','ваших']}};
 const posIx=(g,an,ci)=>ci===5?(g==='pl'?2:g==='f'?1:0):(g==='pl'?(an?4:3):g==='f'?2:(an?1:0));
@@ -715,109 +756,156 @@ const numW=(n,g)=>n===2?(g==='f'?'две':'два'):UC[n];
 const numFr=(n,g,fr)=>n===1?(g==='f'?'une ':'un ')+fr:n+' '+fr+(fr.endsWith('s')?'':'s');
 const qtyRu=(n,u)=>n===1?u[3][0]:numW(n,u[2])+' '+(n<5?u[3][1]:u[3][2]);
 const qtyNote=n=>n===1?'':n<5?'Après 2, 3, 4 : génitif singulier.':'Après 5 et plus : génitif pluriel.';
-const GENS={
- f1:[()=>{const p=R(GD.PLACES),pl=p.pl&&Math.random()<.25,num=pl?'pl':'sg',a=!p.noadj&&Math.random()<.6?GD.ADJS[R(GD.PLACE_ADJ)]:null,g=p.g;
-   const af=a?aF(a,g,num,5)+' ':'',nf=nF(p,num,5,true),ans=sp(`${p.p} ${af}${nf}`),other=p.p==='в'?'на':'в';
-   const d=[sp(`${other} ${af}${nf}`),sp(`${p.p} ${a?aF(a,g,num,3)+' ':''}${(pl?p.pl:p.sg)[3]}`)];if(a)d.push(sp(`${p.p} ${swapAdj(aF(a,g,num,5))} ${nf}`));if(p.l2&&!pl)d.push(sp(`${p.p} ${af}${p.sg[5]}`));if(p.r==='-ия → -ии'||p.r==='-ие → -ии')d.push(sp(`${p.p} ${af}${nf.replace(/ии$/,'ие')}`));
-   return{s:'Где? — ___.',h:`(${a?aN(a,g,num)+' ':''}${pl?p.pl[0]:p.w})`,fr:`où ? (${p.fr}${pl?', pluriel':''})`,a:[ans],o:[ans,...d],why:`Où ? → ${p.p} + prépositionnel${p.p==='на'?' (« '+p.w+' » se construit avec на)':''}. ${p.r?'Nom : '+p.r+'. ':''}${a?adjRule(g,num,5):''}`,x:pl?'':(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}},
-  ()=>{const c=R(GD.CITIES),v=R([['Я живу','j\'habite'],['Мы были','nous étions'],['Она работает','elle travaille'],['Они отдыхали','ils étaient en vacances']]);const pr=c.vo?'во':'в',ans=`${pr} ${c.sg[5]}`;
-   return{s:`${v[0]} ___.`,h:`(${c.w})`,fr:`${v[1]} à / en ${c.fr}`,a:[ans],o:[ans,`в ${c.sg[3]}`,`на ${c.sg[5]}`,c.vo?`в ${c.sg[5]}`:`в ${c.sg[0]}`],why:`Où ? → в + prépositionnel. ${c.r?'Nom : '+c.r+'.':''}`,x:c.x||''}},
-  ()=>{const P=[['я','обо мне','Exception : обо devant мне',['о мне','о меня']],['ты','о тебе','',['о тебя','о ты']],['он','о нём','',['о его','о нему']],['она','о ней','',['о её','о неё']],['мы','о нас','',['о нам','о нами']],['вы','о вас','',['о вам','о вами']],['они','о них','',['о их','о ним']]];const usePr=Math.random()<.5;
-   if(usePr){const p=R(P);return{s:'Мы говорим ___.',h:`(${p[0]})`,fr:'nous parlons de…',a:[p[1]],o:[p[1],...p[3],'о '+p[0]],why:'о + prépositionnel du pronom : мне, тебе, нём, ней, нас, вас, них.',x:p[2]||''}}
+
+/* -- briques réutilisables -- */
+const placeQ=({adj='rand',pl='rand',l2only=false})=>{const pool=GD.PLACES.filter(p=>(!l2only||p.l2)&&(pl!=='always'||p.pl));const p=R(pool);const isPl=pl==='always'||(pl==='rand'&&p.pl&&Math.random()<.25);const num=isPl?'pl':'sg';
+ const a=adj===false||p.noadj?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.PLACE_ADJ)]:null,g=p.g;const af=a?aF(a,g,num,5)+' ':'',nf=nF(p,num,5,true),ans=sp(`${p.p} ${af}${nf}`),other=p.p==='в'?'на':'в';
+ const d=[sp(`${other} ${af}${nf}`),sp(`${p.p} ${a?aF(a,g,num,3)+' ':''}${(isPl?p.pl:p.sg)[3]}`)];if(a)d.push(sp(`${p.p} ${swapAdj(aF(a,g,num,5))} ${nf}`));if(p.l2&&!isPl)d.push(sp(`${p.p} ${af}${p.sg[5]}`));if(/-и[яе] →/.test(p.r||''))d.push(sp(`${p.p} ${af}${nf.replace(/ии$/,'ие')}`));if(!a&&!p.l2)d.push(sp(`${p.p} ${nf.replace(/е$/,'у').replace(/и$/,'е')}`));
+ return{s:'Где? — ___.',h:`(${a?aN(a,g,num)+' ':''}${isPl?p.pl[0]:p.w})`,fr:`où ? (${p.fr}${isPl?', pluriel':''})`,a:[ans],o:[ans,...d],why:`Où ? → ${p.p} + prépositionnel${p.p==='на'?' (« '+p.w+' » se construit avec на)':''}. ${nounRule(p,num)} ${a?adjRule(g,num,5):''}`,x:isPl?'':(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
+const cityQ=()=>{const c=R(GD.CITIES),v=R([['Я живу','j\'habite'],['Мы были','nous étions'],['Она работает','elle travaille'],['Они отдыхали','ils étaient en vacances']]);const pr=c.vo?'во':'в',ans=`${pr} ${c.sg[5]}`;
+ return{s:`${v[0]} ___.`,h:`(${c.w})`,fr:`${v[1]} à / en ${c.fr}`,a:[ans],o:[ans,`в ${c.sg[3]}`,`на ${c.sg[5]}`,c.vo?`в ${c.sg[5]}`:`в ${c.sg[0]}`],why:`Ville, pays : в + prépositionnel. ${c.r?'Nom : '+c.r+'.':''}`,x:c.x||''}};
+const personQ=({adj='rand',pl='rand'})=>{const pool=GD.PEOPLE.filter(p=>pl!=='always'||p.pl);const p=R(pool),isPl=pl==='always'||(pl==='rand'&&p.pl&&Math.random()<.35),num=isPl?'pl':'sg';const a=adj===false||/^[А-Я]/.test(p.w)?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.PERSON_ADJ)]:null;const v=R(['жду','вижу','люблю','знаю','встречаю']),g=p.g;
+ const af=a?aF(a,g,num,3,true)+' ':'',nf=nF(p,num,3),ans=sp(af+nf);const nom=sp((a?aN(a,g,num)+' ':'')+(isPl?p.pl[0]:p.w));const d=[nom,sp((a?aF(a,g,num,1)+' ':'')+(isPl?p.pl[1]:p.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(isPl?p.pl[5]:p.sg[5]))];
+ const why=num==='pl'?'Pluriel animé : accusatif = génitif pluriel.':g==='m'?'Masculin animé : accusatif = génitif (-а / -я).':/ь$/.test(p.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.';
+ return{s:`Я ${v} ___.`,h:`(${nom})`,fr:'',a:[ans],o:[ans,...d],why:why+' '+(a?adjRule(g,num,3):''),x:isPl?(p.xpl||''):(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
+const thingQ=({adj='rand'})=>{const t=R(GD.THINGS),isPl=t.pl&&Math.random()<.2,num=isPl?'pl':'sg',a=adj===false?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.THING_ADJ)]:null,v=R(t.v),g=t.g;
+ const af=a?aF(a,g,num,3,false)+' ':'',nf=nF(t,num,3),ans=sp(af+nf);const d=[sp((a?aF(a,g,num,1)+' ':'')+(isPl?t.pl[1]:t.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(isPl?t.pl[5]:t.sg[5]))];if(g==='m'&&!isPl)d.push(sp((a?a.ma+' ':'')+t.sg[1]));if(g==='f'&&!isPl&&!/ь$/.test(t.w))d.push(sp((a?aN(a,g,num)+' ':'')+t.w));
+ return{s:`Я ${v} ___.`,h:`(${a?aN(a,g,num)+' ':''}${isPl?t.pl[0]:t.w})`,fr:'',a:[ans],o:[ans,...d],why:(num==='pl'||g!=='f'?'Inanimé : accusatif = nominatif.':/ь$/.test(t.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.')+' '+(a?adjRule(g,num,3):''),x:t.x||'',n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
+
+/* -- les règles, fiche par fiche -- */
+const RULES={
+ r1a:{f:1,l:'Terminaisons au singulier',g:()=>Math.random()<.25?cityQ():placeQ({adj:false,pl:'never'})},
+ r1b:{f:1,l:'Pluriel en -ах / -ях',g:()=>placeQ({adj:Math.random()<.4,pl:'always'})},
+ r1c:{f:1,l:'Exceptions en -у',g:()=>placeQ({adj:'rand',pl:'never',l2only:true})},
+ r1d:{f:1,l:'Adjectifs au prépositionnel',g:()=>placeQ({adj:true,pl:'rand'})},
+ r1e:{f:1,l:'Pronoms et personnes après о',g:()=>{const P=[['я','обо мне','Exception : обо devant мне',['о мне','о меня']],['ты','о тебе','',['о тебя','о ты']],['он','о нём','',['о его','о нему']],['она','о ней','',['о её','о неё']],['мы','о нас','',['о нам','о нами']],['вы','о вас','',['о вам','о вами']],['они','о них','',['о их','о ним']]];
+   if(Math.random()<.5){const p=R(P);return{s:'Мы говорим ___.',h:`(${p[0]})`,fr:'nous parlons de…',a:[p[1]],o:[p[1],...p[3],'о '+p[0]],why:'о + prépositionnel du pronom : мне, тебе, нём, ней, нас, вас, них.',x:p[2]}}
    const p=R(GD.PEOPLE),a=!/^[А-Я]/.test(p.w)&&Math.random()<.4?GD.ADJS[R(GD.PERSON_ADJ)]:null;const w1=a?aF(a,p.g,'sg',5):p.sg[5];const pr=vowel(w1)?'об':'о';const ans=sp(`${pr} ${a?w1+' ':''}${p.sg[5]}`);
-   return{s:'Мы говорим ___.',h:`(${a?aN(a,p.g,'sg')+' ':''}${p.w})`,fr:`nous parlons de… (${p.fr})`,a:[ans],o:[ans,sp(`${pr} ${a?aF(a,p.g,'sg',3,true)+' ':''}${p.sg[3]}`),sp(`${pr==='об'?'о':'об'} ${a?w1+' ':''}${p.sg[5]}`),sp(`${pr} ${a?swapAdj(w1)+' ':''}${p.sg[5]}`)],why:`о + prépositionnel. ${a?adjRule(p.g,'sg',5):''}`,x:[pr==='об'?'Exception : об devant une voyelle':'',p.x&&/мать|дочь/.test(p.w)?'Exception : мать, дочь → матери, дочери':''].filter(Boolean).join(' · ')}}],
- f2:[()=>{const m=R(MONTHS),ans='в '+m[2];return{s:'Когда? — ___.',h:`(${m[1]})`,fr:'en '+m[0],a:[ans],o:[ans,'в '+m[1],'на '+m[2],'в '+m[2].replace(/е$/,'у')],why:'Mois : в + prépositionnel.',x:''}},
-  ()=>{const y=1100+Math.floor(Math.random()*930),ans=`в ${yr(y)} году`;const d=[`в ${card(y)} году`,`в ${yr(y)} годе`,`на ${yr(y)} году`];if(ans.includes('тысяча '))d.push(ans.replace('тысяча ','тысячи '));
-   return{s:'Когда? — ___.',h:'',fr:`en ${y}`,a:[ans],o:[ans,...d],why:'Année : в + ordinal au prépositionnel + году. Seul le dernier mot du nombre se décline.',x:y===2000?'Exception : en 2000 se dit в двухтысячном году (un seul mot)':'',n:y%100===0&&y!==2000?'À noter : un nombre rond de centaines devient un seul mot ordinal (тысяча девятисотом).':''}},
-  ()=>{const c=1+Math.floor(Math.random()*21),ans=`в ${cent(c)} веке`;return{s:'В каком веке? — ___.',h:'',fr:`au ${ROM(c)}${c===1?'er':'e'} siècle`,a:[ans],o:[ans,`в ${cent(c)} век`,`на ${cent(c)} веке`,`в ${cent(c).replace(/ьем$/,'ий').replace(/ем$/,'ий').replace(/ом$/,'ый')} веке`],why:'Siècle : в + ordinal au prépositionnel + веке.',x:''}},
-  ()=>{const E=[['cette année','в этом году','',['на этом году','в этот год']],['l\'année dernière','в прошлом году','',['в прошлый год','на прошлом году']],['l\'année prochaine','в следующем году','',['на следующем году','в следующий год'],['в будущем году']],['ce mois-ci','в этом месяце','',['на этом месяце','в этот месяц']],['le mois dernier','в прошлом месяце','',['на прошлом месяце','в прошлый месяц']],['cette semaine','на этой неделе','Exception : avec неделя, on emploie на (на этой неделе)',['в этой неделе','на эту неделю']],['la semaine dernière','на прошлой неделе','Exception : avec неделя, on emploie на',['в прошлой неделе','на прошлую неделю']],['la semaine prochaine','на следующей неделе','Exception : avec неделя, on emploie на',['в следующей неделе','на следующую неделю']],['en été','летом','Exception : saison à l\'instrumental, sans préposition',['в лете','на лете']],['en hiver','зимой','Exception : saison à l\'instrumental, sans préposition',['в зиме','на зиме']],['au printemps','весной','Exception : saison à l\'instrumental, sans préposition',['в весне','на весне']],['en automne','осенью','Exception : saison à l\'instrumental, sans préposition',['в осени','на осени']],['cet été','этим летом','Exception : saison à l\'instrumental, sans préposition',['в этом лете','на этом лете']]];
-   const e=R(E);return{s:'Когда? — ___.',h:'',fr:e[0],a:[e[1],...(e[4]||[])],o:[e[1],...e[3]],why:e[2]?'':'Année, mois : в + prépositionnel.',x:e[2]}}],
- f3:[()=>{const S3=[['Я','рассказываю','люблю','мой',1,''],['Ты','рассказываешь','любишь','твой',1,''],['Он','рассказывает','любит','',0,'m'],['Она','рассказывает','любит','',0,'f'],['Анна','рассказывает','любит','',0,'f'],['Андрей','рассказывает','любит','',0,'m'],['Мы','рассказываем','любим','наш',1,''],['Вы','рассказываете','любите','ваш',1,''],['Они','рассказывают','любят','',0,'pl']];
+   return{s:'Мы говорим ___.',h:`(${a?aN(a,p.g,'sg')+' ':''}${p.w})`,fr:`nous parlons de… (${p.fr})`,a:[ans],o:[ans,sp(`${pr} ${a?aF(a,p.g,'sg',3,true)+' ':''}${p.sg[3]}`),sp(`${pr==='об'?'о':'об'} ${a?w1+' ':''}${p.sg[5]}`),sp(`${pr} ${a?swapAdj(w1)+' ':''}${p.sg[5]}`)],why:`о + prépositionnel. ${a?adjRule(p.g,'sg',5):''}`,x:[pr==='об'?'Exception : об devant une voyelle':'',/мать|дочь/.test(p.w)?'Exception : мать, дочь → матери, дочери':''].filter(Boolean).join(' · ')}}},
+ r1f:{f:1,l:'В ou на ?',g:()=>{const useC=Math.random()<.2;const p=useC?R(GD.CITIES):R(GD.PLACES);const ans=p.vo?'во':p.p;const form=nF(p,'sg',5,true);
+   return{s:`Мы были ___ ${form}.`,h:'',fr:`nous étions… (${p.fr})`,a:[ans],o:uniq(['в','на','во','о']),why:ans==='на'?`« ${p.w} » se construit avec на (événement, activité, espace ouvert ou mot à apprendre).`:`« ${p.w} » se construit avec в (lieu fermé, ville, pays).`,x:p.vo?p.x:(p.l2?p.x:'')}}},
+ r1g:{f:1,l:'Transport et instruments (на)',g:()=>{const I=[['автобус','на автобусе','Я еду на работу ___.','en bus'],['поезд','на поезде','Мы едем в Лион ___.','en train'],['машина','на машине','Он ездит ___.','en voiture'],['трамвай','на трамвае','Она едет ___.','en tram'],['самолёт','на самолёте','Мы летим ___.','en avion'],['велосипед','на велосипеде','Я езжу ___.','à vélo'],['метро','на метро','Я еду ___.','en métro','Exception : метро est indéclinable'],['такси','на такси','Мы едем ___.','en taxi','Exception : такси est indéclinable'],['скрипка','на скрипке','Она играет ___.','du violon'],['гитара','на гитаре','Он играет ___.','de la guitare'],['пианино','на пианино','Я играю ___.','du piano','Exception : пианино est indéclinable']];
+   const i=R(I),base=i[1].split(' ')[1];return{s:i[2],h:`(${i[0]})`,fr:i[3],a:[i[1]],o:[i[1],'в '+base,'на '+i[0],i[4]?'на '+i[0]+'е':'с '+i[0]],why:'Moyen de transport, instrument de musique : на + prépositionnel.',x:i[4]||''}}},
+ r2a:{f:2,l:'Les mois',g:()=>{const m=R(MONTHS),ans='в '+m[2];return{s:'Когда? — ___.',h:`(${m[1]})`,fr:'en '+m[0],a:[ans],o:[ans,'в '+m[1],'на '+m[2],'в '+m[2].replace(/е$/,'у')],why:'Mois : в + prépositionnel.',x:''}}},
+ r2b:{f:2,l:'Les années',g:()=>{const y=1100+Math.floor(Math.random()*930),ans=`в ${yr(y)} году`;const d=[`в ${card(y)} году`,`в ${yr(y)} годе`,`на ${yr(y)} году`];if(ans.includes('тысяча '))d.push(ans.replace('тысяча ','тысячи '));
+   return{s:'Когда? — ___.',h:'',fr:`en ${y}`,a:[ans],o:[ans,...d],why:'Année : в + ordinal au prépositionnel + году. Seul le dernier mot du nombre se décline.',x:y===2000?'Exception : en 2000 se dit в двухтысячном году (un seul mot)':'',n:y%100===0&&y!==2000?'À noter : un nombre rond de centaines devient un seul mot ordinal (тысяча девятисотом).':''}}},
+ r2c:{f:2,l:'Les siècles',g:()=>{const c=1+Math.floor(Math.random()*21),ans=`в ${cent(c)} веке`;return{s:'В каком веке? — ___.',h:'',fr:`au ${ROM(c)}${c===1?'er':'e'} siècle`,a:[ans],o:[ans,`в ${cent(c)} век`,`на ${cent(c)} веке`,`в ${cent(c).replace(/ьем$/,'ий').replace(/ем$/,'ий').replace(/ом$/,'ый')} веке`],why:'Siècle : в + ordinal au prépositionnel + веке.',x:''}}},
+ r2d:{f:2,l:'Ce, dernier, prochain (année, mois, saisons)',g:()=>{const E=[['cette année','в этом году','',['на этом году','в этот год']],['l\'année dernière','в прошлом году','',['в прошлый год','на прошлом году']],['l\'année prochaine','в следующем году','',['на следующем году','в следующий год'],['в будущем году']],['ce mois-ci','в этом месяце','',['на этом месяце','в этот месяц']],['le mois dernier','в прошлом месяце','',['на прошлом месяце','в прошлый месяц']],['le mois prochain','в следующем месяце','',['на следующем месяце','в следующий месяц']],['en été','летом','Exception : saison à l\'instrumental, sans préposition',['в лете','на лете']],['en hiver','зимой','Exception : saison à l\'instrumental, sans préposition',['в зиме','на зиме']],['au printemps','весной','Exception : saison à l\'instrumental, sans préposition',['в весне','на весне']],['en automne','осенью','Exception : saison à l\'instrumental, sans préposition',['в осени','на осени']],['cet été','этим летом','Exception : saison à l\'instrumental, sans préposition',['в этом лете','на этом лете']]];
+   const e=R(E);return{s:'Когда? — ___.',h:'',fr:e[0],a:[e[1],...(e[4]||[])],o:[e[1],...e[3]],why:e[2]?'':'Année, mois : в + prépositionnel.',x:e[2]}}},
+ r2e:{f:2,l:'La semaine (на)',g:()=>{const E=[['cette semaine','на этой неделе',['в этой неделе','на эту неделю']],['la semaine dernière','на прошлой неделе',['в прошлой неделе','на прошлую неделю']],['la semaine prochaine','на следующей неделе',['в следующей неделе','на следующую неделю']]];const e=R(E);
+   return{s:'Когда? — ___.',h:'',fr:e[0],a:[e[1]],o:[e[1],...e[2],e[1].replace(/ей неделе$/,'ая неделя')],why:'Semaine : на + prépositionnel.',x:'Exception : avec неделя, on emploie на (et non в)'}}},
+ r3a:{f:3,l:'свой ou его / её / их',g:()=>{const S3=[['Я','рассказываю','люблю','мой',1],['Ты','рассказываешь','любишь','твой',1],['Он','рассказывает','любит','',0],['Она','рассказывает','любит','',0],['Анна','рассказывает','любит','',0],['Андрей','рассказывает','любит','',0],['Мы','рассказываем','любим','наш',1],['Вы','рассказываете','любите','ваш',1],['Они','рассказывают','любят','',0]];
    const N3=[['брат','frère','m',1,'брате','брата'],['сестра','sœur','f',1,'сестре','сестру'],['друг','ami','m',1,'друге','друга'],['подруга','amie','f',1,'подруге','подругу'],['город','ville','m',0,'городе','город'],['семья','famille','f',0,'семье','семью'],['работа','travail','f',0,'работе','работу'],['родители','parents','pl',1,'родителях','родителей'],['друзья','amis','pl',1,'друзьях','друзей'],['дом','maison','m',0,'доме','дом'],['квартира','appartement','f',0,'квартире','квартиру']];
    const sb=R(S3),n=R(N3),loc=Math.random()<.6,ci=loc?5:3,own=sb[4]||Math.random()<.6;const ix=posIx(n[2],n[3],ci),form=k=>loc?POSS[k].l[ix]:POSS[k].a[ix];
    const sv=form('свой');let ans=[sv],why,note='',fr;const art={m:'son',f:'sa',pl:'ses'}[n[2]];
    if(own){if(sb[4]){ans.push(form(sb[3]));note=`À noter : à la 1re et à la 2e personne, ${form(sb[3])} est aussi correct.`;fr=`(${(n[2]==='pl'?{Я:'mes',Ты:'tes',Мы:'nos',Вы:'vos'}:{Я:n[2]==='f'?'ma':'mon',Ты:n[2]==='f'?'ta':'ton',Мы:'notre',Вы:'votre'})[sb[0]]} ${n[1]})`}else fr=`(${art} propre ${n[1]})`;why='Le possesseur est le sujet de la phrase → свой.'}
    else{const o=R([['его','d\'un autre homme'],['её','d\'une autre femme'],['их','d\'autres gens']]);ans=[o[0]];fr=`(${n[2]==='pl'?'les':n[2]==='f'?'la':'le'} ${n[1]} ${o[1]})`;why=`Le possesseur n'est pas le sujet → ${o[0]} (invariable).`}
    const d=[form('свой')===ans[0]?'его':sv,loc?POSS.свой.a[posIx(n[2],n[3],3)]:POSS.свой.l[posIx(n[2],n[3],5)],'свой','её'];
-   return{s:loc?`${sb[0]} ${sb[1]} о ___ ${n[4]}.`:`${sb[0]} ${sb[2]} ___ ${n[5]}.`,h:'',fr,a:ans,o:[ans[0],...d],why:why+(loc?' Cas : prépositionnel (après о).':' Cas : accusatif (COD de любить).'),x:'',n:note}}],
- f4:[()=>{const I=[['Толстой','о Толстом','','Nom en -ой : se décline comme un adjectif.',['о Толстое','о Толстой']],['Достоевский','о Достоевском','','Nom en -ский : se décline comme un adjectif.',['о Достоевске','о Достоевский']],['Маяковский','о Маяковском','','Nom en -ский : se décline comme un adjectif.',['о Маяковске','о Маяковский']],['Чехов','о Чехове','','Nom en -ов : se décline comme un nom.',['о Чеховом','о Чехов']],['Пушкин','о Пушкине','','Nom en -ин : se décline comme un nom.',['о Пушкином','о Пушкин']],['Булгаков','о Булгакове','','Nom en -ов : se décline comme un nom.',['о Булгаковом','о Булгаков']],['Гоголь','о Гоголе','','Masculin en -ь : -е.',['о Гоголи','о Гоголь']],['Ахматова','об Ахматовой','Exception : об devant une voyelle','Féminin en -ова : se décline comme un adjectif.',['об Ахматове','о Ахматовой']],['Цветаева','о Цветаевой','','Féminin en -ева : se décline comme un adjectif.',['о Цветаеве','о Цветаева']],['Шарль де Голль','о Шарле де Голле','','Homme, nom étranger en consonne : il se décline.',['о Шарле де Голль','о Шарль де Голле']],['Симона де Бовуар','о Симоне де Бовуар','Exception : nom de famille d\'une femme terminé par une consonne : indéclinable (le prénom Симона se décline)','',['о Симоне де Бовуаре','о Симона де Бовуар']],['Эдит Пиаф','об Эдит Пиаф','Exceptions : об devant une voyelle ; nom de femme en consonne : indéclinable','',['об Эдит Пиафе','о Эдит Пиаф']],['Виктор Гюго','о Викторе Гюго','Exception : Гюго finit par -о, il ne se décline pas','',['о Викторе Гюге','о Виктор Гюго']],['Мария Кюри','о Марии Кюри','Exception : Кюри ne se décline pas','Мария → Марии (-ия → -ии).',['о Марие Кюри','о Мария Кюри']]];
-   const i=R(I);return{s:'Мы говорим ___.',h:`(${i[0]})`,fr:'nous parlons de…',a:[i[1]],o:[i[1],...i[4]],why:'о + prépositionnel. '+i[3],x:i[2]}},
-  ()=>{const I=[['булочная','в булочной','Я купила хлеб ___.','j\'ai acheté du pain à la boulangerie'],['столовая','в столовой','Мы обедаем ___.','nous déjeunons à la cantine'],['парикмахерская','в парикмахерской','Она работает ___.','elle travaille chez le coiffeur'],['больной','о больном','Врач думает ___.','le médecin pense au malade'],['рабочий','о рабочем','Журналист пишет ___.','le journaliste écrit sur l\'ouvrier'],['мороженое','о мороженом','Дети мечтают ___.','les enfants rêvent de glace'],['шампанское','о шампанском','Они говорят ___.','ils parlent du champagne'],['учёный','об учёном','Мы читали статью ___.','nous avons lu un article sur le savant']];
-   const i=R(I);const base=i[1].split(' ')[1];return{s:i[2],h:`(${i[0]})`,fr:i[3],a:[i[1]],o:[i[1],i[1].replace(/ой$/,'е').replace(/ом$/,'е'),i[1].split(' ')[0]+' '+i[0],i[1].replace(/ой$/,'ую').replace(/ом$/,'ого')],why:'Adjectif devenu nom : il garde les terminaisons d\'adjectif (-ой au féminin, -ом au masculin et au neutre).',x:i[1].startsWith('об ')?'Exception : об devant une voyelle':''}}],
- f5:[()=>{const p=R(GD.PEOPLE),pl=p.pl&&Math.random()<.35,num=pl?'pl':'sg',a=!/^[А-Я]/.test(p.w)&&Math.random()<.5?GD.ADJS[R(GD.PERSON_ADJ)]:null,v=R(['жду','вижу','люблю','знаю','встречаю']),g=p.g;
-   const af=a?aF(a,g,num,3,true)+' ':'',nf=nF(p,num,3),ans=sp(af+nf);const nom=sp((a?aN(a,g,num)+' ':'')+(pl?p.pl[0]:p.w));
-   const d=[nom,sp((a?aF(a,g,num,1)+' ':'')+(pl?p.pl[1]:p.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(pl?p.pl[5]:p.sg[5]))];
-   const why=num==='pl'?'Pluriel animé : accusatif = génitif pluriel.':g==='m'?'Masculin animé : accusatif = génitif (-а / -я).':/ь$/.test(p.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.';
-   return{s:`Я ${v} ___.`,h:`(${a?aN(a,g,num)+' ':''}${pl?p.pl[0]:p.w})`,fr:'',a:[ans],o:[ans,...d],why:why+' '+(a?adjRule(g,num,3):''),x:pl?(p.xpl||''):(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}},
-  ()=>{const t=R(GD.THINGS),pl=t.pl&&Math.random()<.2,num=pl?'pl':'sg',a=Math.random()<.5?GD.ADJS[R(GD.THING_ADJ)]:null,v=R(t.v),g=t.g;
-   const af=a?aF(a,g,num,3,false)+' ':'',nf=nF(t,num,3),ans=sp(af+nf);const d=[sp((a?aF(a,g,num,1)+' ':'')+(pl?t.pl[1]:t.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(pl?t.pl[5]:t.sg[5]))];if(g==='m'&&!pl)d.push(sp((a?a.ma+' ':'')+t.sg[1]));
-   return{s:`Я ${v} ___.`,h:`(${a?aN(a,g,num)+' ':''}${pl?t.pl[0]:t.w})`,fr:'',a:[ans],o:[ans,...d],why:(num==='pl'||g!=='f'?'Inanimé : accusatif = nominatif.':/ь$/.test(t.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.')+' '+(a?adjRule(g,num,3):''),x:t.x||'',n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}},
-  ()=>{const P=[['я','меня'],['ты','тебя'],['он','его'],['она','её'],['мы','нас'],['вы','вас'],['они','их']];const p=R(P),s=R([['Он ждёт','il attend'],['Она видит','elle voit'],['Мама любит','maman aime'],['Они знают','ils connaissent']]);
-   return{s:`${s[0]} ___.`,h:`(${p[0]})`,fr:s[1],a:[p[1]],o:[p[1],p[0],R(['мне','ему','ей','им','нам','вам']),R(['меня','тебя','его','её','нас','вас','их'].filter(x=>x!==p[1]))],why:'Pronom à l\'accusatif : меня, тебя, его, её, нас, вас, их.',x:''}},
-  ()=>{const w=R([['никого','personne','кого ? → никого'],['ничего','rien','что ? → ничего']]),v=R([['Я','вижу'],['Она','знает'],['Мы','ждём'],['Он','понимает']]);
-   return{s:`${v[0]} ___ не ${v[1]}.`,h:'',fr:`(ne… ${w[1]})`,a:[w[0]],o:[w[0],w[0]==='никого'?'никто':'ничто','нечего','ни кого'],why:`${w[2]}, toujours avec не devant le verbe.`,x:''}},
-  ()=>{const n=R([['брата','m',1],['сестру','f',1],['друзей','pl',1],['подругу','f',1],['сына','m',1],['дочь','f',1]]),p=R(['мой','твой','наш','ваш']),name=R(['Анна','Иван','Катя','Игорь']);const ans=POSS[p].a[posIx(n[1],n[2],3)];
-   return{s:`___ ${n[0]} зовут ${name}.`,h:`(${p})`,fr:'',a:[ans],o:[ans,p,POSS[p].l[posIx(n[1],n[2],5)],n[1]==='f'?POSS[p].a[1]:POSS[p].a[2]],why:'зовут + accusatif : le possessif s\'accorde avec le nom à l\'accusatif.',x:n[0]==='дочь'?'Exception : дочь ne change pas à l\'accusatif':''}}],
- f6:[()=>{const loc=Math.random()<.5,useC=Math.random()<.35;const pl=useC?R(GD.CITIES):R(GD.PLACES.filter(p=>!['пол','мост','берег','шкаф','этаж','кухня','площадь'].includes(p.w)));
+   return{s:loc?`${sb[0]} ${sb[1]} о ___ ${n[4]}.`:`${sb[0]} ${sb[2]} ___ ${n[5]}.`,h:'',fr,a:ans,o:[ans[0],...d],why:why+(loc?' Cas : prépositionnel (après о).':' Cas : accusatif (COD de любить).'),x:'',n:note}}},
+ r3b:{f:3,l:'Jamais свой dans le sujet',g:()=>{const I=[['___ брат живёт в Париже.','son frère (à lui)','Его',['Свой','Своего']],['___ сестра учится в Лионе.','sa sœur (à elle)','Её',['Своя','Свою']],['___ родители работают в больнице.','leurs parents','Их',['Свои','Своих']],['___ дочь любит музыку.','sa fille (à lui)','Его',['Своя','Её']],['___ друг читает книгу.','son ami (à elle)','Её',['Свой','Его']]];const i=R(I);
+   return{s:i[0],h:'',fr:i[1],a:[i[2]],o:[i[2],...i[3]],why:'Le mot fait partie du sujet : свой est impossible → его, её, их.',x:''}}},
+ r4a:{f:4,l:'Adjectifs devenus noms',g:()=>{const I=[['булочная','в булочной','Я купила хлеб ___.','j\'ai acheté du pain à la boulangerie'],['столовая','в столовой','Мы обедаем ___.','nous déjeunons à la cantine'],['парикмахерская','в парикмахерской','Она работает ___.','elle travaille chez le coiffeur'],['больной','о больном','Врач думает ___.','le médecin pense au malade'],['рабочий','о рабочем','Журналист пишет ___.','le journaliste écrit sur l\'ouvrier'],['мороженое','о мороженом','Дети мечтают ___.','les enfants rêvent de glace'],['шампанское','о шампанском','Они говорят ___.','ils parlent du champagne'],['учёный','об учёном','Мы читали статью ___.','nous avons lu un article sur le savant']];
+   const i=R(I);return{s:i[2],h:`(${i[0]})`,fr:i[3],a:[i[1]],o:[i[1],i[1].replace(/ой$/,'е').replace(/ом$/,'е'),i[1].split(' ')[0]+' '+i[0],i[1].replace(/ой$/,'ую').replace(/ом$/,'ого')],why:'Adjectif devenu nom : il garde les terminaisons d\'adjectif (-ой au féminin, -ом au masculin et au neutre).',x:i[1].startsWith('об ')?'Exception : об devant une voyelle':''}}},
+ r4b:{f:4,l:'Noms étrangers',g:()=>{const I=[['Шарль де Голль','о Шарле де Голле','','Homme, nom étranger en consonne : il se décline.',['о Шарле де Голль','о Шарль де Голле']],['Симона де Бовуар','о Симоне де Бовуар','Exception : nom de famille d\'une femme terminé par une consonne : indéclinable (le prénom Симона se décline)','',['о Симоне де Бовуаре','о Симона де Бовуар']],['Эдит Пиаф','об Эдит Пиаф','Exceptions : об devant une voyelle ; nom de femme en consonne : indéclinable','',['об Эдит Пиафе','о Эдит Пиаф']],['Виктор Гюго','о Викторе Гюго','Exception : Гюго finit par -о, il ne se décline pas','',['о Викторе Гюге','о Виктор Гюго']],['Мария Кюри','о Марии Кюри','Exception : Кюри ne se décline pas','Мария → Марии (-ия → -ии).',['о Марие Кюри','о Мария Кюри']],['Блез Паскаль','о Блезе Паскале','','Homme, nom en consonne : il se décline.',['о Блез Паскаль','о Блезе Паскаль']],['Жанна д\'Арк','о Жанне д\'Арк','Exception : nom de femme en consonne : indéclinable (Жанна se décline)','',['о Жанне д\'Арке','о Жанна д\'Арк']],['Франсуа Трюффо','о Франсуа Трюффо','Exception : noms en -а accentué et en -о : indéclinables','',['о Франсуе Трюффо','о Франсуа Трюффе']]];
+   const i=R(I);return{s:'Мы говорим ___.',h:`(${i[0]})`,fr:'nous parlons de…',a:[i[1]],o:[i[1],...i[4]],why:'о + prépositionnel. '+i[3],x:i[2]}}},
+ r4c:{f:4,l:'Noms russes',g:()=>{const I=[['Толстой','о Толстом','Nom en -ой : se décline comme un adjectif.',['о Толстое','о Толстой']],['Достоевский','о Достоевском','Nom en -ский : se décline comme un adjectif.',['о Достоевске','о Достоевский']],['Маяковский','о Маяковском','Nom en -ский : se décline comme un adjectif.',['о Маяковске','о Маяковский']],['Чехов','о Чехове','Nom en -ов : se décline comme un nom.',['о Чеховом','о Чехов']],['Пушкин','о Пушкине','Nom en -ин : se décline comme un nom.',['о Пушкином','о Пушкин']],['Булгаков','о Булгакове','Nom en -ов : se décline comme un nom.',['о Булгаковом','о Булгаков']],['Гоголь','о Гоголе','Masculin en -ь : -е.',['о Гоголи','о Гоголь']],['Ахматова','об Ахматовой','Féminin en -ова : se décline comme un adjectif.',['об Ахматове','о Ахматовой'],'Exception : об devant une voyelle'],['Цветаева','о Цветаевой','Féminin en -ева : se décline comme un adjectif.',['о Цветаеве','о Цветаева']]];
+   const i=R(I);return{s:'Мы говорим ___.',h:`(${i[0]})`,fr:'nous parlons de…',a:[i[1]],o:[i[1],...i[3]],why:'о + prépositionnel. '+i[2],x:i[4]||''}}},
+ r5a:{f:5,l:'Noms à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:false,pl:'rand'}):thingQ({adj:false})},
+ r5b:{f:5,l:'Adjectifs à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:true,pl:'rand'}):thingQ({adj:true})},
+ r5c:{f:5,l:'Pronoms',g:()=>{const P=[['я','меня'],['ты','тебя'],['он','его'],['она','её'],['мы','нас'],['вы','вас'],['они','их']];const p=R(P),s=R([['Он ждёт','il attend'],['Она видит','elle voit'],['Мама любит','maman aime'],['Они знают','ils connaissent']]);
+   return{s:`${s[0]} ___.`,h:`(${p[0]})`,fr:s[1],a:[p[1]],o:[p[1],p[0],R(['мне','ему','ей','им','нам','вам']),R(['меня','тебя','его','её','нас','вас','их'].filter(x=>x!==p[1]))],why:'Pronom à l\'accusatif : меня, тебя, его, её, нас, вас, их.',x:''}}},
+ r5d:{f:5,l:'смотреть ou смотреть на',g:()=>{const I=[['фильм','фильм',0,'un film'],['телевизор','телевизор',0,'la télévision'],['матч','матч',0,'un match'],['балет','балет',0,'un ballet'],['экран','на экран',1,'vers l\'écran'],['преподаватель','на преподавателя',1,'vers le professeur'],['доска','на доску',1,'vers le tableau'],['часы','на часы',1,'l\'heure (sa montre)'],['актёры','на актёров',1,'vers les acteurs']];const i=R(I),s=R(['Я смотрю','Студенты смотрят','Она смотрит']);
+   return{s:`${s} ___.`,h:`(${i[0]})`,fr:'regarder '+i[3],a:[i[1]],o:[i[1],i[2]?i[1].replace(/^на /,''):'на '+i[1],'в '+i[1].replace(/^на /,''),i[0]],why:i[2]?'Diriger son regard vers quelqu\'un ou quelque chose : смотреть на + accusatif.':'Regarder un contenu (film, match, télé) : смотреть + accusatif, sans préposition.',x:i[0]==='часы'?'Exception : часы n\'existe qu\'au pluriel':''}}},
+ r5e:{f:5,l:'Négation : никого, ничего',g:()=>{const w=R([['никого','personne','кого ? → никого'],['ничего','rien','что ? → ничего']]),v=R([['Я','вижу'],['Она','знает'],['Мы','ждём'],['Он','понимает']]);
+   return{s:`${v[0]} ___ не ${v[1]}.`,h:'',fr:`(ne… ${w[1]})`,a:[w[0]],o:[w[0],w[0]==='никого'?'никто':'ничто','нечего','ни кого'],why:`${w[2]}, toujours avec не devant le verbe.`,x:''}}},
+ r5f:{f:5,l:'Possessifs : мою сестру зовут…',g:()=>{const n=R([['брата','m',1],['сестру','f',1],['друзей','pl',1],['подругу','f',1],['сына','m',1],['дочь','f',1]]),p=R(['мой','твой','наш','ваш']),name=R(['Анна','Иван','Катя','Игорь']);const ans=POSS[p].a[posIx(n[1],n[2],3)];
+   return{s:`___ ${n[0]} зовут ${name}.`,h:`(${p})`,fr:'',a:[ans],o:[ans,p,POSS[p].l[posIx(n[1],n[2],5)],n[1]==='f'?POSS[p].a[1]:POSS[p].a[2]],why:'зовут + accusatif : le possessif s\'accorde avec le nom à l\'accusatif.',x:n[0]==='дочь'?'Exception : дочь ne change pas à l\'accusatif':''}}},
+ r6a:{f:6,l:'Где ou куда ?',g:()=>{const loc=Math.random()<.5,useC=Math.random()<.35;const pl=useC?R(GD.CITIES):R(GD.PLACES.filter(p=>!['пол','мост','берег','шкаф','этаж','кухня','площадь'].includes(p.w)));
    const V=useC?(loc?[['Мы отдыхали','nous étions en vacances'],['Он работал','il travaillait']]:[['Летом мы поедем','cet été nous irons'],['В мае мы ездили','en mai nous sommes allés']]):(loc?[['Вчера я был','hier j\'étais'],['Мы были','nous étions'],['Она работает','elle travaille']]:[['Вчера я ходил','hier je suis allé'],['Завтра мы пойдём','demain nous irons'],['Каждый день она ходит','chaque jour elle va']]);const v=R(V);
    const pr=pl.vo?'во':pl.p,form=loc?nF(pl,'sg',5,true):pl.sg[3],ans=`${pr} ${form}`,oth=loc?pl.sg[3]:nF(pl,'sg',5,true);
-   return{s:`${v[0]} ___.`,h:`(${pl.w})`,fr:v[1],a:[ans],o:[ans,`${pr} ${oth}`,`${pr==='на'?'в':'на'} ${form}`,`${pr} ${pl.sg[0]}`],why:loc?`Où ? (verbe d'état : быть, работать, отдыхать) → ${pr} + prépositionnel.`:`Vers où ? (verbe de mouvement) → ${pr} + accusatif.`,x:loc&&pl.l2?pl.x:(pl.vo?pl.x:(pl.x&&/indéclinable/.test(pl.x)?pl.x:''))}},
-  ()=>{const s=R(SUBJ),foot=Math.random()<.55,sit=R(['now','habit','past','fut']);const destF=['в театр','в кино','в библиотеку','на работу','на лекцию','в парк','на почту','в музей','на выставку'],destT=['в Италию','в Лион','на море','в деревню','в Москву','в Нормандию'];
+   return{s:`${v[0]} ___.`,h:`(${pl.w})`,fr:v[1],a:[ans],o:[ans,`${pr} ${oth}`,`${pr==='на'?'в':'на'} ${form}`,`${pr} ${pl.sg[0]}`],why:loc?`Où ? (verbe d'état : быть, работать, отдыхать) → ${pr} + prépositionnel.`:`Vers où ? (verbe de mouvement) → ${pr} + accusatif.`,x:(loc&&pl.l2)||pl.vo||/indéclinable/.test(pl.x||'')?pl.x:''}}},
+ r6b:{f:6,l:'идти, ходить, пойти, ехать, ездить, поехать',g:()=>{const s=R(SUBJ),foot=Math.random()<.55,sit=R(['now','habit','past','fut']);const destF=['в театр','в кино','в библиотеку','на работу','на лекцию','в парк','на почту','в музей','на выставку'],destT=['в Италию','в Лион','на море','в деревню','в Москву','в Нормандию'];
    const K={now:foot?'идти':'ехать',habit:foot?'ходить':'ездить',past:foot?'ходить':'ездить',fut:foot?'пойти':'поехать'}[sit];const form=sit==='past'?VB[K].past[pastIx(s[3])]:VB[K].p[s[2]];
    const T={now:['Сейчас','maintenant'],habit:['Каждый день','chaque jour'],past:['Вчера','hier (aller-retour)'],fut:['Завтра','demain']}[sit];
    const all=['идти','ходить','пойти','ехать','ездить','поехать'].filter(k=>k!==K).map(k=>sit==='past'&&VB[k].past?VB[k].past[pastIx(s[3])]:VB[k].p[s[2]]);
-   const why={now:'En ce moment, dans une direction : идти (à pied) / ехать (en transport).',habit:'Habitude : ходить (à pied) / ездить (en transport).',past:'Aller-retour au passé : ходил / ездил (= был там).',fut:'Futur : пойти (à pied) / поехать (en transport).'}[sit];
-   return{s:`${T[0]} ${s[0]} ___ ${foot?R(destF):R(destT)}.`,h:`(${foot?'à pied':'en transport'})`,fr:`${T[1]}, ${s[1]}`,a:[form],o:[form,...shuffle(all).slice(0,3)],why,x:'',n:form==='езжу'?'À noter : ездить → я езжу (д devient ж).':''}}],
- f7:[()=>{const O=[['книги','книги',1,'s','на полке','на полку','полка'],['словарь','словарь',0,'s','на полке','на полку','полка'],['ваза','вазу',0,'s','на столе','на стол','стол'],['цветы','цветы',1,'s','в вазе','в вазу','ваза'],['бутылка','бутылку',0,'s','на столе','на стол','стол'],['часы','часы',1,'v','на стене','на стену','стена','Exception : часы (horloge) n\'existe qu\'au pluriel'],['картина','картину',0,'v','на стене','на стену','стена'],['платье','платье',0,'v','в шкафу','в шкаф','шкаф','Exception : в шкафу (prépositionnel en -у)'],['костюм','костюм',0,'v','в шкафу','в шкаф','шкаф','Exception : в шкафу (prépositionnel en -у)'],['вилки','вилки',1,'l','на столе','на стол','стол'],['газета','газету',0,'l','на диване','на диван','диван'],['тетрадь','тетрадь',0,'l','в сумке','в сумку','сумка'],['телефон','телефон',0,'l','на столе','на стол','стол'],['очки','очки',1,'l','в сумке','в сумку','сумка','Exception : очки n\'existe qu\'au pluriel'],['книга','книгу',0,'l','на диване','на диван','диван']];
-   const ST={s:['стоит','стоят','debout'],l:['лежит','лежат','à plat'],v:['висит','висят','accroché']},AC={s:PRS('поставил поставила поставили поставлю поставим'),l:PRS('положил положила положили положу положим'),v:PRS('повесил повесила повесили повешу повесим')};
-   const SJ=[['Я','je (masculin)',0],['Я','je (féminin)',1],['Мама','maman',1],['Папа','papa',0],['Мы','nous',2],['Завтра я','demain je',3],['Завтра мы','demain nous',4]];
-   const o=R(O),t=R(['state','act','pstate','pact']),stF=ST[o[3]][o[2]];const xx=o[7]&&(t==='state'||t==='pstate'||o[7].includes('pluriel'))?o[7]:'';
-   if(t==='state')return{s:`${o[0][0].toUpperCase()+o[0].slice(1)} ___ ${o[4]}.`,h:'',fr:`(position : ${ST[o[3]][2]})`,a:[stF],o:[stF,...['s','l','v'].filter(k=>k!==o[3]).map(k=>ST[k][o[2]]),AC[o[3]][o[2]?2:0]],why:'État, où ? → лежать (à plat), стоять (debout), висеть (accroché) + prépositionnel.',x:xx};
-   if(t==='pstate')return{s:`${o[0][0].toUpperCase()+o[0].slice(1)} ${stF} ___.`,h:`(${o[6]})`,fr:'',a:[o[4]],o:[o[4],o[5],o[4].replace(/^(в|на)/,m=>m==='в'?'на':'в')],why:'Verbe d\'état → où ? → prépositionnel.',x:xx};
-   const sj=R(SJ),f=AC[o[3]][sj[2]];
-   if(t==='act')return{s:`${sj[0]} ___ ${o[1]} ${o[5]}.`,h:'',fr:`${sj[1]} (${ST[o[3]][2]})`,a:[f],o:[f,...['s','l','v'].filter(k=>k!==o[3]).map(k=>AC[k][sj[2]]),ST[o[3]][o[2]]],why:'Action, vers où ? → положить (à plat), поставить (debout), повесить (accroché) + accusatif.',x:xx};
-   return{s:`${sj[0]} ${f} ${o[1]} ___.`,h:`(${o[6]})`,fr:'',a:[o[5]],o:[o[5],o[4],o[5].replace(/^(в|на)/,m=>m==='в'?'на':'в')],why:'Verbe d\'action → vers où ? → accusatif.',x:xx}},
-  ()=>{const V={s:{st:['сидит','сидят','сижу'],pr:['садится','садятся','сажусь'],pa:['сел','села','сели','сел'],fu:['сядет','сядут','сяду']},l:{st:['лежит','лежат','лежу'],pr:['ложится','ложатся','ложусь'],pa:['лёг','легла','легли','лёг'],fu:['ляжет','лягут','лягу']}};
+   return{s:`${T[0]} ${s[0]} ___ ${foot?R(destF):R(destT)}.`,h:`(${foot?'à pied':'en transport'})`,fr:`${T[1]}, ${s[1]}`,a:[form],o:[form,...shuffle(all).slice(0,3)],why:{now:'En ce moment, dans une direction : идти (à pied) / ехать (en transport).',habit:'Habitude : ходить (à pied) / ездить (en transport).',past:'Aller-retour au passé : ходил / ездил (= был там).',fut:'Futur : пойти (à pied) / поехать (en transport).'}[sit],x:'',n:form==='езжу'?'À noter : ездить → я езжу (д devient ж).':''}}},
+ r6c:{f:6,l:'брать / взять',g:()=>{const s=R(SUBJ),fut=Math.random()<.5,past=!fut&&Math.random()<.3;const K=fut?'взять':'брать';const form=past?VB.брать.past[pastIx(s[3])]:VB[K].p[s[2]];const obj=R(['книгу','словарь','такси','зонт']);const t=fut?['Завтра','demain (perfectif)']:past?['Вчера','hier (souvent)']:['Сейчас','maintenant'];
+   const d=fut?[VB.брать.p[s[2]],'взя'+VB.взять.p[s[2]].slice(4),VB.взять.p[(s[2]+1)%6]]:[VB.взять.p[s[2]],VB.брать.p[(s[2]+2)%6],form.replace(/^бер/,'бр')];
+   return{s:`${t[0]} ${s[0]} ___ ${obj}.`,h:`(${fut?'взять':'брать'})`,fr:`${t[1]}, ${s[1]}`,a:[form],o:[form,...d],why:fut?'взять (perfectif) au futur : возьму, возьмёшь… возьмут.':past?'брать au passé : брал, брала, брали.':'брать au présent : беру, берёшь… берут.',x:fut?'Exception : взять change de radical au futur (возьм-)':'Exception : брать perd son а au présent (бер-)'}}},
+ r7a:{f:7,l:'Être posé : лежать, стоять, висеть',g:()=>posQ(['state','pstate'])},
+ r7b:{f:7,l:'Poser : положить, поставить, повесить',g:()=>posQ(['act','pact'])},
+ r7c:{f:7,l:'S\'asseoir, se coucher',g:()=>{const V={s:{st:['сидит','сидят','сижу'],pr:['садится','садятся','сажусь'],pa:['сел','села','сели','сел'],fu:['сядет','сядут','сяду']},l:{st:['лежит','лежат','лежу'],pr:['ложится','ложатся','ложусь'],pa:['лёг','легла','легли','лёг'],fu:['ляжет','лягут','лягу']}};
    const S2=[['Отец',0,0],['Мама',0,1],['Дети',1,2],['Я',2,3]],P2={s:[['на диван','на диване'],['на стул','на стуле']],l:[['на диван','на диване'],['на кровать','на кровати'],['на пол','на полу']]};
    const k=R(['s','l']),sj=R(S2),sit=R(['st','pr','pa','fu']),pl=R(P2[k]),v=V[k];const ix=sit==='pa'?sj[2]:sj[1];const ans=v[sit][ix];const place=sit==='st'?pl[1]:pl[0];
-   const lab={st:'(position, maintenant)',pr:'(en train de le faire, maintenant)',pa:'(action terminée, passé)',fu:'(action, futur)'}[sit];
-   const others=['st','pr','pa','fu'].filter(x=>x!==sit).map(x=>v[x][x==='pa'?sj[2]:sj[1]]);
-   return{s:`${sj[0]} ___ ${place}.`,h:lab,fr:k==='s'?'s\'asseoir / être assis':'se coucher / être couché',a:[ans],o:[ans,...others],why:k==='s'?'сидеть (état, где ?) ; садиться / сесть (mouvement, куда ?). сесть : сяду, сядешь ; сел, села.':'лежать (état, где ?) ; ложиться / лечь (mouvement, куда ?). лечь : лягу, ляжешь, лягут ; лёг, легла.',x:place==='на полу'?'Exception : на полу (prépositionnel en -у)':'',n:sj[0]==='Я'&&sit==='pa'?'À noter : ici je = masculin.':''}}],
- f8:[()=>{const D=[['lundi','в понедельник'],['mardi','во вторник','Exception : во devant вт-'],['mercredi','в среду'],['jeudi','в четверг'],['vendredi','в пятницу'],['samedi','в субботу'],['dimanche','в воскресенье']];const d=R(D);
-   return{s:'Когда? — ___.',h:'',fr:d[0],a:[d[1]],o:[d[1],d[1].replace(/у$/,'е').replace(/ник$/,'нике').replace(/г$/,'ге').replace(/вторник$/,'вторнике'),'на '+d[1].split(' ')[1],d[1].replace(/^во /,'в ')],why:'Jour de la semaine : в + accusatif (среда → в среду, пятница → в пятницу).',x:d[2]||''}},
-  ()=>{const u=R(TIMEU),n=R([1,1,2,3,4,5,10]),k=R(['через','назад']),q=qtyRu(n,u),ans=k==='через'?`через ${q}`:`${q} назад`;
+   const lab={st:'(position, maintenant)',pr:'(en train de le faire, maintenant)',pa:'(action terminée, passé)',fu:'(action, futur)'}[sit];const others=['st','pr','pa','fu'].filter(x=>x!==sit).map(x=>v[x][x==='pa'?sj[2]:sj[1]]);
+   return{s:`${sj[0]} ___ ${place}.`,h:lab,fr:k==='s'?'s\'asseoir / être assis':'se coucher / être couché',a:[ans],o:[ans,...others],why:k==='s'?'сидеть (état, где ?) ; садиться / сесть (mouvement, куда ?). сесть : сяду, сядешь ; сел, села.':'лежать (état, где ?) ; ложиться / лечь (mouvement, куда ?). лечь : лягу, ляжешь, лягут ; лёг, легла.',x:place==='на полу'?'Exception : на полу (prépositionnel en -у)':'',n:sj[0]==='Я'&&sit==='pa'?'À noter : ici je = masculin.':''}}},
+ r8a:{f:8,l:'Les jours (в + accusatif)',g:()=>{const D=[['lundi','в понедельник'],['mardi','во вторник','Exception : во devant вт-'],['mercredi','в среду'],['jeudi','в четверг'],['vendredi','в пятницу'],['samedi','в субботу'],['dimanche','в воскресенье']];const d=R(D),w=d[1].split(' ')[1];
+   return{s:'Когда? — ___.',h:'',fr:d[0],a:[d[1]],o:[d[1],'в '+(w.endsWith('у')?w.replace(/у$/,'е'):w.endsWith('е')?w.replace(/е$/,'и'):w+'е'),'на '+w,d[2]?'в '+w:(w.endsWith('у')?'в '+w.replace(/у$/,'а'):'во '+w)],why:'Jour de la semaine : в + accusatif (среда → в среду, пятница → в пятницу).',x:d[2]||''}}},
+ r8b:{f:8,l:'через et назад',g:()=>{const u=R(TIMEU),n=R([1,1,2,3,4,5,10]),k=R(['через','назад']),q=qtyRu(n,u),ans=k==='через'?`через ${q}`:`${q} назад`;
    const wrong=n===1?(u[2]==='f'?u[0]:u[3][1]):n<5?u[3][2]:u[3][1];const qw=n===1?wrong:numW(n,u[2])+' '+wrong;
-   return{s:'Когда? — ___.',h:'',fr:(k==='через'?'dans ':'il y a ')+numFr(n,u[2],u[1]),a:[ans],o:[ans,k==='через'?`${q} назад`:`через ${q}`,k==='через'?`через ${qw}`:`${qw} назад`,k==='через'?`за ${q}`:`${q} через`],why:(k==='через'?'dans… → через + accusatif.':'il y a… → accusatif + назад.')+' '+qtyNote(n),x:n>=2&&u[4]&&(u[0]==='день'||n>=5)?u[4]:''}},
-  ()=>{const W=[['день','m','toute la journée','chaque jour'],['вечер','m','toute la soirée','chaque soir'],['год','m','toute l\'année','chaque année'],['месяц','m','tout le mois','chaque mois'],['ночь','f','toute la nuit','chaque nuit'],['неделю','f','toute la semaine','chaque semaine'],['зиму','f','tout l\'hiver','chaque hiver'],['утро','n','toute la matinée','chaque matin'],['лето','n','tout l\'été','chaque été'],['каникулы','pl','toutes les vacances','à chaque vacances','Exception : каникулы n\'existe qu\'au pluriel'],['выходные','pl','tout le week-end','chaque week-end','Exception : выходные est un adjectif devenu nom, au pluriel']];
+   return{s:'Когда? — ___.',h:'',fr:(k==='через'?'dans ':'il y a ')+numFr(n,u[2],u[1]),a:[ans],o:[ans,k==='через'?`${q} назад`:`через ${q}`,k==='через'?`через ${qw}`:`${qw} назад`,k==='через'?`за ${q}`:`${q} через`],why:(k==='через'?'dans… → через + accusatif.':'il y a… → accusatif + назад.')+' '+qtyNote(n),x:n>=2&&u[4]&&(u[0]==='день'||n>=5)?u[4]:''}}},
+ r8c:{f:8,l:'весь / целый et каждый',g:()=>{const W=[['день','m','toute la journée','chaque jour'],['вечер','m','toute la soirée','chaque soir'],['год','m','toute l\'année','chaque année'],['месяц','m','tout le mois','chaque mois'],['ночь','f','toute la nuit','chaque nuit'],['неделю','f','toute la semaine','chaque semaine'],['зиму','f','tout l\'hiver','chaque hiver'],['утро','n','toute la matinée','chaque matin'],['лето','n','tout l\'été','chaque été'],['каникулы','pl','toutes les vacances','à chaque vacances','Exception : каникулы n\'existe qu\'au pluriel'],['выходные','pl','tout le week-end','chaque week-end','Exception : выходные est un adjectif devenu nom, au pluriel']];
    const w=R(W),each=Math.random()<.5,VS={m:['весь','каждый'],f:['всю','каждую'],n:['всё','каждое'],pl:['все','каждые']},CEL={m:'целый',f:'целую',n:'целое'};const pre=VS[w[1]][each?1:0],ans=`${pre} ${w[0]}`;
    const a=[ans];if(!each&&CEL[w[1]])a.push(`${CEL[w[1]]} ${w[0]}`);const wr=Object.keys(VS).filter(g=>g!==w[1]).map(g=>`${VS[g][each?1:0]} ${w[0]}`);
-   return{s:each?'Как часто? — ___.':'Как долго? — ___.',h:'',fr:each?w[3]:w[2],a,o:[ans,...shuffle(wr).slice(0,2),`в ${w[0]}`],why:each?'Fréquence : каждый + accusatif, accordé avec le nom.':'Durée : весь (ou целый) + accusatif, accordé avec le nom.',x:w[4]||''}},
-  ()=>{const u=R(TIMEU.filter(x=>x[0]!=='минута')),n=R([1,1,2,3,5]),k=R(['на','за']),q=qtyRu(n,u),ans=`${k} ${q}`;const ctx=k==='на'?R([['Я взял книгу ___.','j\'ai pris le livre pour '],['Мы приехали в Лион ___.','nous sommes venus à Lyon pour ']]):R([['Я прочитал книгу ___.','j\'ai lu le livre en '],['Он написал статью ___.','il a écrit l\'article en ']]);
-   return{s:ctx[0],h:'',fr:ctx[1]+numFr(n,u[2],u[1]),a:[ans],o:[ans,`${k==='на'?'за':'на'} ${q}`,`через ${q}`,`в ${q}`],why:(k==='на'?'Durée prévue après l\'action (pour…) → на + accusatif.':'Temps mis pour finir (en…) → за + accusatif, avec un verbe perfectif.')+' '+qtyNote(n),x:n>=5&&u[4]?u[4]:''}},
-  ()=>{const P=[['читала','прочитала','книгу','читает','прочитает'],['писала','написала','письмо','пишет','напишет'],['готовила','приготовила','обед','готовит','приготовит'],['учила','выучила','стихотворение','учит','выучит'],['смотрела','посмотрела','фильм','смотрит','посмотрит']],d=R(['неделю','два часа','час','месяц']);const p=R(P),res=Math.random()<.5,ans=res?p[1]:p[0];
-   return{s:res?`Анна ___ ${p[2]} за ${d}.`:`Анна ___ ${p[2]} ${d}.`,h:'',fr:res?'(résultat atteint en…)':'(pendant…, durée)',a:[ans],o:[ans,res?p[0]:p[1],p[3],p[4]],why:res?'за + durée → résultat atteint → perfectif.':'Durée sans préposition → action en cours → imperfectif.',x:''}}]
+   return{s:each?'Как часто? — ___.':'Как долго? — ___.',h:'',fr:each?w[3]:w[2],a,o:[ans,...shuffle(wr).slice(0,2),`в ${w[0]}`],why:each?'Fréquence : каждый + accusatif, accordé avec le nom.':'Durée : весь (ou целый) + accusatif, accordé avec le nom.',x:w[4]||''}}},
+ r8d:{f:8,l:'на ou за',g:()=>{const u=R(TIMEU.filter(x=>x[0]!=='минута')),n=R([1,1,2,3,5]),k=R(['на','за']),q=qtyRu(n,u),ans=`${k} ${q}`;const ctx=k==='на'?R([['Я взял книгу ___.','j\'ai pris le livre pour '],['Мы приехали в Лион ___.','nous sommes venus à Lyon pour ']]):R([['Я прочитал книгу ___.','j\'ai lu le livre en '],['Он написал статью ___.','il a écrit l\'article en ']]);
+   return{s:ctx[0],h:'',fr:ctx[1]+numFr(n,u[2],u[1]),a:[ans],o:[ans,`${k==='на'?'за':'на'} ${q}`,`через ${q}`,`в ${q}`],why:(k==='на'?'Durée prévue après l\'action (pour…) → на + accusatif.':'Temps mis pour finir (en…) → за + accusatif, avec un verbe perfectif.')+' '+qtyNote(n),x:n>=5&&u[4]?u[4]:''}}},
+ r8e:{f:8,l:'Aspect : читала неделю / прочитала за неделю',g:()=>{const P=[['читала','прочитала','книгу','читает','прочитает'],['писала','написала','письмо','пишет','напишет'],['готовила','приготовила','обед','готовит','приготовит'],['учила','выучила','стихотворение','учит','выучит'],['смотрела','посмотрела','фильм','смотрит','посмотрит']],d=R(['неделю','два часа','час','месяц']);const p=R(P),res=Math.random()<.5,ans=res?p[1]:p[0];
+   return{s:res?`Анна ___ ${p[2]} за ${d}.`:`Анна ___ ${p[2]} ${d}.`,h:'',fr:res?'(résultat atteint en…)':'(pendant…, durée)',a:[ans],o:[ans,res?p[0]:p[1],p[3],p[4]],why:res?'за + durée → résultat atteint → perfectif.':'Durée sans préposition → action en cours → imperfectif.',x:''}}}
 };
-window.RKI_GENS=GENS;S.genMode=S.genMode||'type';const GS={};
-const genNew=f=>{const box=document.querySelector(`.gen[data-f="${f}"]`);if(!box||!GD)return;const q=R(GENS[f])();q.o=shuffle(uniq(q.o)).slice(0,4);if(!q.o.some(x=>norm(x)===norm(q.a[0])))q.o[0]=q.a[0];q.o=shuffle(q.o);GS[f]=GS[f]||{n:0,ok:0};GS[f].q=q;GS[f].done=false;genRender(f)};
-const genRender=f=>{const box=document.querySelector(`.gen[data-f="${f}"]`),st=GS[f],q=st.q,choice=S.genMode==='choice';
- box.innerHTML=`<div class="ghead"><b>S'entraîner</b><span class="muted">${st.n?st.ok+' / '+st.n+' justes':'questions sans fin, tirées au hasard'}</span></div>
- <div class="gq"><span lang="ru">${esc(q.s).replace('___','<span class="gap">…</span>')}</span> ${q.h?`<span class="gh" lang="ru">${esc(q.h)}</span>`:''}${q.fr?`<div class="gfr">${esc(q.fr)}</div>`:''}</div>
+function posQ(types){const O=[['книги','книги',1,'s','на полке','на полку','полка'],['словарь','словарь',0,'s','на полке','на полку','полка'],['ваза','вазу',0,'s','на столе','на стол','стол'],['цветы','цветы',1,'s','в вазе','в вазу','ваза'],['бутылка','бутылку',0,'s','на столе','на стол','стол'],['часы','часы',1,'v','на стене','на стену','стена','Exception : часы (horloge) n\'existe qu\'au pluriel'],['картина','картину',0,'v','на стене','на стену','стена'],['платье','платье',0,'v','в шкафу','в шкаф','шкаф','Exception : в шкафу (prépositionnel en -у)'],['костюм','костюм',0,'v','в шкафу','в шкаф','шкаф','Exception : в шкафу (prépositionnel en -у)'],['вилки','вилки',1,'l','на столе','на стол','стол'],['газета','газету',0,'l','на диване','на диван','диван'],['тетрадь','тетрадь',0,'l','в сумке','в сумку','сумка'],['телефон','телефон',0,'l','на столе','на стол','стол'],['очки','очки',1,'l','в сумке','в сумку','сумка','Exception : очки n\'existe qu\'au pluriel'],['книга','книгу',0,'l','на диване','на диван','диван']];
+ const ST={s:['стоит','стоят','debout'],l:['лежит','лежат','à plat'],v:['висит','висят','accroché']},AC={s:PRS('поставил поставила поставили поставлю поставим'),l:PRS('положил положила положили положу положим'),v:PRS('повесил повесила повесили повешу повесим')};
+ const SJ=[['Я','je (masculin)',0],['Я','je (féminin)',1],['Мама','maman',1],['Папа','papa',0],['Мы','nous',2],['Завтра я','demain je',3],['Завтра мы','demain nous',4]];
+ const o=R(O),t=R(types),stF=ST[o[3]][o[2]];const xx=o[7]&&(t==='state'||t==='pstate'||o[7].includes('pluriel'))?o[7]:'';
+ if(t==='state')return{s:`${cap1(o[0])} ___ ${o[4]}.`,h:'',fr:`(position : ${ST[o[3]][2]})`,a:[stF],o:[stF,...['s','l','v'].filter(k=>k!==o[3]).map(k=>ST[k][o[2]]),AC[o[3]][o[2]?2:0]],why:'État, où ? → лежать (à plat), стоять (debout), висеть (accroché) + prépositionnel.',x:xx};
+ if(t==='pstate')return{s:`${cap1(o[0])} ${stF} ___.`,h:`(${o[6]})`,fr:'',a:[o[4]],o:[o[4],o[5],o[4].replace(/^(в|на)/,m=>m==='в'?'на':'в')],why:'Verbe d\'état → où ? → prépositionnel.',x:xx};
+ const sj=R(SJ),f=AC[o[3]][sj[2]];
+ if(t==='act')return{s:`${sj[0]} ___ ${o[1]} ${o[5]}.`,h:'',fr:`${sj[1]} (${ST[o[3]][2]})`,a:[f],o:[f,...['s','l','v'].filter(k=>k!==o[3]).map(k=>AC[k][sj[2]]),ST[o[3]][o[2]]],why:'Action, vers où ? → положить (à plat), поставить (debout), повесить (accroché) + accusatif.',x:xx};
+ return{s:`${sj[0]} ${f} ${o[1]} ___.`,h:`(${o[6]})`,fr:'',a:[o[5]],o:[o[5],o[4],o[5].replace(/^(в|на)/,m=>m==='в'?'на':'в')],why:'Verbe d\'action → vers où ? → accusatif.',x:xx}}
+window.RKI_RULES=RULES;
+/* -- sources du mélange : règles + QCM du cours + mes erreurs -- */
+const qcmQ=src=>()=>{const pool=src==='qcm'?Q.filter(q=>q[0]!=='E'&&!q[2].some(o=>o.startsWith('—'))):buildQQ().filter(q=>q[0]==='E');if(!pool.length)return R(RULES[R(Object.keys(RULES))].g)();const q=R(pool);return{s:q[1],h:'',fr:'',a:[q[2][0]],o:q[2],why:q[3],x:'',src:src==='qcm'?'QCM du cours':'Mes erreurs'}};
+S.mixSrc=S.mixSrc||{f1:1,f2:1,f3:1,f4:1,f5:1,f6:1,f7:1,f8:1,qcm:1,err:1};
+S.mast=S.mast||{};S.rstat=S.rstat||{};
+const MASTERED=2;
+const qKey=q=>norm([q.s,q.h||'',q.fr||'',q.a[0]].join('|'));
+const ruleW=id=>{const st=S.rstat[id];return st?Math.max(.15,1-Math.min(st.streak||0,6)*.15):1};
+const pickW=items=>{const tot=items.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot;for(const x of items){r-=x.w;if(r<=0)return x}return items[items.length-1]};
+const POOL=k=>{if(RULES[k])return[{id:k,g:RULES[k].g,w:1}];if(/^f\d$/.test(k))return Object.entries(RULES).filter(([id,r])=>'f'+r.f===k).map(([id,r])=>({id,g:r.g,w:ruleW(id)}));
+ if(k==='mix'){const out=[];for(const id in RULES)if(S.mixSrc['f'+RULES[id].f])out.push({id,g:RULES[id].g,w:ruleW(id)});if(S.mixSrc.qcm)out.push({id:'qcm',g:qcmQ('qcm'),w:6*ruleW('qcm')});if(S.mixSrc.err)out.push({id:'err',g:qcmQ('err'),w:6*ruleW('err')});return out.length?out:Object.entries(RULES).map(([id,r])=>({id,g:r.g,w:1}))}return[]};
+S.genMode=S.genMode||'type';const GS={};window.RKI_GS=GS;
+const boxOf=k=>document.querySelector(`.gen[data-k="${k}"]`);
+const ruleOf=k=>RULES[k]?RULES[k].l:'';
+const genNew=k=>{const box=boxOf(k);if(!box||!GD)return;const items=POOL(k);let q,best=null,skipped=0;for(let t=0;t<25;t++){let c,it;try{it=pickW(items);c=it.g();c.rid=c.rid||it.id}catch(e){continue}if(!best)best=c;const prev=GS[k]&&GS[k].q;if((S.mast[qKey(c)]||0)>=MASTERED||(prev&&qKey(prev)===qKey(c))){skipped++;continue}q=c;break}if(!q){q=best;if(q)q.allm=1}if(!q)return;q.skipped=skipped;q.o=shuffle(uniq(q.o)).slice(0,4);if(!q.o.some(x=>norm(x)===norm(q.a[0])))q.o[0]=q.a[0];q.o=shuffle(q.o);GS[k]=GS[k]||{n:0,ok:0};GS[k].q=q;GS[k].done=false;genRender(k)};
+const genRender=k=>{const box=boxOf(k),st=GS[k],q=st.q,choice=S.genMode==='choice';const title=RULES[k]?ruleOf(k):k==='mix'?'Mélange':'S\'entraîner sur toute la fiche';
+ box.innerHTML=`<div class="ghead"><b>${esc(title)}</b><span class="muted">${st.n?st.ok+' / '+st.n+' justes':'questions sans fin, tirées au hasard'}</span></div>
+ ${q.allm?'<div class="gsrc">Tu as réussi toutes les questions de ce générateur au moins 2 fois : révision libre.</div>':''}${q.src?`<div class="gsrc">${esc(q.src)}</div>`:''}<div class="gq"><span lang="ru">${esc(q.s).replace('___','<span class="gap">…</span>')}</span> ${q.h?`<span class="gh" lang="ru">${esc(q.h)}</span>`:''}${q.fr?`<div class="gfr">${esc(q.fr)}</div>`:''}</div>
  ${choice?`<div class="gopts">${q.o.map(o=>`<button data-o="${esc(o)}" lang="ru">${esc(o)}</button>`).join('')}</div>`:`<div class="grow"><input class="gin" aria-label="Ta réponse" placeholder="ta réponse en russe" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru"><button class="btn-red gchk">Vérifier</button></div>`}
  <div class="gfb" aria-live="polite"></div>
  <div class="gbar"><button class="gnext">Question suivante</button><button class="gmode">${choice?'Je préfère écrire':'Afficher des choix'}</button></div>`};
-const genAnswer=(f,val)=>{const st=GS[f];if(st.done)return;const q=st.q,ok=q.a.some(a=>norm(a.replace(/[.,!?]/g,'')).replace(/\s+/g,' ')===norm(val.replace(/[.,!?—]/g,'')).replace(/\s+/g,' ').trim());st.done=true;st.n++;if(ok)st.ok++;
- const box=document.querySelector(`.gen[data-f="${f}"]`);box.querySelector('.gap').textContent=q.a[0];box.querySelectorAll('.gopts button').forEach(b=>{if(q.a.some(a=>norm(a)===norm(b.dataset.o)))b.classList.add('ok');else if(norm(b.dataset.o)===norm(val))b.classList.add('ko')});
- const fb=box.querySelector('.gfb');fb.className='gfb show '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'Juste.':'Non. Réponse : <span lang="ru">'+esc(q.a[0])+'</span>'}</b>${!ok&&val?` <span class="muted">(tu as mis : ${esc(val)})</span>`:''}${q.a.length>1?`<div class="muted">Aussi accepté : <span lang="ru">${esc(q.a.slice(1).join(', '))}</span></div>`:''}<div>${esc(q.why)}</div>${q.x?`<div class="gx">⚠ ${esc(q.x)}</div>`:''}${q.n?`<div class="gn">${esc(q.n)}</div>`:''}${!ok?`<button class="gadd">+ Ajouter à mes erreurs</button>`:''}`;
+const genAnswer=(k,val)=>{const st=GS[k];if(st.done)return;const q=st.q,clean=x=>norm(String(x).replace(/[.,!?—]/g,' ')).replace(/\s+/g,' ').trim();const ok=q.a.some(a=>clean(a)===clean(val));st.done=true;st.n++;if(ok)st.ok++;
+ const qk=qKey(q);S.mast[qk]=ok?(S.mast[qk]||0)+1:0;const rs=S.rstat[q.rid]=S.rstat[q.rid]||{n:0,ok:0,streak:0};rs.n++;if(ok){rs.ok++;rs.streak++}else rs.streak=0;const mk=Object.keys(S.mast);if(mk.length>4000)mk.slice(0,mk.length-3000).forEach(x=>delete S.mast[x]);save();
+ const box=boxOf(k);box.querySelector('.gap').textContent=q.a[0];box.querySelectorAll('.gopts button').forEach(b=>{if(q.a.some(a=>norm(a)===norm(b.dataset.o)))b.classList.add('ok');else if(norm(b.dataset.o)===norm(val))b.classList.add('ko')});
+ const fb=box.querySelector('.gfb');fb.className='gfb show '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'Juste.':'Non. Réponse : <span lang="ru">'+esc(q.a[0])+'</span>'}</b>${!ok&&val?` <span class="muted">(tu as mis : ${esc(val)})</span>`:''}${q.a.length>1?`<div class="muted">Aussi accepté : <span lang="ru">${esc(q.a.slice(1).join(', '))}</span></div>`:''}<div>${esc(q.why)}</div>${q.x?`<div class="gx">⚠ ${esc(q.x)}</div>`:''}${q.n?`<div class="gn">${esc(q.n)}</div>`:''}${ok&&S.mast[qk]===MASTERED?'<div class="gn">Réussie '+MASTERED+' fois de suite : elle ne reviendra plus.</div>':''}${!ok&&q.src!=='Mes erreurs'?`<button class="gadd">+ Ajouter à mes erreurs</button>`:''}`;
  box.querySelector('.ghead .muted').textContent=st.ok+' / '+st.n+' justes';box.querySelector('.gnext').focus()};
-document.querySelectorAll('.gen').forEach(box=>{const f=box.dataset.f;
- box.addEventListener('click',e=>{const st=GS[f];if(e.target.closest('.gnext')){genNew(f);return}if(e.target.closest('.gmode')){S.genMode=S.genMode==='choice'?'type':'choice';save();genRender(f);return}
-  if(e.target.closest('.gchk')){genAnswer(f,box.querySelector('.gin').value);return}const o=e.target.closest('.gopts button');if(o){genAnswer(f,o.dataset.o);return}
+const wireGen=box=>{if(box.dataset.wired)return;box.dataset.wired=1;const k=box.dataset.k;
+ box.addEventListener('click',e=>{const st=GS[k];if(e.target.closest('.gnext')){genNew(k);return}if(e.target.closest('.gmode')){S.genMode=S.genMode==='choice'?'type':'choice';save();genRender(k);return}
+  if(e.target.closest('.gchk')){genAnswer(k,box.querySelector('.gin').value);return}const o=e.target.closest('.gopts button');if(o){genAnswer(k,o.dataset.o);return}
   if(e.target.closest('.gadd')){const q=st.q;const user=(box.querySelector('.gin')||{}).value||box.querySelector('.gopts .ko')?.dataset.o||'';const wrong=user&&norm(user)!==norm(q.a[0])?user:q.o.find(x=>!q.a.some(a=>norm(a)===norm(x)));const other=q.o.find(x=>!q.a.some(a=>norm(a)===norm(x))&&norm(x)!==norm(wrong));addMyErr({s:sp(q.s+(q.h?' '+q.h:'')),o:[q.a[0],wrong,other].filter(Boolean),e:q.why+(q.x?' ⚠ '+q.x:'')});e.target.closest('.gadd').outerHTML='<span class="copied">Ajoutée à « Mes erreurs » ✓</span>'}});
- box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gin')){e.preventDefault();if(GS[f].done)genNew(f);else genAnswer(f,e.target.value)}});
- genNew(f)});
+ box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gin')){e.preventDefault();if(GS[k].done)genNew(k);else genAnswer(k,e.target.value)}})};
+document.querySelectorAll('.gen[data-k]').forEach(box=>{wireGen(box);if(!box.hidden)genNew(box.dataset.k)});
+document.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;const k=b.dataset.r,box=boxOf(k);box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden&&!GS[k])genNew(k);if(!box.hidden){const i=box.querySelector('.gin');if(i)i.focus({preventScroll:true})}});
+/* -- onglet Mélange -- */
+const MIXL={f1:'1. Prép. de lieu',f2:'2. Prép. de temps',f3:'3. свой',f4:'4. Noms',f5:'5. Accusatif',f6:'6. Куда',f7:'7. Position',f8:'8. Acc. de temps',qcm:'QCM du cours',err:'Mes erreurs'};
+const renderMixChips=()=>{$('mixChips').innerHTML=Object.keys(MIXL).map(k=>`<button aria-pressed="${!!S.mixSrc[k]}" data-m="${k}">${MIXL[k]}</button>`).join('')};
+$('mixChips').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.mixSrc[b.dataset.m]=S.mixSrc[b.dataset.m]?0:1;save();renderMixChips();
+const mastInfo=()=>{const n=Object.values(S.mast).filter(v=>v>=MASTERED).length;$('mastInfo').textContent=n?n+' questions maîtrisées mises de côté.':''};mastInfo();
+$('resetMast').addEventListener('click',e=>{if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Confirmer ?';return}S.mast={};S.rstat={};S.qm={};save();e.target.dataset.ok='';e.target.textContent='Tout remettre en jeu';mastInfo();toast('Toutes les questions sont remises en jeu')});
+addEventListener('hashchange',()=>{if(location.hash==='#melange')mastInfo()});genNew('mix')});
+renderMixChips();
 
 /* ---------- navigation par ancre ---------- */
-const VIEWS=['plan','oral','fiches','exos','trad','dates','cartes','dico'];
+const VIEWS=['plan','oral','fiches','exos','melange','trad','dates','cartes','dico'];
 const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
 addEventListener('hashchange',()=>{route();hidePop();scrollTo({top:0})});route();
 }

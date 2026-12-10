@@ -165,7 +165,7 @@ PROPN_FIX = {'Марсел': ('Марсель', 'PROPN'), 'Голл': ('Голл
  'Симон': ('Симона', 'PROPN'), 'Симоне': ('Симона', 'PROPN'), 'Бовуаре': ('Бовуар', 'PROPN'), 'Вард': ('Варда', 'PROPN'), 'Ромь': ('Роми', 'PROPN'),
  'Живерня': ('Живерни', 'PROPN'), 'Рон': ('Рона', 'PROPN'), 'Анне': ('Анна', 'PROPN'), 'Ахматов': ('Ахматова', 'PROPN'), 'Андреев': ('Андрей', 'PROPN'),
  'Лозаннской': ('лозаннский', 'ADJ'), 'Алиса': ('Алис', 'PROPN'), 'Ла-рошель': ('Ла-Рошель', 'PROPN')}
-LEMMA_FIX = {'родный': 'родной'}
+LEMMA_FIX = {'родный': 'родной', 'деньга': 'деньги', 'лыжа': 'лыжи', 'носка': 'носки', 'несчастие': 'несчастье', 'счастие': 'счастье', 'печение': 'печенье', 'воскресение': 'воскресенье', 'сапог': 'сапоги', 'туфля': 'туфли'}
 LETTERS = set('абвгдеёжзийклмнопрстуфхцчшщъыьэюя')
 def check(word, lemma, pos, feats, bt, start):
     lw = word.lower()
@@ -273,6 +273,61 @@ for bt in sorted(blocks):
             if y < len(words) and L[A[ids[y]][0]][1] == 'ADJ' and re.search(r'(ом|ем|ый|ой|ий)$', norm(words[y].group())) and norm(words[y].group()) not in ('большой',):
                 ids[x] = ana(a0[0], 'Frz')
     if key not in C: C[key] = ids
+
+# ---------- mots en plus : liste de vocabulaire, mots des générateurs, et toutes leurs formes ----------
+extra_words = []
+vpath = HERE / 'voc_lemmas.json'
+if vpath.exists():
+    extra_words += [w for w in json.loads(vpath.read_text()) if len(w) > 1 or w in ('я', 'а', 'и', 'в', 'к', 'о', 'с', 'у')]
+VFIX = {'возвраща': 'возвращаться', 'вози': 'возить', 'встава': 'вставать', 'иностра': 'иностранец', 'опа': 'опаздывать', 'познаком': 'познакомиться',
+        'посыла': 'посылать', 'приходи': 'приходить', 'сове': 'советовать', 'убива': 'убивать', 'уезжа': 'уезжать', 'устава': 'уставать', 'шути': 'шутить'}
+extra_words = [VFIX.get(w, w) for w in extra_words if w not in ('В', 'И', 'К', 'О', 'С', 'У', 'Всего', 'Спокойной', 'Пока', 'До')]
+extra_words += re.findall(r'"w":"([^"]+)"', (SITE / 'gen.js').read_text())
+txt = (SITE / 'index.html').read_text()
+a = txt.find("/* ---------- générateurs d'exercices des fiches"); txt = txt[a:txt.find('/* ---------- navigation par ancre', a)]
+extra_words += [m.group() for m in re.finditer(r'(?<![-/А-Яа-яЁё])[а-яё]{3,}(?:-[а-яё]+)*(?![А-Яа-яЁё])', txt)]
+BADW = {'восьму', 'взяму', 'взямёшь', 'бер', 'сель', 'положим', 'ого', 'синь', 'полый', 'парка', 'парковый', 'леса', 'старое', 'главное', 'целое'}
+def code_of(p):
+    lem, pos, f = pm2ud(p)
+    return lem, pos, f
+done_lex = set()
+def add_paradigm(li):
+    lemma, pos = L[li][0], L[li][1]
+    if pos not in ('NOUN', 'PROPN', 'ADJ', 'VERB', 'AUX', 'PRON', 'DET', 'NUM') or li in done_lex: return
+    done_lex.add(li)
+    want = UD2PM.get(pos, set())
+    ps = [p for p in morph.parse(lemma) if norm(p.normal_form) == norm(lemma) and p.tag.POS in want] or [p for p in morph.parse(lemma) if p.tag.POS in want][:1]
+    if not ps: return
+    for fp in ps[0].lexeme:
+        if fp.tag.POS in ('PRTF', 'PRTS', 'GRND'): continue
+        _, _, f = pm2ud(fp)
+        if pos in ('VERB', 'AUX') and L[li][4]: f['Aspect'] = {'perf': 'Perf', 'impf': 'Imp'}[L[li][4]]
+        ai = ana(li, feats_code(pos, f))
+        nf = norm(fp.word)
+        F.setdefault(nf, [])
+        if ai not in F[nf]: F[nf].append(ai)
+        if fp.word != nf: FS[nf] = fp.word
+for w in dict.fromkeys(extra_words):
+    if norm(w) in BADW or ' ' in w: continue
+    ps = morph.parse(w)
+    if not any(p.is_known for p in ps): continue
+    if not w[:1].isupper():
+        ps = [p for p in ps if not ({'Name', 'Surn', 'Geox', 'Orgn', 'Patr'} & set(p.tag.grammemes))] or ps
+    p = ps[0]
+    lemma, pos, f = pm2ud(p)
+    if pos == 'X': continue
+    lemma = norm(lemma) if pos != 'PROPN' else lemma[:1].upper() + lemma[1:]
+    lemma = LEMMA_FIX.get(lemma, lemma)
+    if pos == 'PROPN' and not w[:1].isupper(): pos = 'NOUN'
+    if w[:1].isupper() and pos == 'NOUN': lemma, pos = PROPN_FIX.get(w, (w, 'PROPN'))
+    if (lemma, pos) not in LIX and pos in ('VERB', 'AUX') and p.tag.aspect: f['Aspect'] = {'perf': 'Perf', 'impf': 'Imp'}[p.tag.aspect]
+    li = lex(lemma, pos, f)
+    ai = ana(li, feats_code(pos, f))
+    nf = norm(w)
+    F.setdefault(nf, [])
+    if ai not in F[nf]: F[nf].append(ai)
+for li in range(len(L)):
+    add_paradigm(li)
 
 # ---------- traductions ----------
 gpath = HERE / 'glosses.json'
