@@ -261,13 +261,22 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
       <tr><td>Masc. sg.</td><td>= nominatif : стол, журнал</td><td>-а / -я : студент<mark>а</mark>, Андре<mark>я</mark>, учител<mark>я</mark> · отец → отца, ребёнок → ребёнка</td></tr>
       <tr><td>Fém. sg.</td><td colspan="2">-а → <mark>-у</mark>, -я → <mark>-ю</mark> : маму, Катю, книгу · -ь ne change pas : мать, дочь, тетрадь</td></tr>
       <tr><td>Neutre sg.</td><td colspan="2">= nominatif : окно, письмо</td></tr>
-      <tr><td>Pluriel</td><td>= nominatif : столы, книги</td><td>= génitif pl. : студентов, Андреев, преподавателей, мам, сестёр, друзей, сыновей, братьев, людей, детей, матерей, дочерей, соседей, родителей</td></tr></table></div>
+      <tr><td>Pluriel</td><td>= nominatif : столы, книги</td><td>= génitif pl. (voir plus bas) : студентов, Андреев, преподавателей, мам, сестёр, друзей, сыновей, братьев, людей, детей, матерей, дочерей, соседей, родителей</td></tr></table></div>
     <div class="rtrain"><button class="rbtn" data-r="r5a" aria-expanded="false">S'entraîner : noms</button><div class="gen" data-k="r5a" hidden></div></div>
     <div class="scroll"><table><tr><th>Adjectifs</th><th>Masc. inanimé</th><th>Masc. animé</th><th>Féminin</th><th>Pluriel animé</th></tr>
       <tr><td>dur</td><td>красивый</td><td>красив<mark>ого</mark></td><td>красив<mark>ую</mark></td><td>красив<mark>ых</mark></td></tr>
       <tr><td>mou</td><td>синий</td><td>син<mark>его</mark></td><td>син<mark>юю</mark></td><td>син<mark>их</mark></td></tr>
       <tr><td>possessif</td><td>мой</td><td>моего</td><td>мою, свою, нашу</td><td>моих</td></tr></table></div>
     <div class="rtrain"><button class="rbtn" data-r="r5b" aria-expanded="false">S'entraîner : adjectifs</button><div class="gen" data-k="r5b" hidden></div></div>
+    <p><b>Accusatif pluriel animé = génitif pluriel.</b> Tu ne l'as pas encore étudié en entier ; pour les personnes et les animaux, il suffit de ces terminaisons :</p>
+    <div class="scroll"><table><tr><th>Nom au singulier</th><th>Génitif pluriel</th><th>Exemples</th></tr>
+      <tr><td>masculin en consonne</td><td>-ов</td><td>студент → студент<mark>ов</mark>, мальчик → мальчик<mark>ов</mark></td></tr>
+      <tr><td>masculin en -й</td><td>-ев</td><td>Андрей → Андре<mark>ев</mark></td></tr>
+      <tr><td>en -ь, ж, ш, ч, щ</td><td>-ей</td><td>преподаватель → преподавател<mark>ей</mark>, учитель → учител<mark>ей</mark></td></tr>
+      <tr><td>en -а / -я</td><td>rien (on enlève la voyelle)</td><td>мама → мам, подруга → подруг, собака → собак</td></tr>
+      <tr><td>…parfois avec une voyelle ajoutée</td><td>-ок, -ек, -ёр</td><td>студентка → студент<mark>ок</mark>, кошка → кош<mark>ек</mark>, сестра → сест<mark>ёр</mark></td></tr></table></div>
+    <p><b>À apprendre par cœur :</b> друзья → друзей, братья → братьев, сыновья → сыновей, соседи → соседей, люди → людей, дети → детей, родители → родителей.</p>
+    <div class="rtrain"><button class="rbtn" data-r="r5g" aria-expanded="false">S'entraîner : pluriel animé</button><div class="gen" data-k="r5g" hidden></div></div>
     <p><b>Pronoms :</b> меня, тебя, его, её, нас, вас, их.</p>
     <div class="rtrain"><button class="rbtn" data-r="r5c" aria-expanded="false">S'entraîner : pronoms</button><button class="rbtn" data-r="r5f" aria-expanded="false">S'entraîner : мою сестру зовут…</button><div class="gen" data-k="r5c" hidden></div><div class="gen" data-k="r5f" hidden></div></div>
     <p><b>Verbes + accusatif :</b> видеть, знать, любить, ждать, встречать, слушать, читать, изучать, учить, покупать, искать, вспоминать. Et <b>Мою сестру зовут Анна</b> (on l'appelle Anna).</p>
@@ -758,6 +767,8 @@ const qtyRu=(n,u)=>n===1?u[3][0]:numW(n,u[2])+' '+(n<5?u[3][1]:u[3][2]);
 const qtyNote=n=>n===1?'':n<5?'Après 2, 3, 4 : génitif singulier.':'Après 5 et plus : génitif pluriel.';
 
 /* -- briques réutilisables -- */
+const PLIRR=['брат','друг','сын','сосед','ребёнок'];
+const plRule=p=>{const w=p.w,gp=p.pl[1];if(PLIRR.includes(w))return'';if(/[жшчщ]$|ь$/.test(w))return`Génitif pluriel : -ь, ж, ш, ч, щ → -ей (${w} → ${gp}).`;if(/й$/.test(w))return`Génitif pluriel : -й → -ев (${w} → ${gp}).`;if(/[а-я]$/.test(w)&&!/[ая]$/.test(w))return`Génitif pluriel : masculin en consonne → -ов (${w} → ${gp}).`;const bare=w.slice(0,-1);return gp===bare?`Génitif pluriel : -а / -я → pas de terminaison (${w} → ${gp}).`:`Génitif pluriel : -а / -я → pas de terminaison, avec une voyelle ajoutée (${w} → ${gp}).`};
 const placeQ=({adj='rand',pl='rand',l2only=false})=>{const pool=GD.PLACES.filter(p=>(!l2only||p.l2)&&(pl!=='always'||p.pl));const p=R(pool);const isPl=pl==='always'||(pl==='rand'&&p.pl&&Math.random()<.25);const num=isPl?'pl':'sg';
  const a=adj===false||p.noadj?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.PLACE_ADJ)]:null,g=p.g;const af=a?aF(a,g,num,5)+' ':'',nf=nF(p,num,5,true),ans=sp(`${p.p} ${af}${nf}`),other=p.p==='в'?'на':'в';
  const d=[sp(`${other} ${af}${nf}`),sp(`${p.p} ${a?aF(a,g,num,3)+' ':''}${(isPl?p.pl:p.sg)[3]}`)];if(a)d.push(sp(`${p.p} ${swapAdj(aF(a,g,num,5))} ${nf}`));if(p.l2&&!isPl)d.push(sp(`${p.p} ${af}${p.sg[5]}`));if(/-и[яе] →/.test(p.r||''))d.push(sp(`${p.p} ${af}${nf.replace(/ии$/,'ие')}`));if(!a&&!p.l2)d.push(sp(`${p.p} ${nf.replace(/е$/,'у').replace(/и$/,'е')}`));
@@ -766,8 +777,8 @@ const cityQ=()=>{const c=R(GD.CITIES),v=R([['Я живу','j\'habite'],['Мы б
  return{s:`${v[0]} ___.`,h:`(${c.w})`,fr:`${v[1]} à / en ${c.fr}`,a:[ans],o:[ans,`в ${c.sg[3]}`,`на ${c.sg[5]}`,c.vo?`в ${c.sg[5]}`:`в ${c.sg[0]}`],why:`Ville, pays : в + prépositionnel. ${c.r?'Nom : '+c.r+'.':''}`,x:c.x||''}};
 const personQ=({adj='rand',pl='rand'})=>{const pool=GD.PEOPLE.filter(p=>pl!=='always'||p.pl);const p=R(pool),isPl=pl==='always'||(pl==='rand'&&p.pl&&Math.random()<.35),num=isPl?'pl':'sg';const a=adj===false||/^[А-Я]/.test(p.w)?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.PERSON_ADJ)]:null;const v=R(['жду','вижу','люблю','знаю','встречаю']),g=p.g;
  const af=a?aF(a,g,num,3,true)+' ':'',nf=nF(p,num,3),ans=sp(af+nf);const nom=sp((a?aN(a,g,num)+' ':'')+(isPl?p.pl[0]:p.w));const d=[nom,sp((a?aF(a,g,num,1)+' ':'')+(isPl?p.pl[1]:p.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(isPl?p.pl[5]:p.sg[5]))];
- const why=num==='pl'?'Pluriel animé : accusatif = génitif pluriel.':g==='m'?'Masculin animé : accusatif = génitif (-а / -я).':/ь$/.test(p.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.';
- return{s:`Я ${v} ___.`,h:`(${nom})`,fr:'',a:[ans],o:[ans,...d],why:why+' '+(a?adjRule(g,num,3):''),x:isPl?(p.xpl||''):(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
+ const why=num==='pl'?'Pluriel animé : accusatif = génitif pluriel. '+plRule(p):g==='m'?'Masculin animé : accusatif = génitif (-а / -я).':/ь$/.test(p.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.';
+ return{s:`Я ${v} ___.`,h:`(${nom})`,fr:'',a:[ans],o:[ans,...d],why:why+' '+(a?adjRule(g,num,3):''),x:isPl?(PLIRR.includes(p.w)?p.xpl||'':''):(p.x||''),n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
 const thingQ=({adj='rand'})=>{const t=R(GD.THINGS),isPl=t.pl&&Math.random()<.2,num=isPl?'pl':'sg',a=adj===false?null:(adj===true||Math.random()<.5)?GD.ADJS[R(GD.THING_ADJ)]:null,v=R(t.v),g=t.g;
  const af=a?aF(a,g,num,3,false)+' ':'',nf=nF(t,num,3),ans=sp(af+nf);const d=[sp((a?aF(a,g,num,1)+' ':'')+(isPl?t.pl[1]:t.sg[1])),sp((a?aF(a,g,num,5)+' ':'')+(isPl?t.pl[5]:t.sg[5]))];if(g==='m'&&!isPl)d.push(sp((a?a.ma+' ':'')+t.sg[1]));if(g==='f'&&!isPl&&!/ь$/.test(t.w))d.push(sp((a?aN(a,g,num)+' ':'')+t.w));
  return{s:`Я ${v} ___.`,h:`(${a?aN(a,g,num)+' ':''}${isPl?t.pl[0]:t.w})`,fr:'',a:[ans],o:[ans,...d],why:(num==='pl'||g!=='f'?'Inanimé : accusatif = nominatif.':/ь$/.test(t.w)?'Féminin en -ь : l\'accusatif ne change pas.':'Féminin en -а / -я : -у / -ю.')+' '+(a?adjRule(g,num,3):''),x:t.x||'',n:a&&GD.ADJX[a.w]?GD.ADJX[a.w]:''}};
@@ -810,8 +821,9 @@ const RULES={
    const i=R(I);return{s:'Мы говорим ___.',h:`(${i[0]})`,fr:'nous parlons de…',a:[i[1]],o:[i[1],...i[4]],why:'о + prépositionnel. '+i[3],x:i[2]}}},
  r4c:{f:4,l:'Noms russes',g:()=>{const I=[['Толстой','о Толстом','Nom en -ой : se décline comme un adjectif.',['о Толстое','о Толстой']],['Достоевский','о Достоевском','Nom en -ский : se décline comme un adjectif.',['о Достоевске','о Достоевский']],['Маяковский','о Маяковском','Nom en -ский : se décline comme un adjectif.',['о Маяковске','о Маяковский']],['Чехов','о Чехове','Nom en -ов : se décline comme un nom.',['о Чеховом','о Чехов']],['Пушкин','о Пушкине','Nom en -ин : se décline comme un nom.',['о Пушкином','о Пушкин']],['Булгаков','о Булгакове','Nom en -ов : se décline comme un nom.',['о Булгаковом','о Булгаков']],['Гоголь','о Гоголе','Masculin en -ь : -е.',['о Гоголи','о Гоголь']],['Ахматова','об Ахматовой','Féminin en -ова : se décline comme un adjectif.',['об Ахматове','о Ахматовой'],'Exception : об devant une voyelle'],['Цветаева','о Цветаевой','Féminin en -ева : se décline comme un adjectif.',['о Цветаеве','о Цветаева']]];
    const i=R(I);return{s:'Мы говорим ___.',h:`(${i[0]})`,fr:'nous parlons de…',a:[i[1]],o:[i[1],...i[3]],why:'о + prépositionnel. '+i[2],x:i[4]||''}}},
- r5a:{f:5,l:'Noms à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:false,pl:'rand'}):thingQ({adj:false})},
- r5b:{f:5,l:'Adjectifs à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:true,pl:'rand'}):thingQ({adj:true})},
+ r5a:{f:5,l:'Noms à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:false,pl:'never'}):thingQ({adj:false})},
+ r5b:{f:5,l:'Adjectifs à l\'accusatif',g:()=>Math.random()<.55?personQ({adj:true,pl:'never'}):thingQ({adj:true})},
+ r5g:{f:5,l:'Pluriel animé (= génitif pluriel)',g:()=>personQ({adj:Math.random()<.3,pl:'always'})},
  r5c:{f:5,l:'Pronoms',g:()=>{const P=[['я','меня'],['ты','тебя'],['он','его'],['она','её'],['мы','нас'],['вы','вас'],['они','их']];const p=R(P),s=R([['Он ждёт','il attend'],['Она видит','elle voit'],['Мама любит','maman aime'],['Они знают','ils connaissent']]);
    return{s:`${s[0]} ___.`,h:`(${p[0]})`,fr:s[1],a:[p[1]],o:[p[1],p[0],R(['мне','ему','ей','им','нам','вам']),R(['меня','тебя','его','её','нас','вас','их'].filter(x=>x!==p[1]))],why:'Pronom à l\'accusatif : меня, тебя, его, её, нас, вас, их.',x:''}}},
  r5d:{f:5,l:'смотреть ou смотреть на',g:()=>{const I=[['фильм','фильм',0,'un film'],['телевизор','телевизор',0,'la télévision'],['матч','матч',0,'un match'],['балет','балет',0,'un ballet'],['экран','на экран',1,'vers l\'écran'],['преподаватель','на преподавателя',1,'vers le professeur'],['доска','на доску',1,'vers le tableau'],['часы','на часы',1,'l\'heure (sa montre)'],['актёры','на актёров',1,'vers les acteurs']];const i=R(I),s=R(['Я смотрю','Студенты смотрят','Она смотрит']);
