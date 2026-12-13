@@ -1553,6 +1553,7 @@ PROPN = """
 Франсуа = François (indéclinable)
 Трюффо = Truffaut (indéclinable)
 Ла-Рошель = La Rochelle
+Ля-Рошель = La Rochelle
 Эдит = Édith (indéclinable)
 Пиаф = Piaf (nom de femme : indéclinable)
 Альпы = Alpes
